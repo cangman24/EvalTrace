@@ -51,3 +51,14 @@ python -m unittest discover -s tests -v
 批量报告按样本 ID 对齐，使用文档级 Hit@1。评测集或语料不同时暂停归因。计划内的检索链路变更可以按字段显式放行，例如 `--allow-change reranker`，报告仍会列出配置差异。归因到精排阶段时，要求两次输入的片段顺序、片段 ID 和所属文档完全一致。
 
 本地独立运行两次，每次 65 条样本，Hit@1 结果全部一致。另用一份故障注入副本验证了召回缺失、精排退化和证据不足。具体案例见 [TASKS.md](TASKS.md)。
+
+## 固定候选复跑一条样本
+
+按上文命令导出一批真实评测轨迹后，在仓库根目录复跑 `r002`。
+
+```powershell
+$source = '.local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8'
+python tools/export_adaptive_rag.py --source $source --case-id r002 --reference-run .local/round2/baseline.json --rerun-report .local/round3/r002.json
+```
+
+导出器对照真实参考运行，核验评测集、语料、检索配置、有序候选片段和词面精排结果。两种排序共用候选片段和输出上限。对 `r002`，两种模式都把 `shipping` 放在首位。词面精排把 `coupons` 排在第 3，跳过精排时排第 5。

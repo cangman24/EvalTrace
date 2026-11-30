@@ -51,3 +51,14 @@ python -m unittest discover -s tests -v
 The batch report aligns cases by ID and uses document-level Hit@1. Dataset or corpus differences block attribution. To approve a planned pipeline change, pass its exact field name, for example `--allow-change reranker`. The change is still listed in the report. A reranking diagnosis requires the same ordered input chunks, including their document IDs.
 
 The local check compared two independent runs of all 65 cases. All Hit@1 outcomes matched. A separate fault-injected copy exercised retrieval loss, reranking loss, and missing evidence. See [TASKS.md](TASKS.md) for the observed cases.
+
+## Rerun one case with fixed candidates
+
+After exporting an observed batch with the commands above, rerun `r002` from the repository root:
+
+```powershell
+$source = '.local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8'
+python tools/export_adaptive_rag.py --source $source --case-id r002 --reference-run .local/round2/baseline.json --rerun-report .local/round3/r002.json
+```
+
+The exporter checks the dataset, corpus, pipeline, ordered chunks and lexical ranking against the observed reference. It then reports lexical reranking and passthrough using the same retrieved chunks and output limit. For `r002`, both modes put `shipping` first. Lexical reranking places `coupons` third, versus fifth with passthrough.
