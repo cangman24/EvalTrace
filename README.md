@@ -1,5 +1,7 @@
 # EvalTrace
 
+**English** | [简体中文](README.zh-CN.md)
+
 EvalTrace helps developers see where a RAG evaluation regressed. It compares two retrieval traces and shows the evidence behind a stage-level diagnosis.
 
 ## Run the r001 example
