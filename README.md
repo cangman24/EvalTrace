@@ -35,3 +35,19 @@ python tools/export_adaptive_rag.py --source .local/Adaptive-rag-2a12a62382a8c3e
 ```
 
 Development progress and acceptance criteria are tracked in [TASKS.md](TASKS.md).
+
+## Compare a batch of evaluations
+
+Export two runs from the pinned Adaptive-RAG source and compare them from the repository root.
+
+```powershell
+$source = '.local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8'
+python tools/export_adaptive_rag.py --source $source --batch-output .local/round2/baseline.json --run-id baseline
+python tools/export_adaptive_rag.py --source $source --batch-output .local/round2/candidate.json --run-id candidate
+python -m evaltrace compare-batch --baseline .local/round2/baseline.json --candidate .local/round2/candidate.json
+python -m unittest discover -s tests -v
+```
+
+The batch report aligns cases by ID and uses document-level Hit@1. Dataset or corpus differences block attribution. To approve a planned pipeline change, pass its exact field name, for example `--allow-change reranker`. The change is still listed in the report. A reranking diagnosis requires the same ordered input chunks, including their document IDs.
+
+The local check compared two independent runs of all 65 cases. All Hit@1 outcomes matched. A separate fault-injected copy exercised retrieval loss, reranking loss, and missing evidence. See [TASKS.md](TASKS.md) for the observed cases.

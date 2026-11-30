@@ -2,6 +2,8 @@ import argparse
 import json
 from pathlib import Path
 
+from evaltrace.batch import compare_runs
+
 
 def compare(baseline, candidate):
     identity = ("case_id", "query", "gold_doc_ids", "pipeline")
@@ -51,13 +53,20 @@ def main():
     command = commands.add_parser("compare")
     command.add_argument("--baseline", type=Path, required=True)
     command.add_argument("--candidate", type=Path, required=True)
+    batch = commands.add_parser("compare-batch", help="Compare two runs by document-level Hit@1")
+    batch.add_argument("--baseline", type=Path, required=True)
+    batch.add_argument("--candidate", type=Path, required=True)
+    batch.add_argument("--allow-change", action="append", default=[], metavar="PIPELINE_FIELD")
     args = parser.parse_args()
     try:
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
         if not isinstance(baseline, dict) or not isinstance(candidate, dict):
             raise ValueError("Both traces must be JSON objects")
-        result = compare(baseline, candidate)
+        if args.command == "compare-batch":
+            result = compare_runs(baseline, candidate, allowed_changes=args.allow_change)
+        else:
+            result = compare(baseline, candidate)
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))
