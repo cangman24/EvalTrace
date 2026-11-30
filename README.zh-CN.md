@@ -74,3 +74,13 @@ python tools/investigate_rerun.py --source $source --case-id r002 --reference-ru
 ```
 
 Pydantic AI 先调用 `inspect_reference`，再调用 `rerun_fixed_candidates`。工具真实执行固定候选复跑，输出校验器依据报告检查 Hit@1 结论。这条命令使用确定性的离线模型驱动来验证集成，调用线上模型 0 次。
+
+## 对比三种诊断策略
+
+安装第三轮依赖后，运行随仓库提供的四样本对照。
+
+```powershell
+python tools/benchmark_diagnosis.py --baseline examples/diagnosis-smoke/baseline.json --candidate examples/diagnosis-smoke/candidate.json --labels examples/diagnosis-smoke-labels.json --report .local/round3/diagnosis-smoke.json
+```
+
+样例来自本地真实评测及其标明来源的故障注入副本。报告记录每种策略的预测、工具调用和模型请求次数。离线驱动复用基线规则，因此分数仅用于验收集成和计分。配置模型提供方及其依赖后，可通过 `--model` 指定 Pydantic AI 的模型 ID，报告将记录模型返回的 Token 用量。

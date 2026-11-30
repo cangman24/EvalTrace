@@ -1,0 +1,6 @@
+{
+  "r001": "retrieval",
+  "r002": "reranking",
+  "r003": "no_regression",
+  "r004": "insufficient_evidence"
+}

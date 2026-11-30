@@ -74,3 +74,13 @@ python tools/investigate_rerun.py --source $source --case-id r002 --reference-ru
 ```
 
 Pydantic AI calls `inspect_reference`, then `rerun_fixed_candidates`. The fixed-input rerun is real, and the final Hit@1 claim is checked against its evidence. This command uses a deterministic offline model driver to verify the integration and makes zero hosted model calls.
+
+## Score diagnosis strategies
+
+After installing the third-round dependencies, run the bundled four-case comparison:
+
+```powershell
+python tools/benchmark_diagnosis.py --baseline examples/diagnosis-smoke/baseline.json --candidate examples/diagnosis-smoke/candidate.json --labels examples/diagnosis-smoke-labels.json --report .local/round3/diagnosis-smoke.json
+```
+
+The fixtures are a subset of the observed evaluation and its labeled fault-injected counterpart. The report shows each prediction, tool calls and model requests. The offline driver uses the same rule as the baseline, so these scores verify integration and scoring. For a model evaluation, add `--model` with a Pydantic AI model ID after configuring its provider and dependencies. The report then includes reported token usage.
