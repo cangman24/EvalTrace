@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 from pydantic_ai import Agent, ModelRetry, RunContext
-from pydantic_ai.exceptions import AgentRunError
+from pydantic_ai.exceptions import AgentRunError, ModelHTTPError
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart, UserPromptPart
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.usage import RunUsage, UsageLimits
@@ -122,6 +122,7 @@ async def run_model(model, strategy, case_id, trace, offline, *, local=False):
     if not is_multi:
         prompt["evidence"] = trace
     usage = RunUsage()
+    http_status = None
     try:
         result = await target.run(
             json.dumps(prompt, ensure_ascii=False), model=model, deps=deps if is_multi else None,
@@ -136,10 +137,13 @@ async def run_model(model, strategy, case_id, trace, offline, *, local=False):
             raise
         prediction = None
         error = type(exc).__name__
+        if isinstance(exc, ModelHTTPError):
+            http_status = exc.status_code
 
     return {
         "prediction": prediction,
         "error": error,
+        "http_status": http_status,
         "tool_calls": deps.calls,
         "model_requests": usage.requests,
         "input_tokens": None if offline else usage.input_tokens,
