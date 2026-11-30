@@ -7,12 +7,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from time import perf_counter
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai.exceptions import AgentRunError
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart, UserPromptPart
 from pydantic_ai.models.function import FunctionModel
-from pydantic_ai.usage import UsageLimits
+from pydantic_ai.usage import RunUsage, UsageLimits
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from evaltrace.batch import compare_case, compare_runs, index_cases
@@ -112,20 +114,32 @@ def offline_model(messages, info):
     })])
 
 
-async def run_model(model, strategy, case_id, trace, offline):
+async def run_model(model, strategy, case_id, trace, offline, *, local=False):
     deps = Evidence(trace)
     is_multi = strategy == "multi_step"
     target = multi if is_multi else single
     prompt = {"case_id": case_id}
     if not is_multi:
         prompt["evidence"] = trace
-    result = await target.run(
-        json.dumps(prompt, ensure_ascii=False), model=model, deps=deps if is_multi else None,
-        usage_limits=UsageLimits(request_limit=5 if is_multi else 1, tool_calls_limit=4),
-    )
-    usage = result.usage
+    usage = RunUsage()
+    try:
+        result = await target.run(
+            json.dumps(prompt, ensure_ascii=False), model=model, deps=deps if is_multi else None,
+            usage_limits=UsageLimits(request_limit=5 if is_multi else 1, tool_calls_limit=4),
+            usage=usage,
+            model_settings={"temperature": 0, "max_tokens": 256} if local else None,
+        )
+        prediction = result.output.diagnosis
+        error = None
+    except AgentRunError as exc:
+        if offline:
+            raise
+        prediction = None
+        error = type(exc).__name__
+
     return {
-        "prediction": result.output.diagnosis,
+        "prediction": prediction,
+        "error": error,
         "tool_calls": deps.calls,
         "model_requests": usage.requests,
         "input_tokens": None if offline else usage.input_tokens,
@@ -133,14 +147,34 @@ async def run_model(model, strategy, case_id, trace, offline):
     }
 
 
-async def evaluate(baseline, candidate, labels, model_name=None):
+def local_model(model_name, base_url):
+    endpoint = urlsplit(base_url)
+    if (
+        endpoint.scheme not in {"http", "https"}
+        or endpoint.hostname not in {"127.0.0.1", "localhost", "::1"}
+        or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment
+        or endpoint.path.rstrip("/") != "/v1"
+    ):
+        raise ValueError("--base-url must be a loopback URL ending in /v1")
+    from pydantic_ai.models.openai import OpenAIChatModel
+    from pydantic_ai.providers.openai import OpenAIProvider
+
+    return OpenAIChatModel(
+        model_name,
+        provider=OpenAIProvider(base_url=base_url, api_key="local-evaltrace"),
+    )
+
+
+async def evaluate(baseline, candidate, labels, model_name=None, *, base_url=None):
     if not compare_runs(baseline, candidate)["comparable"]:
         raise ValueError("The two runs must be comparable before benchmarking")
     if not isinstance(labels, dict) or not labels:
         raise ValueError("Labels must be a nonempty mapping of case IDs to diagnoses")
     left, right = index_cases(baseline), index_cases(candidate)
     valid_labels = set(Diagnosis.__args__)
-    model = model_name or FunctionModel(offline_model)
+    model = local_model(model_name, base_url) if base_url else model_name
+    if model is None:
+        model = FunctionModel(offline_model)
     cases = []
     for case_id, expected in labels.items():
         if case_id not in left or case_id not in right or not isinstance(expected, str) or expected not in valid_labels:
@@ -149,17 +183,23 @@ async def evaluate(baseline, candidate, labels, model_name=None):
         strategies = {"fixed_rule": {"prediction": rule(case_id, trace), "model_requests": 0, "tool_calls": []}}
         for name in ("single_prompt", "multi_step"):
             started = perf_counter()
-            strategies[name] = await run_model(model, name, case_id, trace, not model_name)
+            strategies[name] = await run_model(
+                model, name, case_id, trace, not model_name, local=base_url is not None
+            )
             strategies[name]["elapsed_ms"] = round((perf_counter() - started) * 1000)
         cases.append({"case_id": case_id, "expected": expected, "strategies": strategies})
 
     return {
-        "mode": "hosted_or_local_model" if model_name else "offline_integration_smoke",
+        "mode": "local_model" if base_url else ("configured_model" if model_name else "offline_integration_smoke"),
         "model": model_name,
         "case_count": len(cases),
         "correct": {
             name: sum(case["strategies"][name]["prediction"] == case["expected"] for case in cases)
             for name in ("fixed_rule", "single_prompt", "multi_step")
+        },
+        "failed": {
+            name: sum(case["strategies"][name].get("error") is not None for case in cases)
+            for name in ("single_prompt", "multi_step")
         },
         "cases": cases,
     }
@@ -170,7 +210,10 @@ def main():
     for name in ("baseline", "candidate", "labels", "report"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--model", help="Pydantic AI model ID. Omit for the offline integration smoke test")
+    parser.add_argument("--base-url", help="Loopback OpenAI-compatible endpoint ending in /v1")
     args = parser.parse_args()
+    if args.base_url and not args.model:
+        parser.error("--base-url requires --model")
     if args.model and args.model.split(":", 1)[0] in {"test", "function"}:
         parser.error("Omit --model to use the labeled offline driver")
     inputs = (args.baseline, args.candidate, args.labels)
@@ -180,7 +223,7 @@ def main():
         baseline, candidate, labels = (
             json.loads(path.read_text(encoding="utf-8")) for path in inputs
         )
-        report = asyncio.run(evaluate(baseline, candidate, labels, args.model))
+        report = asyncio.run(evaluate(baseline, candidate, labels, args.model, base_url=args.base_url))
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError) as error:

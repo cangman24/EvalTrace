@@ -1,2 +1,2 @@
 -r requirements-round1.txt
-pydantic-ai-slim==1.107.11
+pydantic-ai-slim[openai]==1.107.11
