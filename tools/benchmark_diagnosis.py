@@ -184,8 +184,19 @@ async def evaluate(baseline, candidate, labels, model_name=None, *, base_url=Non
         if case_id not in left or case_id not in right or not isinstance(expected, str) or expected not in valid_labels:
             raise ValueError(f"Invalid label or missing case: {case_id}")
         trace = {"baseline": evidence_view(left[case_id]), "candidate": evidence_view(right[case_id])}
-        strategies = {"fixed_rule": {"prediction": rule(case_id, trace), "model_requests": 0, "tool_calls": []}}
+        prediction = rule(case_id, trace)
+        strategies = {"fixed_rule": {"prediction": prediction, "model_requests": 0, "tool_calls": []}}
         for name in ("single_prompt", "multi_step"):
+            if prediction == "insufficient_evidence":
+                strategies[name] = {
+                    "prediction": "insufficient_evidence",
+                    "skipped": "evidence_preflight",
+                    "model_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "tool_calls": [],
+                }
+                continue
             started = perf_counter()
             strategies[name] = await run_model(
                 model, name, case_id, trace, not model_name, local=base_url is not None
