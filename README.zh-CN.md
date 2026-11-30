@@ -62,3 +62,15 @@ python tools/export_adaptive_rag.py --source $source --case-id r002 --reference-
 ```
 
 导出器对照真实参考运行，核验评测集、语料、检索配置、有序候选片段和词面精排结果。两种排序共用候选片段和输出上限。对 `r002`，两种模式都把 `shipping` 放在首位。词面精排把 `coupons` 排在第 3，跳过精排时排第 5。
+
+## 通过 Agent 取证和复跑
+
+安装第三轮依赖后，使用同一份真实批次运行两个工具。
+
+```powershell
+python -m pip install -r requirements-round3.txt
+$source = '.local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8'
+python tools/investigate_rerun.py --source $source --case-id r002 --reference-run .local/round2/baseline.json --report .local/round3/r002-agent.json
+```
+
+Pydantic AI 先调用 `inspect_reference`，再调用 `rerun_fixed_candidates`。工具真实执行固定候选复跑，输出校验器依据报告检查 Hit@1 结论。这条命令使用确定性的离线模型驱动来验证集成，调用线上模型 0 次。

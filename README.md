@@ -62,3 +62,15 @@ python tools/export_adaptive_rag.py --source $source --case-id r002 --reference-
 ```
 
 The exporter checks the dataset, corpus, pipeline, ordered chunks and lexical ranking against the observed reference. It then reports lexical reranking and passthrough using the same retrieved chunks and output limit. For `r002`, both modes put `shipping` first. Lexical reranking places `coupons` third, versus fifth with passthrough.
+
+## Inspect and rerun through the Agent
+
+Install the third-round dependencies, then use the same observed batch to exercise the two tools.
+
+```powershell
+python -m pip install -r requirements-round3.txt
+$source = '.local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8'
+python tools/investigate_rerun.py --source $source --case-id r002 --reference-run .local/round2/baseline.json --report .local/round3/r002-agent.json
+```
+
+Pydantic AI calls `inspect_reference`, then `rerun_fixed_candidates`. The fixed-input rerun is real, and the final Hit@1 claim is checked against its evidence. This command uses a deterministic offline model driver to verify the integration and makes zero hosted model calls.
