@@ -1,0 +1,67 @@
+import argparse
+import json
+from pathlib import Path
+
+
+def compare(baseline, candidate):
+    identity = ("case_id", "query", "gold_doc_ids", "pipeline")
+    for field in identity:
+        if field not in baseline or field not in candidate or baseline[field] != candidate[field]:
+            raise ValueError(f"Traces must have matching {field}")
+
+    gold_ids = baseline["gold_doc_ids"]
+    if not isinstance(gold_ids, list) or len(gold_ids) != 1 or not isinstance(gold_ids[0], str) or not gold_ids[0]:
+        raise ValueError("Round 1 expects one nonempty gold document ID")
+
+    evidence = {}
+    missing = []
+    for name, trace in (("baseline", baseline), ("candidate", candidate)):
+        evidence[name] = {}
+        for field in ("pre_rerank", "post_rerank"):
+            documents = trace.get(field)
+            evidence[name][field] = documents
+            if not isinstance(documents, list) or not all(isinstance(doc, str) for doc in documents):
+                missing.append(f"{name}.{field}")
+        if not any(field.startswith(f"{name}.") for field in missing):
+            if not set(trace["post_rerank"]).issubset(trace["pre_rerank"]):
+                raise ValueError(f"{name}: reranked documents must come from the input candidates")
+
+    gold = gold_ids[0]
+    if missing:
+        verdict, stage = "insufficient_evidence", None
+    elif gold in baseline["post_rerank"] and gold not in candidate["pre_rerank"]:
+        verdict, stage = "regression_observed", "retrieval"
+    else:
+        verdict, stage = "no_retrieval_loss_established", None
+
+    return {
+        "case_id": baseline["case_id"],
+        "gold_doc_id": gold,
+        "candidate_origin": candidate.get("origin"),
+        "verdict": verdict,
+        "stage": stage,
+        "evidence": evidence,
+        "missing_evidence": missing,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Compare one retrieval trace pair.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser("compare")
+    command.add_argument("--baseline", type=Path, required=True)
+    command.add_argument("--candidate", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+        candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
+        if not isinstance(baseline, dict) or not isinstance(candidate, dict):
+            raise ValueError("Both traces must be JSON objects")
+        result = compare(baseline, candidate)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

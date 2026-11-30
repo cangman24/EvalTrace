@@ -1,0 +1,38 @@
+{
+  "case_id": "r001",
+  "gold_doc_id": "return_policy",
+  "candidate_origin": "fault_injected",
+  "verdict": "regression_observed",
+  "stage": "retrieval",
+  "evidence": {
+    "baseline": {
+      "pre_rerank": [
+        "pickup_return",
+        "return_policy",
+        "logistics_exception",
+        "warranty_jewelry",
+        "packaging_gift",
+        "installment_huabei"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "pickup_return",
+        "warranty_jewelry"
+      ]
+    },
+    "candidate": {
+      "pre_rerank": [
+        "pickup_return",
+        "logistics_exception",
+        "warranty_jewelry",
+        "packaging_gift",
+        "installment_huabei"
+      ],
+      "post_rerank": [
+        "pickup_return",
+        "warranty_jewelry"
+      ]
+    }
+  },
+  "missing_evidence": []
+}

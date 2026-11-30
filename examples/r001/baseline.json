@@ -1,0 +1,28 @@
+{
+  "case_id": "r001",
+  "query": "定制商品能不能七天无理由退货",
+  "gold_doc_ids": [
+    "return_policy"
+  ],
+  "pipeline": {
+    "source_commit": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+    "retrieval": "bm25+hash+rrf",
+    "reranker": "lexical",
+    "candidate_limit": 8,
+    "output_limit": 5
+  },
+  "origin": "observed",
+  "pre_rerank": [
+    "pickup_return",
+    "return_policy",
+    "logistics_exception",
+    "warranty_jewelry",
+    "packaging_gift",
+    "installment_huabei"
+  ],
+  "post_rerank": [
+    "return_policy",
+    "pickup_return",
+    "warranty_jewelry"
+  ]
+}
