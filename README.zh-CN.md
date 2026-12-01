@@ -134,3 +134,11 @@ python tools/verify_submission_recovery.py --directory .local/round4/my-first-su
 ```
 
 验收脚本在本地 SQLite 执行器已受理任务、提交尚未返回时终止自己的 Worker。DBOS 恢复工作流，ActionLens 在实验租约过期后返回 UNCERTAIN，独立的只读核对步骤按业务键找回受理记录。提交函数执行一次，执行器保存一条任务。第三次启动读取已完成的工作流，不再创建任务。本实验模拟本地执行器的任务受理，实际评测执行留待后续接入。半秒租约仅用于实验。
+
+## 执行已受理的评测任务
+
+```powershell
+python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-full-rerun
+```
+
+这条命令先完成提交回执恢复，再两次调用本地执行器。执行器核对回执，持久化 RUNNING 和 SUCCEEDED 状态，固定候选执行 r002，第二次调用复用已保存的结果。新实验目录里生成 result.json、report.md 和 full-verification.json。实测创建一条任务，执行一次评测，两种排序策略首位均为金标。本实验中断的是提交阶段；执行器在 RUNNING 期间崩溃的恢复仍需人工核对。

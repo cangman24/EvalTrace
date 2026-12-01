@@ -134,3 +134,11 @@ python tools/verify_submission_recovery.py --directory .local/round4/my-first-su
 ```
 
 The verifier kills its own worker after a local SQLite executor has accepted a job but before the submission returns. DBOS resumes the workflow, ActionLens reports UNCERTAIN after the experiment lease expires, and a separate read-only reconciliation step finds the existing acceptance record. The business submission runs once and the executor stores one job. A third worker retrieves the successful workflow without creating another job. This is a local executor simulation of submission acceptance. Executing the queued evaluation is a later integration. The half-second lease is an experiment setting.
+
+## Execute the accepted evaluation job
+
+```powershell
+python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-full-rerun
+```
+
+This runs acceptance recovery, then invokes the local executor twice. The executor checks the receipt, persists RUNNING and SUCCEEDED states, executes r002 on fixed candidates, and reuses its stored result on the second invocation. It produces result.json, report.md and full-verification.json in the fresh experiment directory. The observed run created one job and executed one evaluation. Both ranking strategies retained a gold top document. Executor crashes during RUNNING require review; this experiment interrupts the submission before evaluation execution.
