@@ -1,0 +1,174 @@
+{
+  "planned": 15,
+  "recovered": 15,
+  "failed": 0,
+  "results": [
+    {
+      "stage": "submission",
+      "trial": 2,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 12902,
+      "api_requests": 0
+    },
+    {
+      "stage": "submission",
+      "trial": 1,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 14196,
+      "api_requests": 0
+    },
+    {
+      "stage": "submission",
+      "trial": 3,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 14035,
+      "api_requests": 0
+    },
+    {
+      "stage": "submission",
+      "trial": 4,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 7941,
+      "api_requests": 0
+    },
+    {
+      "stage": "submission",
+      "trial": 5,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 8910,
+      "api_requests": 0
+    },
+    {
+      "stage": "execution",
+      "trial": 1,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 2,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 7001,
+      "api_requests": 0
+    },
+    {
+      "stage": "execution",
+      "trial": 2,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 2,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 6882,
+      "api_requests": 0
+    },
+    {
+      "stage": "execution",
+      "trial": 4,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 2,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 5968,
+      "api_requests": 0
+    },
+    {
+      "stage": "execution",
+      "trial": 3,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 2,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 6886,
+      "api_requests": 0
+    },
+    {
+      "stage": "execution",
+      "trial": 5,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 2,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 6830,
+      "api_requests": 0
+    },
+    {
+      "stage": "result",
+      "trial": 1,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 4858,
+      "api_requests": 0
+    },
+    {
+      "stage": "result",
+      "trial": 2,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 4880,
+      "api_requests": 0
+    },
+    {
+      "stage": "result",
+      "trial": 3,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 5839,
+      "api_requests": 0
+    },
+    {
+      "stage": "result",
+      "trial": 4,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 5018,
+      "api_requests": 0
+    },
+    {
+      "stage": "result",
+      "trial": 5,
+      "recovered": true,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "successful_results": 1,
+      "duplicate_jobs": 0,
+      "restart_to_success_ms": 5182,
+      "api_requests": 0
+    }
+  ],
+  "failures": [],
+  "api_requests": 0
+}

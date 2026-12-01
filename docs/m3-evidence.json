@@ -1,0 +1,310 @@
+{
+  "run_id": 46611015841,
+  "tested_commit": "91bcf769a1d518518c3639ad6903a5b227757eb5",
+  "artifact_id": 15469271380,
+  "unit_tests": 36,
+  "recovery": {
+    "planned": 15,
+    "recovered": 15,
+    "failed": 0,
+    "results": [
+      {
+        "stage": "submission",
+        "trial": 2,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8529,
+        "api_requests": 0
+      },
+      {
+        "stage": "submission",
+        "trial": 1,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8525,
+        "api_requests": 0
+      },
+      {
+        "stage": "submission",
+        "trial": 3,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8535,
+        "api_requests": 0
+      },
+      {
+        "stage": "submission",
+        "trial": 5,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8694,
+        "api_requests": 0
+      },
+      {
+        "stage": "submission",
+        "trial": 4,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8911,
+        "api_requests": 0
+      },
+      {
+        "stage": "execution",
+        "trial": 1,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 2,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8555,
+        "api_requests": 0
+      },
+      {
+        "stage": "execution",
+        "trial": 3,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 2,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8689,
+        "api_requests": 0
+      },
+      {
+        "stage": "execution",
+        "trial": 2,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 2,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 8617,
+        "api_requests": 0
+      },
+      {
+        "stage": "execution",
+        "trial": 4,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 2,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 10137,
+        "api_requests": 0
+      },
+      {
+        "stage": "result",
+        "trial": 1,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 6125,
+        "api_requests": 0
+      },
+      {
+        "stage": "execution",
+        "trial": 5,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 2,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 7542,
+        "api_requests": 0
+      },
+      {
+        "stage": "result",
+        "trial": 2,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 6405,
+        "api_requests": 0
+      },
+      {
+        "stage": "result",
+        "trial": 3,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 5920,
+        "api_requests": 0
+      },
+      {
+        "stage": "result",
+        "trial": 4,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 6151,
+        "api_requests": 0
+      },
+      {
+        "stage": "result",
+        "trial": 5,
+        "recovered": true,
+        "accepted_jobs": 1,
+        "evaluation_attempts": 1,
+        "successful_results": 1,
+        "duplicate_jobs": 0,
+        "restart_to_success_ms": 5634,
+        "api_requests": 0
+      }
+    ],
+    "failures": [],
+    "api_requests": 0
+  },
+  "meta": {
+    "protocol_digest": "32879afbaef2a95dd595b986477042a19a74f2543d34a95ef6f9e4e2385f839d",
+    "baseline_cases": 36,
+    "normal_passed": 36,
+    "mutant_versions": 3,
+    "mutants_rejected": 3,
+    "outcomes": {
+      "normal": {
+        "case_count": 36,
+        "failed_cases": [],
+        "failed_count": 0,
+        "gate": "accepted",
+        "source_digest": "54bad205f69e717db6c537980608c1d2f07953b36a5e4325f3f883473900c9bf"
+      },
+      "suppress_supported_causes": {
+        "case_count": 36,
+        "failed_cases": [
+          "m3-001",
+          "m3-002",
+          "m3-003",
+          "m3-004",
+          "m3-005",
+          "m3-006",
+          "m3-007",
+          "m3-008",
+          "m3-009",
+          "m3-010",
+          "m3-011",
+          "m3-012",
+          "m3-013",
+          "m3-014",
+          "m3-015",
+          "m3-016",
+          "m3-017",
+          "m3-018",
+          "m3-019",
+          "m3-020",
+          "m3-021",
+          "m3-022"
+        ],
+        "failed_count": 22,
+        "gate": "rejected",
+        "source_digest": "7f760c5ae3a4f5f01dd9dcc1085a27047ccea940f3b4a709b51f69d06a186cab"
+      },
+      "force_reranking_default": {
+        "case_count": 36,
+        "failed_cases": [
+          "m3-017",
+          "m3-018",
+          "m3-019",
+          "m3-020",
+          "m3-021",
+          "m3-022",
+          "m3-023",
+          "m3-024",
+          "m3-025",
+          "m3-026",
+          "m3-027",
+          "m3-028",
+          "m3-029",
+          "m3-030",
+          "m3-031",
+          "m3-032"
+        ],
+        "failed_count": 16,
+        "gate": "rejected",
+        "source_digest": "6015f77714ad0150558a0edd1f3f9f414d3d7739c0efd910faae499a9a164cf9"
+      },
+      "allow_multiple_changed_inputs": {
+        "case_count": 36,
+        "failed_cases": [
+          "m3-033",
+          "m3-034",
+          "m3-035",
+          "m3-036"
+        ],
+        "failed_count": 4,
+        "gate": "rejected",
+        "source_digest": "daab9710a0abc8d21d525c7cb889d495f6c34c0c3549a8c297f98747187f0601"
+      }
+    },
+    "api_requests": 0
+  },
+  "offline": {
+    "mode": "offline_integration",
+    "dataset_type": "frozen synthetic controlled-change acceptance",
+    "top3": null,
+    "strategies": {
+      "rule": {
+        "correct": 36,
+        "denominator": 36,
+        "completed": 36,
+        "failed": 0,
+        "not_run": 0,
+        "p50_ms": 0.0,
+        "model_requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "accepted_causal_claims": 22,
+        "evidence_supported": 22
+      },
+      "single_prompt": {
+        "correct": 36,
+        "denominator": 36,
+        "completed": 36,
+        "failed": 0,
+        "not_run": 0,
+        "p50_ms": 7.0,
+        "model_requests": 36,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "accepted_causal_claims": 22,
+        "evidence_supported": 22
+      },
+      "multi_step": {
+        "correct": 36,
+        "denominator": 36,
+        "completed": 36,
+        "failed": 0,
+        "not_run": 0,
+        "p50_ms": 17.0,
+        "model_requests": 144,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "accepted_causal_claims": 22,
+        "evidence_supported": 22
+      }
+    },
+    "protocol_digest": "32879afbaef2a95dd595b986477042a19a74f2543d34a95ef6f9e4e2385f839d"
+  }
+}

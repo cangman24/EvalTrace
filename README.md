@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[M3 real-model comparison, fifteen recovery trials and meta-regression (Chinese)](docs/m3.zh-CN.md) publishes frozen cases, the initial schema failure, repaired verification and costs.
+
 [M2 cross-pipeline protocol and investigation tools (Chinese)](docs/m2.zh-CN.md) adds the shared investigate CLI, SQLite FTS5 adapter and content-addressed evidence.
 
 [M1 durable investigation and CI failure-to-fix walkthrough (Chinese)](docs/m1.zh-CN.md) includes a real controlled ranking regression, automatic investigation and a successful repaired run.

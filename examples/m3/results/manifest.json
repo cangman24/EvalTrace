@@ -1,0 +1,223 @@
+{
+  "protocol_digest": "32879afbaef2a95dd595b986477042a19a74f2543d34a95ef6f9e4e2385f839d",
+  "cases": [
+    {
+      "case_id": "m3-001",
+      "scenario": "config",
+      "query": "Does remote delivery cost extra",
+      "bundle_digest": "c26772a8b0151cf7db490d1ce364efba39661593d0230141ed8adb06da329bf7"
+    },
+    {
+      "case_id": "m3-002",
+      "scenario": "config",
+      "query": "When does delivery tracking update",
+      "bundle_digest": "4c9f34092754a6ea1288c0daa1f6505a0a27aa339df07e344b853c6472973b7a"
+    },
+    {
+      "case_id": "m3-003",
+      "scenario": "config",
+      "query": "Can delivery address change",
+      "bundle_digest": "bfe889cfe6097c28f5d9c47aaa315816f54e569d19f7d96a7d53ddb8b3a1ef44"
+    },
+    {
+      "case_id": "m3-004",
+      "scenario": "config",
+      "query": "How does delivery insurance work",
+      "bundle_digest": "5823dae92adceba857f672542a2c78e580311e34f879275d014eb070e36efad1"
+    },
+    {
+      "case_id": "m3-005",
+      "scenario": "config",
+      "query": "Is weekend delivery available",
+      "bundle_digest": "9bc54051dc5171f2b7f40c2bf9284322a5211baf8ce17fa03614c2a0f1ea9c4c"
+    },
+    {
+      "case_id": "m3-006",
+      "scenario": "config",
+      "query": "Can delivery timing change",
+      "bundle_digest": "59ea195f93f168b89aa2b254a420c150f618caa0d6cf94962f90871431f52355"
+    },
+    {
+      "case_id": "m3-007",
+      "scenario": "code",
+      "query": "Which returns need approval",
+      "bundle_digest": "b16e1cf244b027a64e9f2e6c23cfaf519b8cb92c7022d4b1a615cff248f03248"
+    },
+    {
+      "case_id": "m3-008",
+      "scenario": "code",
+      "query": "How are returns fees calculated",
+      "bundle_digest": "72b388af8cd2f36d580272059689657d63dc5ca89fdcc77ee7dd2e9990bed266"
+    },
+    {
+      "case_id": "m3-009",
+      "scenario": "code",
+      "query": "Can returns packaging be opened",
+      "bundle_digest": "320798320e99a6c813fe6413a06ad326aef38c9acb4a3ae04ef6ada4fe58ec6e"
+    },
+    {
+      "case_id": "m3-010",
+      "scenario": "code",
+      "query": "When do returns refunds arrive",
+      "bundle_digest": "f9011223e461c9c39538316886042675533a44e7403656316ce585d508e65629"
+    },
+    {
+      "case_id": "m3-011",
+      "scenario": "model",
+      "query": "Which returns are excluded",
+      "bundle_digest": "86e5db91df0d5bfbecb34b1ceb4b7a327a9cde3c9710298994bb459fe7bd25de"
+    },
+    {
+      "case_id": "m3-012",
+      "scenario": "model",
+      "query": "How can returns status update",
+      "bundle_digest": "b0534e2181cd1a0155a20416d8d5e2ce43f33623911573ccc496c645f8dde256"
+    },
+    {
+      "case_id": "m3-013",
+      "scenario": "model",
+      "query": "When does warranty coverage start",
+      "bundle_digest": "570f917e94b1123c5691c7d5be43419709a035feeed8283d3be20e24e1959dda"
+    },
+    {
+      "case_id": "m3-014",
+      "scenario": "model",
+      "query": "Which warranty faults qualify",
+      "bundle_digest": "6effd54eb43860fd67f48e8fc11750402dec1ecfd8f926365a23cb9823a7f0d3"
+    },
+    {
+      "case_id": "m3-015",
+      "scenario": "model",
+      "query": "How does warranty repair work",
+      "bundle_digest": "878f26dff5028e252095de70816d751c110a47da7be352dd38fd666630a4c200"
+    },
+    {
+      "case_id": "m3-016",
+      "scenario": "model",
+      "query": "Can warranty ownership transfer",
+      "bundle_digest": "1cf8c44520e1084f7cc4a4e69dc270818c3d31a681f9523ceb05f03c4ca98341"
+    },
+    {
+      "case_id": "m3-017",
+      "scenario": "index",
+      "query": "Which warranty documents matter",
+      "bundle_digest": "7080da0e06536184a5f29068293631621dc1a3735217f78e5be44cfee748aaa8"
+    },
+    {
+      "case_id": "m3-018",
+      "scenario": "index",
+      "query": "Does warranty cover accessories",
+      "bundle_digest": "a5c36454c084ebc998cce9b94bb26f03fdf96f421be6440e681a372a8192cebd"
+    },
+    {
+      "case_id": "m3-019",
+      "scenario": "index",
+      "query": "When does payment settlement complete",
+      "bundle_digest": "0fa9a01f24b7d61d36116596c83457331c6b14dbf724d5c95e414d91f2f55cb1"
+    },
+    {
+      "case_id": "m3-020",
+      "scenario": "index",
+      "query": "Which payment methods qualify",
+      "bundle_digest": "c84968fb9c52c13ed39008ebe5d5936541fae060033d1420fff83c9fb60e6b8e"
+    },
+    {
+      "case_id": "m3-021",
+      "scenario": "index",
+      "query": "Can payment invoice change",
+      "bundle_digest": "07fb2d0159a71ab99f542ce30f9585c31bf256afd012462eccf1e39b33140e7c"
+    },
+    {
+      "case_id": "m3-022",
+      "scenario": "index",
+      "query": "How do payment refunds work",
+      "bundle_digest": "06eda1ed26f638724fc974ec4985b95e58d37ab971d49064008f9262bfd69c2d"
+    },
+    {
+      "case_id": "m3-023",
+      "scenario": "unchanged",
+      "query": "Why does payment verification fail",
+      "bundle_digest": "273d2b559fa067bbacf4db869d746aef3e2e3b4ebf77c10812f7933dc889f9e7"
+    },
+    {
+      "case_id": "m3-024",
+      "scenario": "unchanged",
+      "query": "Can payment currency change",
+      "bundle_digest": "912ac53eec63ab5e2dbca26031b2bb2abf62717fa45ddd2d7344c56d8a993867"
+    },
+    {
+      "case_id": "m3-025",
+      "scenario": "unchanged",
+      "query": "How does account recovery work",
+      "bundle_digest": "9fddc891f19b4942be289a379810cb0b18e1084fa131c0b09235490f7e8936de"
+    },
+    {
+      "case_id": "m3-026",
+      "scenario": "unchanged",
+      "query": "Can account email change",
+      "bundle_digest": "30de09db3b251be65715aee649eaff51da86b8430f194cf0cc3a1693fb30b3d0"
+    },
+    {
+      "case_id": "m3-027",
+      "scenario": "unchanged",
+      "query": "When does account access expire",
+      "bundle_digest": "591679f4ebc1e09df63a2e4856b3f34d1f3ee8e11edc2986ef49fd6704e70f50"
+    },
+    {
+      "case_id": "m3-028",
+      "scenario": "unchanged",
+      "query": "Which account permissions apply",
+      "bundle_digest": "1759ace79e6ed652ba66f572204e523e2d596cc73b1ef8b164d262ed0bbb827c"
+    },
+    {
+      "case_id": "m3-029",
+      "scenario": "missing",
+      "query": "How can account identity verify",
+      "bundle_digest": "d264f95afbf3542d215089fbda6ef123e0101210b8d6286ee5f80ccdffcff3ed"
+    },
+    {
+      "case_id": "m3-030",
+      "scenario": "missing",
+      "query": "Can account ownership transfer",
+      "bundle_digest": "0216911c2201ee26d608b1e79b5bfa5a31d670ddd28c5c6506044321e5c3a78e"
+    },
+    {
+      "case_id": "m3-031",
+      "scenario": "missing",
+      "query": "When does security review start",
+      "bundle_digest": "0b4cc6b5398d5efcf9b3440d1037cd3e5ab818323896e9e48ab6bfe0fb7cecad"
+    },
+    {
+      "case_id": "m3-032",
+      "scenario": "missing",
+      "query": "Which security events require action",
+      "bundle_digest": "991ae936b749112ee1584f0f5c09299609b52c7c02d88ad9ec9c27c3afa8f864"
+    },
+    {
+      "case_id": "m3-033",
+      "scenario": "mixed",
+      "query": "How does security token expire",
+      "bundle_digest": "ac3fafd18bc71a7693497fd6398e9455d8fb8fbbc25c305ef85badd436401e5c"
+    },
+    {
+      "case_id": "m3-034",
+      "scenario": "mixed",
+      "query": "Can security policy change",
+      "bundle_digest": "ba19d327ec3381fbf2fe6e3d92af3ae801b9c235d28a36981e4eca804fefc78b"
+    },
+    {
+      "case_id": "m3-035",
+      "scenario": "mixed",
+      "query": "Where do security logs appear",
+      "bundle_digest": "42e36a2317333a34f7d0da628274eb3ba90977a752b0d28381416ec8eba98d6d"
+    },
+    {
+      "case_id": "m3-036",
+      "scenario": "mixed",
+      "query": "How does security approval work",
+      "bundle_digest": "91e1ad66865faa94fc12e997502f69ebc24ec7031f98f3886e291cee3e0eed16"
+    }
+  ],
+  "labels_digest": "b23d2adcdaabe9608ccab4a27f8b4d2b99bae000e5f8283b5d2a275624f148fe",
+  "dataset_type": "synthetic controlled-change acceptance"
+}

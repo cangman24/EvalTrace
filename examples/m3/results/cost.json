@@ -1,0 +1,18 @@
+{
+  "authorized_budget_cny": 3,
+  "account_balance_decrease_cny": 0.11,
+  "conservative_upper_cny": 2.0509259999999996,
+  "http_requests": 299,
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "reserve_conversion_factor": 10,
+  "environment": {
+    "python": "3.12.16",
+    "pydantic-ai-slim": "1.107.11",
+    "dbos": "3.7.0",
+    "actionlens": "1.5.5"
+  },
+  "notes": [
+    "Balance difference has provider display precision and may include concurrent account activity.",
+    "Conservative reserve uses peak/cache-miss prices and a factor of 10 CNY per USD as allowance."
+  ]
+}

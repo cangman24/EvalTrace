@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+[M3 真实模型对照、15次恢复与元回归](docs/m3.zh-CN.md)记录冻结案例、首轮接口失败、修复复验及预算。
+
 [M2 跨管线协议与工具调查](docs/m2.zh-CN.md) 提供统一 investigate 命令、SQLite FTS5 适配及内容寻址证据。
 
 [M1 完整持久调查与真实 CI 失败闭环](docs/m1.zh-CN.md) 已完成。受控排序变更触发失败、自动取证复跑，修复后复验通过。
