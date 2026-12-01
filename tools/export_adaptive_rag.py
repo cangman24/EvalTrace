@@ -9,7 +9,7 @@ from pathlib import Path
 REVISION = "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8"
 
 
-async def capture(source, *, batch=False, case_id="r001", reference=None):
+async def capture(source, *, batch=False, case_id="r001", reference=None, reranker_mode="lexical", comparison_mode="passthrough"):
     sys.path.insert(0, str(source))
     from app.config.settings import Settings
     from app.providers.embeddings import HashEmbeddingProvider
@@ -32,11 +32,18 @@ async def capture(source, *, batch=False, case_id="r001", reference=None):
     settings = Settings(_env_file=None, testing=True)
     bm25, store, _ = await ingest_to_memory(str(knowledge), embedder, settings)
     retriever = HybridRetriever(bm25, VectorRetriever(store, embedder), rrf_k=60)
-    reranker = DocumentReranker(LexicalRerankProvider())
+    if reranker_mode not in {"lexical", "lexical-ascending"}:
+        raise ValueError("Unsupported lexical sorting mode")
+    class AscendingProvider(LexicalRerankProvider):
+        async def rerank(self, query, documents, *, top_n):
+            ranked = await super().rerank(query, documents, top_n=len(documents))
+            return sorted(ranked, key=lambda item: item[1])[:top_n]
+    provider = LexicalRerankProvider() if reranker_mode == "lexical" else AscendingProvider()
+    reranker = DocumentReranker(provider)
     pipeline = {
         "source_commit": REVISION,
         "retrieval": "bm25+hash+rrf",
-        "reranker": "lexical",
+        "reranker": reranker_mode,
         "candidate_limit": 8,
         "output_limit": 5,
     }
@@ -73,6 +80,12 @@ async def capture(source, *, batch=False, case_id="r001", reference=None):
             verify_reference(reference, metadata, case)
             # The control bypasses reranking and returns the first N input chunks.
             passthrough = document_ids(candidates[:pipeline["output_limit"]])
+            if comparison_mode == "lexical-ascending":
+                control = DocumentReranker(AscendingProvider())
+                passthrough = document_ids(await control.rerank(
+                    row["query"], candidates, top_n=pipeline["output_limit"]))
+            elif comparison_mode != "passthrough":
+                raise ValueError("Unsupported rerun comparison")
             gold = set(case["gold_doc_ids"])
             return {
                 **metadata,
@@ -81,11 +94,11 @@ async def capture(source, *, batch=False, case_id="r001", reference=None):
                 "experiment": {
                     "variable": "reranker",
                     "baseline": "lexical",
-                    "candidate": "passthrough",
+                    "candidate": comparison_mode,
                 },
                 "rankings": {
                     "lexical": ranking_result(gold, case["post_rerank"]),
-                    "passthrough": ranking_result(gold, passthrough),
+                    comparison_mode: ranking_result(gold, passthrough),
                 },
             }
         cases.append(case)

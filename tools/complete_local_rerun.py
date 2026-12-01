@@ -27,13 +27,13 @@ def source_fingerprint(source):
     return digest.hexdigest()
 
 
-def run_job(directory, source, reference_path):
+def run_job(directory, source, reference_path, comparison_mode='passthrough'):
     # This executor only performs local, read-only retrieval evaluation.
     with execution_lock(directory):
-        return _run_job(directory, source, reference_path)
+        return _run_job(directory, source, reference_path, comparison_mode)
 
 
-def _run_job(directory, source, reference_path):
+def _run_job(directory, source, reference_path, comparison_mode='passthrough'):
     reference_bytes = reference_path.read_bytes()
     reference = json.loads(reference_bytes)
     receipt = json.loads((directory / "receipt.json").read_text(encoding="utf-8"))
@@ -45,7 +45,7 @@ def _run_job(directory, source, reference_path):
         "case_id": "r002",
         "reference_sha256": hashlib.sha256(reference_bytes).hexdigest(),
         "source_sha256": source_fingerprint(source),
-        "comparison": ["lexical", "passthrough"],
+        "comparison": ["lexical", comparison_mode],
     }, sort_keys=True)
     with closing(sqlite3.connect(directory / "executor.sqlite", timeout=5)) as connection:
         connection.execute("""CREATE TABLE IF NOT EXISTS executions (
@@ -78,7 +78,8 @@ def _run_job(directory, source, reference_path):
 
     try:
         event(directory, "evaluation_started")
-        rerun = asyncio.run(capture(source, case_id="r002", reference=reference))
+        options = {} if comparison_mode == "passthrough" else {"comparison_mode": comparison_mode}
+        rerun = asyncio.run(capture(source, case_id="r002", reference=reference, **options))
         result = {
             "operation_id": operation_id,
             "job_id": job_id,

@@ -24,7 +24,7 @@ def executor_lookup(directory, operation_id):
     return {"job_id": row[0], "operation_id": operation_id} if row else None
 
 
-def configure_tool(directory):
+def configure_tool(directory, operation_id=OPERATION_ID):
     lens = al.ActionLens(project="evaltrace", storage_dir=Path(directory) / "governance")
 
     @lens.tool(name="submit_rerun", risk=al.RiskLevel.MUTATION,
@@ -33,7 +33,7 @@ def configure_tool(directory):
         event(directory, "submit_body_entered")
         with closing(sqlite3.connect(Path(directory) / "executor.sqlite")) as connection, connection:
             connection.execute("CREATE TABLE IF NOT EXISTS jobs (operation_id TEXT PRIMARY KEY, job_id TEXT NOT NULL)")
-            connection.execute("INSERT OR IGNORE INTO jobs VALUES (?, ?)", (operation_id, "job-r002"))
+            connection.execute("INSERT OR IGNORE INTO jobs VALUES (?, ?)", (operation_id, "job-r002" if operation_id == OPERATION_ID else "job-" + operation_id))
         event(directory, "executor_accepted")
         deadline = time.monotonic() + 40
         while not (Path(directory) / "release").exists():
@@ -43,17 +43,17 @@ def configure_tool(directory):
         return executor_lookup(directory, operation_id)
 
     context = context_from_dbos_workflow(
-        WORKFLOW_ID, tool_name="submit_rerun", step_id="submit",
+        (WORKFLOW_ID if operation_id == OPERATION_ID else "investigate-" + operation_id), tool_name="submit_rerun", step_id="submit",
         project="evaltrace",
     )
     return lens, DBOSStepRunner(submit), context
 
 
 @DBOS.step()
-def submit_step(directory):
-    lens, runner, context = configure_tool(directory)
+def submit_step(directory, operation_id=OPERATION_ID):
+    lens, runner, context = configure_tool(directory, operation_id)
     try:
-        result = runner.run(context, OPERATION_ID, idempotency_key=OPERATION_ID)
+        result = runner.run(context, operation_id, idempotency_key=operation_id)
         event(directory, "submit_result_" + result.status)
         return result.model_dump(mode="json")
     finally:
@@ -80,15 +80,15 @@ class ExecutorLookup:
 
 
 @DBOS.step()
-def reconcile_step(directory):
-    lens, runner, context = configure_tool(directory)
+def reconcile_step(directory, operation_id=OPERATION_ID):
+    lens, runner, context = configure_tool(directory, operation_id)
     try:
         resolution = lens.reconcile_uncertain(
-            OPERATION_ID, al.ProviderStatusReconciler(ExecutorLookup(directory))
+            operation_id, al.ProviderStatusReconciler(ExecutorLookup(directory))
         )
         if resolution.outcome != "CONFIRMED_SUCCEEDED":
             raise RuntimeError("External acceptance remains unknown")
-        result = runner.run(context, OPERATION_ID, idempotency_key=OPERATION_ID)
+        result = runner.run(context, operation_id, idempotency_key=operation_id)
         if result.status != "SUCCESS":
             raise RuntimeError(f"Reconciled submission returned {result.status}")
         event(directory, "reconciled_success")
