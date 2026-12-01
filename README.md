@@ -142,3 +142,13 @@ python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec0
 ```
 
 This runs acceptance recovery, then invokes the local executor twice. The executor checks the receipt, persists RUNNING and SUCCEEDED states, executes r002 on fixed candidates, and reuses its stored result on the second invocation. It produces result.json, report.md and full-verification.json in the fresh experiment directory. The observed run created one job and executed one evaluation. Both ranking strategies retained a gold top document. Executor crashes during RUNNING require review; this experiment interrupts the submission before evaluation execution.
+
+## Interrupt evaluation and result consumption
+
+```powershell
+python tools/verify_execution_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-execution-recovery
+```
+
+The experiment starts from a confirmed local acceptance, kills the evaluator after retrieval returns but before its result is committed, and reruns the read-only evaluation. It then kills a DBOS consumer after reading the completed executor result and verifies recovery. The observed counts are two evaluation attempts, one completion, and two result reads. The consumer result matches the executor record.
+
+An OS-managed local lock prevents concurrent evaluators from claiming the same experiment. A RUNNING execution is reclaimable only under the stored READ_ONLY policy and matching input identity. Legacy REVIEW records and failed executions remain blocked for review. This recovery applies to local read-only retrieval; the execution may run more than once.

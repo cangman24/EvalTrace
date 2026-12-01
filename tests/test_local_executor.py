@@ -59,6 +59,23 @@ class LocalExecutorTests(unittest.TestCase):
             self.assertEqual(result["status"],"SUCCEEDED")
             self.assertEqual(capture.await_count,1)
 
+    def test_active_execution_lock_blocks_duplicate_work(self):
+        with executor.execution_lock(self.root):
+            with patch.object(executor,"capture",new_callable=AsyncMock) as capture:
+                with self.assertRaisesRegex(ValueError,"still holds"):
+                    self.run_job()
+                capture.assert_not_awaited()
+
+    def test_legacy_running_record_requires_review(self):
+        with patch.object(executor,"capture",new_callable=AsyncMock,return_value={"evidence":"result"}):
+            self.run_job()
+        with closing(sqlite3.connect(self.root/"executor.sqlite")) as connection,connection:
+            connection.execute("UPDATE executions SET status='RUNNING',result_json=NULL,replay_policy='REVIEW'")
+        with patch.object(executor,"capture",new_callable=AsyncMock) as capture:
+            with self.assertRaisesRegex(ValueError,"requires review: RUNNING"):
+                self.run_job()
+            capture.assert_not_awaited()
+
     def test_failed_execution_requires_review_before_retry(self):
         with patch.object(executor,"capture",new_callable=AsyncMock,side_effect=ValueError("invalid reference")) as capture:
             with self.assertRaises(ValueError):

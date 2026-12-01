@@ -9,6 +9,7 @@ import sqlite3
 
 from export_adaptive_rag import capture
 from recovery_worker import event
+from local_execution_lock import execution_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,6 +28,12 @@ def source_fingerprint(source):
 
 
 def run_job(directory, source, reference_path):
+    # This executor only performs local, read-only retrieval evaluation.
+    with execution_lock(directory):
+        return _run_job(directory, source, reference_path)
+
+
+def _run_job(directory, source, reference_path):
     reference_bytes = reference_path.read_bytes()
     reference = json.loads(reference_bytes)
     receipt = json.loads((directory / "receipt.json").read_text(encoding="utf-8"))
@@ -44,20 +51,29 @@ def run_job(directory, source, reference_path):
         connection.execute("""CREATE TABLE IF NOT EXISTS executions (
             operation_id TEXT PRIMARY KEY, input_identity TEXT NOT NULL,
             status TEXT NOT NULL, result_json TEXT, error_type TEXT)""")
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(executions)")}
+        if "replay_policy" not in columns:
+            connection.execute("ALTER TABLE executions ADD COLUMN replay_policy TEXT NOT NULL DEFAULT 'REVIEW'")
         connection.execute("BEGIN IMMEDIATE")
         accepted = connection.execute("SELECT job_id FROM jobs WHERE operation_id=?", (operation_id,)).fetchone()
         if accepted != (job_id,):
             raise ValueError("Receipt does not match the executor acceptance record")
         existing = connection.execute(
-            "SELECT input_identity,status,result_json FROM executions WHERE operation_id=?", (operation_id,)
+            "SELECT input_identity,status,result_json,replay_policy FROM executions WHERE operation_id=?", (operation_id,)
         ).fetchone()
         if existing:
             if existing[0] != identity:
                 raise ValueError("Operation ID is already bound to different execution inputs")
-            if existing[1] != "SUCCEEDED":
+            if existing[1] == "SUCCEEDED":
+                return json.loads(existing[2])
+            if existing[1] != "RUNNING" or existing[3] != "READ_ONLY":
                 raise ValueError(f"Existing execution requires review: {existing[1]}")
-            return json.loads(existing[2])
-        connection.execute("INSERT INTO executions VALUES (?,?,'RUNNING',NULL,NULL)", (operation_id, identity))
+            event(directory, "evaluation_reclaimed")
+        else:
+            connection.execute(
+                "INSERT INTO executions (operation_id,input_identity,status,replay_policy) VALUES (?,?,'RUNNING','READ_ONLY')",
+                (operation_id, identity),
+            )
         connection.commit()
 
     try:

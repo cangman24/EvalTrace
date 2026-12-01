@@ -142,3 +142,13 @@ python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec0
 ```
 
 这条命令先完成提交回执恢复，再两次调用本地执行器。执行器核对回执，持久化 RUNNING 和 SUCCEEDED 状态，固定候选执行 r002，第二次调用复用已保存的结果。新实验目录里生成 result.json、report.md 和 full-verification.json。实测创建一条任务，执行一次评测，两种排序策略首位均为金标。本实验中断的是提交阶段；执行器在 RUNNING 期间崩溃的恢复仍需人工核对。
+
+## 中断评测执行与结果消费
+
+```powershell
+python tools/verify_execution_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-execution-recovery
+```
+
+实验从一条已确认的本地受理记录开始，在检索完成但结果尚未提交时终止执行器，再恢复这项只读评测。随后在 DBOS 消费者读到完成结果后终止进程，验证工作流恢复。实测评测尝试 2 次、完成 1 次、消费结果 2 次，消费者最终结果与执行器记录一致。
+
+操作系统管理的本机锁防止活跃执行器被重复认领。只有已标记 READ_ONLY 且输入身份一致的 RUNNING 记录可以恢复。旧记录默认 REVIEW，失败记录仍需核对。本机制用于本地只读检索，恢复时可能重新执行评测。
