@@ -4,6 +4,20 @@
 
 EvalTrace helps developers see where a RAG evaluation regressed. It compares two retrieval traces and shows the evidence behind a stage-level diagnosis.
 
+## Five-minute demo: no model key
+
+With Python 3.11+, run from the repository root. No dependencies are needed:
+
+```powershell
+python tools/demo_diagnosis.py --directory .local/demo/diagnosis-1
+```
+
+Open the generated Chinese `diagnosis.md` and find `r015`: Hit@1 regressed, but changed reranking inputs leave the stage unresolved. `control.md` compares identical inputs. Use a fresh output directory each time.
+
+[Demo walkthrough (Chinese)](docs/demo.zh-CN.md) · [GitHub acceptance workflow](.github/workflows/offline-acceptance.yml)
+
+The demo uses saved local traces and fault-injected development fixtures, with no model API calls. The interface is a CLI with Markdown reports. Acceptance runs after a push; check repository Actions for the actual hosted result.
+
 ## Run the r001 example
 
 From the repository root, run this command with Python 3.11 or later. The comparison uses only the Python standard library.
@@ -133,7 +147,7 @@ python -m pip install -r requirements-round4.txt
 python tools/verify_submission_recovery.py --directory .local/round4/my-first-submission
 ```
 
-The verifier kills its own worker after a local SQLite executor has accepted a job but before the submission returns. DBOS resumes the workflow, ActionLens reports UNCERTAIN after the experiment lease expires, and a separate read-only reconciliation step finds the existing acceptance record. The business submission runs once and the executor stores one job. A third worker retrieves the successful workflow without creating another job. This is a local executor simulation of submission acceptance. Executing the queued evaluation is a later integration. The half-second lease is an experiment setting.
+The verifier kills its own worker after a local SQLite executor has accepted a job but before the submission returns. DBOS resumes the workflow, ActionLens reports UNCERTAIN after the experiment lease expires, and a separate read-only reconciliation step finds the existing acceptance record. The business submission runs once and the executor stores one job. A third worker retrieves the successful workflow without creating another job. This is a local executor simulation of submission acceptance. Actual evaluation execution is covered in the next section. The half-second lease is an experiment setting.
 
 ## Execute the accepted evaluation job
 
@@ -141,7 +155,7 @@ The verifier kills its own worker after a local SQLite executor has accepted a j
 python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-full-rerun
 ```
 
-This runs acceptance recovery, then invokes the local executor twice. The executor checks the receipt, persists RUNNING and SUCCEEDED states, executes r002 on fixed candidates, and reuses its stored result on the second invocation. It produces result.json, report.md and full-verification.json in the fresh experiment directory. The observed run created one job and executed one evaluation. Both ranking strategies retained a gold top document. Executor crashes during RUNNING require review; this experiment interrupts the submission before evaluation execution.
+This runs acceptance recovery, then invokes the local executor twice. The executor checks the receipt, persists RUNNING and SUCCEEDED states, executes r002 on fixed candidates, and reuses its stored result on the second invocation. It produces result.json, report.md and full-verification.json in the fresh experiment directory. The observed run created one job and executed one evaluation. Both ranking strategies retained a gold top document. This experiment interrupts submission before evaluation execution. The next section covers execution recovery; legacy REVIEW and failed records still require review.
 
 ## Interrupt evaluation and result consumption
 

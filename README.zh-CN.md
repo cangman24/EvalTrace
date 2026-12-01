@@ -4,6 +4,20 @@
 
 EvalTrace 帮助开发者定位 RAG 评测回退发生在哪个阶段。它对比两份检索轨迹，并在报告里列出支持判断的证据。
 
+## 五分钟体验：无需模型密钥
+
+Python 3.11+，无需安装依赖，在仓库根目录运行：
+
+```powershell
+python tools/demo_diagnosis.py --directory .local/demo/diagnosis-1
+```
+
+打开生成的 `diagnosis.md`，搜索 `r015` 查看「已退化，但阶段未定」的证据；`control.md` 展示同输入无退化对照。每次运行使用新目录。
+
+[演示走读与恢复实验](docs/demo.zh-CN.md) · [GitHub 自动化验收](.github/workflows/offline-acceptance.yml)
+
+演示使用已保存的本地基线与故障注入样本，不调用模型 API。当前提供命令行和 Markdown 报告，尚无 Web 界面。自动化验收在推送后运行，实际状态请查看仓库 Actions。
+
 ## 运行 r001 示例
 
 在仓库根目录用 Python 3.11 或更高版本执行以下命令。对比功能只使用 Python 标准库。
@@ -133,7 +147,7 @@ python -m pip install -r requirements-round4.txt
 python tools/verify_submission_recovery.py --directory .local/round4/my-first-submission
 ```
 
-验收脚本在本地 SQLite 执行器已受理任务、提交尚未返回时终止自己的 Worker。DBOS 恢复工作流，ActionLens 在实验租约过期后返回 UNCERTAIN，独立的只读核对步骤按业务键找回受理记录。提交函数执行一次，执行器保存一条任务。第三次启动读取已完成的工作流，不再创建任务。本实验模拟本地执行器的任务受理，实际评测执行留待后续接入。半秒租约仅用于实验。
+验收脚本在本地 SQLite 执行器已受理任务、提交尚未返回时终止自己的 Worker。DBOS 恢复工作流，ActionLens 在实验租约过期后返回 UNCERTAIN，独立的只读核对步骤按业务键找回受理记录。提交函数执行一次，执行器保存一条任务。第三次启动读取已完成的工作流，不再创建任务。本实验仅验证本地执行器的任务受理；实际执行见下一节。半秒租约仅用于实验。
 
 ## 执行已受理的评测任务
 
@@ -141,7 +155,7 @@ python tools/verify_submission_recovery.py --directory .local/round4/my-first-su
 python tools/verify_full_rerun.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round4/my-full-rerun
 ```
 
-这条命令先完成提交回执恢复，再两次调用本地执行器。执行器核对回执，持久化 RUNNING 和 SUCCEEDED 状态，固定候选执行 r002，第二次调用复用已保存的结果。新实验目录里生成 result.json、report.md 和 full-verification.json。实测创建一条任务，执行一次评测，两种排序策略首位均为金标。本实验中断的是提交阶段；执行器在 RUNNING 期间崩溃的恢复仍需人工核对。
+这条命令先完成提交回执恢复，再两次调用本地执行器。执行器核对回执，持久化 RUNNING 和 SUCCEEDED 状态，固定候选执行 r002，第二次调用复用已保存的结果。新实验目录里生成 result.json、report.md 和 full-verification.json。实测创建一条任务，执行一次评测，两种排序策略首位均为金标。本实验中断的是提交阶段；执行期间的中断恢复见下一节，旧 REVIEW 记录和失败记录仍需核对。
 
 ## 中断评测执行与结果消费
 

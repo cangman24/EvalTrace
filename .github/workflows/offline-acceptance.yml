@@ -1,0 +1,43 @@
+name: Offline acceptance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-evidence:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-round*.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-round4.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Diagnose development fixtures and run identical-input control
+        run: python tools/demo_diagnosis.py --directory .local/ci/diagnosis
+      - name: Recover a read-only diagnosis step
+        run: python tools/verify_recovery.py --directory .local/ci/read-recovery
+      - name: Recover a lost submission receipt
+        run: python tools/verify_submission_recovery.py --directory .local/ci/submission-recovery
+      - name: Preserve reports and recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-evidence-windows-py312
+          path: .local/ci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
