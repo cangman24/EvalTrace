@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from evaltrace.batch import compare_runs
+from evaltrace.report import render_markdown
 
 
 def compare(baseline, candidate):
@@ -57,7 +58,11 @@ def main():
     batch.add_argument("--baseline", type=Path, required=True)
     batch.add_argument("--candidate", type=Path, required=True)
     batch.add_argument("--allow-change", action="append", default=[], metavar="PIPELINE_FIELD")
+    batch.add_argument("--markdown", type=Path, help="Write a Chinese Markdown evidence report")
     args = parser.parse_args()
+    if args.command == "compare-batch" and args.markdown:
+        if args.markdown.resolve() in {args.baseline.resolve(), args.candidate.resolve()}:
+            parser.error("The Markdown report must not overwrite either input trace")
     try:
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
@@ -65,6 +70,10 @@ def main():
             raise ValueError("Both traces must be JSON objects")
         if args.command == "compare-batch":
             result = compare_runs(baseline, candidate, allowed_changes=args.allow_change)
+            if args.markdown:
+                markdown = render_markdown(result, baseline, candidate)
+                args.markdown.parent.mkdir(parents=True, exist_ok=True)
+                args.markdown.write_text(markdown, encoding="utf-8")
         else:
             result = compare(baseline, candidate)
     except (ValueError, OSError) as error:

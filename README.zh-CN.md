@@ -104,3 +104,13 @@ python tools/benchmark_diagnosis.py --baseline examples/diagnosis15/baseline.jso
 两种模型策略提交最终判断时，都先对照轨迹校验。归因到召回要求金标在候选输入中全部缺失，归因到精排要求有序候选片段一致。越界判断记入 `rejected_conclusions`，触发一次纠正机会。持续越界时，该案例以空预测和错误状态结束。
 
 原单次诊断策略现在可以通过第二次请求纠正非法答案。因此报告衡量的是带证据校验的模型辅助诊断，被拒绝的原判断也会保留。TASKS.md 中此前的原始模型结果供对照。
+
+## 阅读诊断报告
+
+生成中文 Markdown 报告，终端同时保留 JSON 输出。
+
+```powershell
+python -m evaltrace compare-batch --baseline examples/diagnosis15/baseline.json --candidate examples/diagnosis15/candidate.json --markdown .local/round3/diagnosis15-report.md
+```
+
+在 VS Code 打开文件并使用 Markdown 预览，也可以直接看[随仓库提交的报告](examples/diagnosis15/report.md)。报告包含运行来源、可比性、样本计数和有序证据。r015 保留阶段未定，并展示两次片段顺序。报告通过本地规则生成，模型调用为零。

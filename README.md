@@ -104,3 +104,13 @@ The report includes per-diagnosis counts and separates preflight decisions from 
 Both model strategies now check final stage claims against the trace before accepting them. A retrieval claim requires all gold documents to be absent from the candidate input. A reranking claim requires the same ordered input chunks. Invalid claims are recorded in `rejected_conclusions` and trigger one correction attempt. Repeated violations produce a failed case with an empty prediction.
 
 The single-prompt strategy may now make a second request to correct an invalid answer. Reports therefore measure model-assisted diagnosis with evidence validation, and retain rejected claims for auditing. The earlier raw-model results in TASKS.md remain a reference.
+
+## Read the diagnosis report
+
+Generate a Chinese Markdown report alongside the JSON printed to the terminal:
+
+```powershell
+python -m evaltrace compare-batch --baseline examples/diagnosis15/baseline.json --candidate examples/diagnosis15/candidate.json --markdown .local/round3/diagnosis15-report.md
+```
+
+Open the file in VS Code with Markdown Preview, or read the [committed example](examples/diagnosis15/report.md). It includes provenance, comparability, counts, ordered document evidence and chunk comparisons. Case r015 retains an unresolved stage. Report generation makes zero model calls.
