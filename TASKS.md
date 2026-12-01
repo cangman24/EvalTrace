@@ -357,3 +357,10 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 当前业务仓库为 E:/lfs/agentaidev/ClauseGuard。Adaptive-rag 检出与固定快照保留为历史基线。迁移仅涉及 r023 的七个文件，保留现有工作树改动，ClauseGuard 本地提交 2a82d14。
 - [x] 隔离调用实际 /api/v1/chat。r023 从秒杀片段改为「满 99 减 10」，引用「新客券 NEW10」。r065 开关前后响应一致，现有离线答复仍只覆盖叠加条件。模型 API 请求为 0。[接口证据](examples/r023/clauseguard-service-check.json)
 - [x] 当前工作树 173 项测试通过。单独解包本地提交后，接口专项同样通过。配置、命令与边界见 [服务验收](docs/r023-service.zh-CN.md)。
+
+## ClauseGuard 独立业务样本验收 v1
+
+- [x] 对照前冻结 16 条新问题（门槛 8、使用资格 4、叠加或多条件 4）、19 项事实及其引用章节，提交 34b7366。归一后无重复，也未与原 65 条查询重合。
+- [x] 对 ClauseGuard 提交 2a82d14 的干净快照执行 32 次本地 FastAPI 请求。策略开启后答案与引用同时通过 9/16，关闭时 5/16。改善 4 条，均为门槛问法；无通过转失败的样本，其他 12 条的答案与引用一致。模型 API 请求为 0。
+- [x] 保存实际接口响应、逐条评分和失败项。门槛改写、部分资格查询、引用及复合覆盖仍有缺口。命令、口径和证据见 [留出集验收](docs/clauseguard-holdout.zh-CN.md)。
+- [ ] 测量人工排查与 EvalTrace 调查的耗时、操作数和结论质量。

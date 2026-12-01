@@ -40,3 +40,5 @@ Set-Location E:\lfs\agentaidev\Adaptive-rag
 ```
 
 [实际接口响应](../examples/r023/service-check.json) · [检索批量复跑证据](../examples/r023/verification.json)
+
+[ClauseGuard 16 条独立样本验收](clauseguard-holdout.zh-CN.md)记录扩展到新问题后的对照结果。
