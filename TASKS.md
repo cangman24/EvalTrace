@@ -246,5 +246,5 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 统一调查报告异常恢复：受理任务 1 条、实际评测 1 次、完成 1 次，恢复和再次运行报告一致。真实执行进程中断：受理任务 1 条、评测尝试 2 次、完成 1 次、消费者读结果 2 次，工作流结果与执行器一致。
 - [x] GitHub Actions 增加固定版本 Adaptive-RAG 源码检出，以及已有 verify_investigation.py 和 verify_execution_recovery.py。源码检出关闭换行转换，保留数据字节指纹。YAML 语法、三个触发器、七个运行步骤及 always 上传配置已本地检查。
 - [x] 本轮模型 API 请求和新增费用为 0。完整证据在 .local/round5/acceptance-1，各实验独立保存日志和摘要。
-- [ ] 本阶段提交推送后核验 GitHub 托管环境实际运行；在确认前不宣称远端 CI 通过。
+- [x] 已推送开发分支 round-3/targeted-rerun。GitHub Windows / Python 3.12 托管运行 46600527277 对代码提交 3cdd627550d2a5bec62a3e9deefc847c282a4727 全部验收成功，包括统一调查恢复与真实执行恢复；证据包 offline-evidence-windows-py312 已上传，artifact 15463576960，保留至 2026-12-08。运行链接：https://github.com/cangman24/EvalTrace/actions/runs/46600527277 。本轮未合并 main。
 - [ ] 最后切片：以现有证据整理可投递简历与核心技术走读，不增加新业务功能。
