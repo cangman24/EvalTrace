@@ -32,6 +32,21 @@ jobs:
         run: python tools/verify_recovery.py --directory .local/ci/read-recovery
       - name: Recover a lost submission receipt
         run: python tools/verify_submission_recovery.py --directory .local/ci/submission-recovery
+      - name: Check out pinned Adaptive-RAG source
+        uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
+        with:
+          repository: JEen-wang/Adaptive-rag
+          ref: 2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          path: .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          persist-credentials: false
+      - name: Recover the unified investigation after a report-write fault
+        run: python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/investigation-recovery
+      - name: Recover interrupted evaluation and durable result consumption
+        run: python tools/verify_execution_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/execution-recovery
       - name: Preserve reports and recovery evidence
         if: always()
         uses: actions/upload-artifact@v4

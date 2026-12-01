@@ -43,8 +43,8 @@ python tools/verify_submission_recovery.py --directory .local/demo/submission-re
 
 ## 4. GitHub 上怎么展示
 
-[Offline acceptance 工作流](../.github/workflows/offline-acceptance.yml) 在 push、pull request 或手动触发时运行单测、诊断演示和上述两项恢复实验，使用 Windows / Python 3.12，不配置模型密钥。依赖安装需要网络；验收流程不调用模型 API。
+[Offline acceptance 工作流](../.github/workflows/offline-acceptance.yml) 在 push、pull request 或手动触发时运行单测、诊断演示及恢复实验，使用 Windows / Python 3.12，不配置模型密钥。依赖安装需要网络；验收流程不调用模型 API。
 
 推送后到仓库 Actions 查看实际结果，下载 `offline-evidence-windows-py312`，预览 Markdown 并核对 JSON 和事件日志。成功与失败都会尝试上传已生成证据，保存 7 天。本地通过不能替代 GitHub 托管环境的实际结果。
 
-当前 CI 未运行需要 Adaptive-RAG 源码的真实检索执行恢复。该项本地实验见 README 的「中断评测执行与结果消费」。当前系统通过脚本串联能力，尚无常驻调度服务或 Web 界面。
+CI 另外检出固定版本 Adaptive-RAG 源码，验证统一调查的报告写入故障恢复，以及真实评测执行与结果消费的进程中断恢复。检出时禁用换行转换以保留已记录的数据指纹。当前系统通过脚本串联能力，尚无常驻调度服务或 Web 界面。

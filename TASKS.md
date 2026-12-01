@@ -235,3 +235,16 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 ```
 
 已运行验收证据在 .local/round5/investigation-r002-verifier-1/resume-verification.json，完整关联报告为 investigation.json / report.md。源码入口为 tools/investigate_case.py 的 investigate()，复用 complete_local_rerun.run_job() 和 submission_worker.py，不复制恢复账本。总调查由 CLI 接续，并非整个流程已经成为单个 DBOS 工作流；FAILED 执行仍需核对，源码导出仍使用 hash 向量与词面精排。
+
+## 压缩计划第二切片：集中验收与 GitHub 核验
+
+2026-12-01 完成本地集中验收。
+
+- [x] 对用户实际运行的 .local/my-investigation 再次调用统一入口，报告完全一致，仍为 accepted_jobs=1、evaluation_attempts=1、evaluation_completed=1。证据为 user-replay-verification.json。
+- [x] 25 项单测通过。十五条开发样例为 9 退化、3 不变、3 证据不足，退化阶段各 3 条；同输入对照 15 条不变。
+- [x] 独立新目录集中复跑：只读诊断 read_completed=1、diagnose_started=2、diagnose_completed=1；回执丢失 submit_body_entered=1、external_jobs=1、reconciled_success=1。
+- [x] 统一调查报告异常恢复：受理任务 1 条、实际评测 1 次、完成 1 次，恢复和再次运行报告一致。真实执行进程中断：受理任务 1 条、评测尝试 2 次、完成 1 次、消费者读结果 2 次，工作流结果与执行器一致。
+- [x] GitHub Actions 增加固定版本 Adaptive-RAG 源码检出，以及已有 verify_investigation.py 和 verify_execution_recovery.py。源码检出关闭换行转换，保留数据字节指纹。YAML 语法、三个触发器、七个运行步骤及 always 上传配置已本地检查。
+- [x] 本轮模型 API 请求和新增费用为 0。完整证据在 .local/round5/acceptance-1，各实验独立保存日志和摘要。
+- [ ] 本阶段提交推送后核验 GitHub 托管环境实际运行；在确认前不宣称远端 CI 通过。
+- [ ] 最后切片：以现有证据整理可投递简历与核心技术走读，不增加新业务功能。
