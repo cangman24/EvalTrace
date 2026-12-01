@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 import json
 from time import perf_counter
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 from pydantic_ai import Agent, ModelRetry, RunContext
@@ -15,9 +16,9 @@ from evaltrace.protocol import diagnose
 class Claim(BaseModel):
     model_config = ConfigDict(extra="forbid")
     case_id: str
-    verdict: str
-    stage: str | None
-    cause: str | None
+    verdict: Literal["regression", "improvement", "unchanged", "insufficient_evidence"]
+    stage: Literal["retrieval", "reranking"] | None
+    cause: Literal["config_change", "code_change", "model_change", "index_change"] | None
     evidence_ids: list[str]
 
 
@@ -43,9 +44,9 @@ def make_agent(multi):
     target = Agent(
         deps_type=Investigation, output_type=Answer, retries=1,
         instructions=(
-            "Investigate document Hit@1 changes using supplied trace and content-addressed evidence. "
+            "Investigate document Hit@1 changes using supplied trace and content-addressed evidence. Use only the exact enum values declared by the output schema. "
             "Read ordered chunk inputs to support a retrieval or reranking stage. "
-            "A component_change cause requires linked baseline/candidate replay digests, a single "
+            "A cause named for the actual component (config_change, code_change, model_change or index_change) requires linked baseline/candidate replay digests, a single "
             "changed pipeline component, matching before/after pipeline settings and a restored "
             "run matching baseline. Cite both change and replay evidence IDs for such a cause. "
             "You may abstain from a cause with cause=null and empty evidence_ids. Return cause=null if checks cannot support it. Do not use a probability. "

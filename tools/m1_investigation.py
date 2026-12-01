@@ -13,6 +13,7 @@ from evaltrace.batch import compare_runs
 from evaltrace.protocol import bundle
 from evaltrace.investigator import investigate as investigate_evidence
 from complete_local_rerun import run_job, source_fingerprint
+import complete_local_rerun as executor
 from local_execution_lock import execution_lock
 from recovery_worker import event
 from submission_worker import submit_step, reconcile_step
@@ -58,7 +59,23 @@ def m1_diagnose(pair, directory):
 def m1_execute(directory, source, operation_id, receipt):
     root = Path(directory)
     save(root / "job" / "receipt.json", receipt)
-    result = run_job(root / "job", Path(source), root / "inputs/baseline.json", "lexical-ascending")
+    original_capture = executor.capture
+    stage = (root / "pause-at").read_text(encoding="utf-8") if (root / "pause-at").exists() else "result"
+    async def held_capture(*args, **kwargs):
+        captured = await original_capture(*args, **kwargs)
+        event(root, "execution_capture_done")
+        deadline = time.monotonic() + 40
+        while (root / "pause").exists():
+            if time.monotonic() > deadline:
+                raise TimeoutError("Execution interruption probe was not released")
+            await asyncio.sleep(0.05)
+        return captured
+    if stage == "execution":
+        executor.capture = held_capture
+    try:
+        result = run_job(root / "job", Path(source), root / "inputs/baseline.json", "lexical-ascending")
+    finally:
+        executor.capture = original_capture
     event(root, "evaluation_result_observed")
     # The verifier controls this file to interrupt before this step is checkpointed.
     deadline = time.monotonic() + 40
@@ -144,7 +161,9 @@ def main():
             snapshot.write_bytes(content)
         job = root / "job"
         job.mkdir(exist_ok=True)
-        (job / "release").touch()
+        stage = (root / "pause-at").read_text(encoding="utf-8") if (root / "pause-at").exists() else ""
+        if stage != "submission":
+            (job / "release").touch()
         DBOS(config={
             "name": "evaltrace-m1", "application_version": "m1-v1", "executor_id": "local",
             "system_database_url": "sqlite:///" + (root / "workflow.sqlite").as_posix(),
