@@ -1,0 +1,315 @@
+{
+  "protocol": "clauseguard-business-holdout-v1",
+  "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+  "purpose": "new author-written queries based on original coupon policies, frozen before running the service",
+  "runtime": "same local FastAPI test application, offline extractive answer, memory SQLite; vary only THRESHOLD_ROUTE_ENABLED",
+  "score": "HTTP 200, no refusal, every labeled fact present in the answer, and a matching document title and section cited for every fact",
+  "cases": [
+    {
+      "id": "t01",
+      "group": "threshold",
+      "query": "新客券 new10 的使用门槛是多少？",
+      "facts": [
+        {
+          "label": "NEW10 满 99 元减 10 元",
+          "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "group": "threshold",
+      "query": "我领到了 NEW10，购物车满几元才可以用？",
+      "facts": [
+        {
+          "label": "NEW10 满 99 元减 10 元",
+          "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "group": "threshold",
+      "query": "包邮券 SHIP0 的起用金额是几块？",
+      "facts": [
+        {
+          "label": "SHIP0 满 59 元免基础运费",
+          "answer_regex": "满\\s*59\\s*(?:元)?\\s*免基础运费",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "包邮券 SHIP0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "group": "threshold",
+      "query": "普通配送的 ship0 满多少元就可以抵基础运费？",
+      "facts": [
+        {
+          "label": "SHIP0 满 59 元免基础运费",
+          "answer_regex": "满\\s*59\\s*(?:元)?\\s*免基础运费",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "包邮券 SHIP0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "group": "threshold",
+      "query": "订单至少多少元才能用新客券 NEW10？",
+      "facts": [
+        {
+          "label": "NEW10 满 99 元减 10 元",
+          "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "group": "threshold",
+      "query": "SHIP0 这张包邮券要凑到多少钱？",
+      "facts": [
+        {
+          "label": "SHIP0 满 59 元免基础运费",
+          "answer_regex": "满\\s*59\\s*(?:元)?\\s*免基础运费",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "包邮券 SHIP0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "group": "threshold",
+      "query": "直播间优惠券 LIVE15 的使用门槛是多少？",
+      "facts": [
+        {
+          "label": "LIVE15 满 150 元减 15 元",
+          "answer_regex": "满\\s*150\\s*(?:元)?\\s*减\\s*15",
+          "citations": [
+            {
+              "title": "live_presale",
+              "section": "直播价"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "group": "threshold",
+      "query": "PLUS_SHIP 运费券满几元才有效？",
+      "facts": [
+        {
+          "label": "PLUS_SHIP 满 1 元可用",
+          "answer_regex": "满\\s*1\\s*元可用",
+          "citations": [
+            {
+              "title": "membership_plus",
+              "section": "权益"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e01",
+      "group": "eligibility",
+      "query": "同一个账号最多能领取几张新客券 NEW10？",
+      "facts": [
+        {
+          "label": "账号限领一张 NEW10",
+          "answer_regex": "每账号限领\\s*1\\s*张",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "group": "eligibility",
+      "query": "带名字刻字的定制杯能抵扣 NEW10 吗？",
+      "facts": [
+        {
+          "label": "定制商品不可使用 NEW10",
+          "answer_regex": "不适用于定制商品|定制商品不可使用\\s*NEW10",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            },
+            {
+              "title": "return_custom",
+              "section": "券"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "group": "eligibility",
+      "query": "秒杀标价结账能不能用 SHOP50 店铺券？",
+      "facts": [
+        {
+          "label": "秒杀不可用 SHOP50",
+          "answer_regex": "秒杀价商品不可用[^。]*SHOP50",
+          "citations": [
+            {
+              "title": "promo_stacking",
+              "section": "秒杀"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "group": "eligibility",
+      "query": "偏远地区的附加运费能不能拿 SHIP0 抵？",
+      "facts": [
+        {
+          "label": "SHIP0 无法抵偏远附加费",
+          "answer_regex": "不可抵偏远附加费",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "包邮券 SHIP0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "group": "stacking",
+      "query": "我下普通订单，NEW10 和 PLUS_SHIP 能放在同一单抵吗？",
+      "facts": [
+        {
+          "label": "PLUS_SHIP 与 NEW10 可同单使用",
+          "answer_regex": "(?:PLUS 运费券|PLUS_SHIP)可与\\s*NEW10\\s*同单使用",
+          "citations": [
+            {
+              "title": "membership_plus",
+              "section": "叠加"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "group": "stacking",
+      "query": "秒杀价能用 NEW10 吗？普通订单能把它和 PLUS_SHIP 一起抵吗？",
+      "facts": [
+        {
+          "label": "秒杀不可用 NEW10",
+          "answer_regex": "秒杀价商品不可用\\s*NEW10",
+          "citations": [
+            {
+              "title": "promo_stacking",
+              "section": "秒杀"
+            }
+          ]
+        },
+        {
+          "label": "普通场景 PLUS_SHIP 与 NEW10 可同单使用",
+          "answer_regex": "(?:PLUS 运费券|PLUS_SHIP)可与\\s*NEW10\\s*同单使用",
+          "citations": [
+            {
+              "title": "membership_plus",
+              "section": "叠加"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "group": "stacking",
+      "query": "大促时店铺券 SHOP50 和平台券是叠加还是二选一？PLUS_SHIP 呢？",
+      "facts": [
+        {
+          "label": "SHOP50 与平台券默认二选一",
+          "answer_regex": "SHOP50\\s*与平台券默认二选一",
+          "citations": [
+            {
+              "title": "promo_stacking",
+              "section": "大促"
+            }
+          ]
+        },
+        {
+          "label": "PLUS_SHIP 为可叠加的例外",
+          "answer_regex": "PLUS_SHIP\\s*运费券例外[，,]可叠加",
+          "citations": [
+            {
+              "title": "promo_stacking",
+              "section": "大促"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "group": "stacking",
+      "query": "想对比新客券 NEW10 和包邮券 SHIP0，两张的使用门槛分别是多少？",
+      "facts": [
+        {
+          "label": "NEW10 满 99 元减 10 元",
+          "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "新客券 NEW10"
+            }
+          ]
+        },
+        {
+          "label": "SHIP0 满 59 元免基础运费",
+          "answer_regex": "满\\s*59\\s*(?:元)?\\s*免基础运费",
+          "citations": [
+            {
+              "title": "coupons",
+              "section": "包邮券 SHIP0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
