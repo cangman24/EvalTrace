@@ -114,3 +114,14 @@ python -m evaltrace compare-batch --baseline examples/diagnosis15/baseline.json 
 ```
 
 在 VS Code 打开文件并使用 Markdown 预览，也可以直接看[随仓库提交的报告](examples/diagnosis15/report.md)。报告包含运行来源、可比性、样本计数和有序证据。r015 保留阶段未定，并展示两次片段顺序。报告通过本地规则生成，模型调用为零。
+
+## 验证进程中断后的恢复
+
+安装第四轮依赖，每次实验使用一个新目录。
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/verify_recovery.py --directory .local/round4/my-first-recovery
+```
+
+验收脚本启动自己的 DBOS Worker，在诊断步骤中途终止该子进程，再使用同一份 SQLite 数据库和工作流 ID 重启。完成后再启动一次，确认已完成步骤不会重复执行。预期读取完成 1 次、诊断开始 2 次、诊断完成 1 次，恢复后的 JSON 与直接对比一致。日志、数据库、报告和 verification.json 保存在实验目录。本实验验证只读步骤恢复，模型调用为零。

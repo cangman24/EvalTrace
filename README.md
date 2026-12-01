@@ -114,3 +114,14 @@ python -m evaltrace compare-batch --baseline examples/diagnosis15/baseline.json 
 ```
 
 Open the file in VS Code with Markdown Preview, or read the [committed example](examples/diagnosis15/report.md). It includes provenance, comparability, counts, ordered document evidence and chunk comparisons. Case r015 retains an unresolved stage. Report generation makes zero model calls.
+
+## Verify recovery after a process crash
+
+Install the fourth-round dependencies, then use a fresh directory for each experiment:
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/verify_recovery.py --directory .local/round4/my-first-recovery
+```
+
+The verifier starts its own DBOS worker, kills that child process during the diagnosis step, and restarts it with the same SQLite database and workflow ID. It then starts the completed workflow once more. The expected execution counts are one completed read, two diagnosis starts, and one diagnosis completion. The recovered JSON must match a direct comparison. Logs, database, report and verification.json stay in the experiment directory. This experiment makes zero model calls and tests read-only step recovery.
