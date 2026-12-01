@@ -10,6 +10,15 @@ from m3_benchmark import Budget, BudgetExceeded
 
 
 class BudgetTests(unittest.TestCase):
+    def test_claim_schema_rejects_ambiguous_synonyms(self):
+        from pydantic import ValidationError
+        from evaltrace.investigator import Claim
+        valid = {"case_id":"example", "verdict":"regression", "stage":"reranking",
+                 "cause":"config_change", "evidence_ids":[]}
+        for field, wrong in (("verdict","regressed"),("stage","rerank"),("cause","component_change")):
+            with self.assertRaises(ValidationError):
+                Claim(**{**valid,field:wrong})
+
     def test_oversized_request_is_rejected_before_reservation(self):
         budget=Budget(0.001)
         request=httpx.Request("POST","https://example.test/chat",json={"max_tokens":512})

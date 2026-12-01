@@ -88,6 +88,9 @@ async def evaluate(args):
     directory.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((args.cases / "manifest.json").read_text(encoding="utf-8"))
     labels = json.loads((args.cases / "labels.json").read_text(encoding="utf-8"))
+    protocol = json.loads((ROOT / "examples/m3/protocol.json").read_text(encoding="utf-8"))
+    if digest(protocol) != manifest["protocol_digest"] or len(labels) != protocol["case_count"]:
+        raise ValueError("Frozen protocol or case count changed")
     if digest(labels) != manifest["labels_digest"]:
         raise ValueError("Frozen labels changed")
     documents = []

@@ -57,6 +57,14 @@ jobs:
           exit 0
       - name: Verify evidence tools inside the recovered durable workflow
         run: python tools/m1_verify.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m2-durable
+      - name: Build frozen synthetic 36-case acceptance set
+        run: python tools/m3_build.py --directory .local/ci/m3-cases
+      - name: Verify scoring integration on all frozen cases
+        run: python tools/m3_benchmark.py --cases .local/ci/m3-cases --directory .local/ci/m3-offline
+      - name: Reject deliberately regressed diagnosis versions
+        run: python tools/m3_meta.py --cases .local/ci/m3-cases --directory .local/ci/m3-meta
+      - name: Verify five process interruptions in each recovery window
+        run: python tools/m3_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m3-recovery
       - name: Preserve reports and recovery evidence
         if: always()
         uses: actions/upload-artifact@v4
