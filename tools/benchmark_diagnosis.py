@@ -45,6 +45,7 @@ def evidence_view(trace):
 class Evidence:
     trace: dict
     calls: list[str] = field(default_factory=list)
+    rejected: list[dict] = field(default_factory=list)
 
 
 INSTRUCTIONS = (
@@ -55,7 +56,7 @@ INSTRUCTIONS = (
     "Use insufficient_evidence for missing or inconsistent evidence and unresolved for a "
     "regression whose stage cannot be assigned. Use only the supplied evidence."
 )
-single = Agent(output_type=Answer, instructions=INSTRUCTIONS)
+single = Agent(deps_type=Evidence, output_type=Answer, instructions=INSTRUCTIONS)
 multi = Agent(
     deps_type=Evidence,
     output_type=Answer,
@@ -92,6 +93,28 @@ def require_both_tools(ctx: RunContext[Evidence], output: Answer) -> Answer:
     return output
 
 
+@single.output_validator
+@multi.output_validator
+def validate_conclusion(ctx: RunContext[Evidence], output: Answer) -> Answer:
+    trace = ctx.deps.trace
+    observed = compare_case("validation", trace["baseline"], trace["candidate"])
+    diagnosis = output.diagnosis
+    reason = None
+    if diagnosis in {"retrieval", "reranking"} and observed.get("stage") != diagnosis:
+        reason = (
+            "A stage claim needs supporting evidence. Retrieval requires all gold documents "
+            "to be absent from the candidate input; reranking requires identical ordered inputs."
+        )
+    elif diagnosis == "no_regression" and observed["verdict"] == "regression":
+        reason = "Hit@1 changed from a gold first result to a nongold first result."
+    elif diagnosis == "insufficient_evidence" and observed["verdict"] != "insufficient_evidence":
+        reason = "The required trace fields are present and consistent."
+    if reason:
+        ctx.deps.rejected.append({"diagnosis": diagnosis, "reason": reason})
+        raise ModelRetry(reason + " Review the evidence and use unresolved when stage attribution is unsupported.")
+    return output
+
+
 def offline_model(messages, info):
     """Exercise transport and scoring with the deterministic rule as the test driver."""
     parts = [part for message in messages for part in message.parts]
@@ -125,8 +148,8 @@ async def run_model(model, strategy, case_id, trace, offline, *, local=False):
     http_status = None
     try:
         result = await target.run(
-            json.dumps(prompt, ensure_ascii=False), model=model, deps=deps if is_multi else None,
-            usage_limits=UsageLimits(request_limit=5 if is_multi else 1, tool_calls_limit=4),
+            json.dumps(prompt, ensure_ascii=False), model=model, deps=deps,
+            usage_limits=UsageLimits(request_limit=5 if is_multi else 2, tool_calls_limit=4),
             usage=usage,
             model_settings={"temperature": 0, "max_tokens": 256} if local else None,
         )
@@ -142,6 +165,7 @@ async def run_model(model, strategy, case_id, trace, offline, *, local=False):
 
     return {
         "prediction": prediction,
+        "rejected_conclusions": deps.rejected,
         "error": error,
         "http_status": http_status,
         "tool_calls": deps.calls,
@@ -211,6 +235,7 @@ async def evaluate(baseline, candidate, labels, model_name=None, *, base_url=Non
         "mode": "local_model" if base_url else ("configured_model" if model_name else "offline_integration_smoke"),
         "model": model_name,
         "case_count": len(cases),
+        "conclusion_validation": "trace_constraints_with_one_correction",
         "correct": {
             name: sum(case["strategies"][name]["prediction"] == case["expected"] for case in cases)
             for name in ("fixed_rule", "single_prompt", "multi_step")

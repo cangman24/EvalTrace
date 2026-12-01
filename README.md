@@ -98,3 +98,9 @@ python tools/benchmark_diagnosis.py --baseline examples/diagnosis15/baseline.jso
 ```
 
 The report includes per-diagnosis counts and separates preflight decisions from cases sent to the model. Six cases are resolved before inference; nine enter the model strategies. The offline driver repeats the rule logic, so its 15/15 result verifies the integration. A changed input plus a changed ranking has the expected label `unresolved`.
+
+## Validate a model's stage claim
+
+Both model strategies now check final stage claims against the trace before accepting them. A retrieval claim requires all gold documents to be absent from the candidate input. A reranking claim requires the same ordered input chunks. Invalid claims are recorded in `rejected_conclusions` and trigger one correction attempt. Repeated violations produce a failed case with an empty prediction.
+
+The single-prompt strategy may now make a second request to correct an invalid answer. Reports therefore measure model-assisted diagnosis with evidence validation, and retain rejected claims for auditing. The earlier raw-model results in TASKS.md remain a reference.
