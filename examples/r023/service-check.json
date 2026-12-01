@@ -1,0 +1,98 @@
+{
+  "endpoint": "POST /api/v1/chat",
+  "transport": "FastAPI TestClient (ASGI)",
+  "generation": "offline_extractive",
+  "queries": {
+    "r023": "NEW10满多少能用",
+    "r065": "秒杀能用NEW10吗能不能叠加PLUS运费券"
+  },
+  "runs": {
+    "baseline": {
+      "r023": {
+        "http_status": 200,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "intent": "coupon",
+        "strategy": "single",
+        "refused": false,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "r065": {
+        "http_status": 200,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "intent": "coupon",
+        "strategy": "single",
+        "refused": false,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    },
+    "enabled": {
+      "r023": {
+        "http_status": 200,
+        "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+        "citations": [
+          {
+            "document_id": "coupons_2d68704d",
+            "title": "coupons",
+            "chunk_id": "coupons_2d68704d_00",
+            "section": "新客券 NEW10"
+          }
+        ],
+        "intent": "coupon",
+        "strategy": "single",
+        "refused": false,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "r065": {
+        "http_status": 200,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "intent": "coupon",
+        "strategy": "single",
+        "refused": false,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        }
+      }
+    }
+  },
+  "adaptive_rag_commit": "7f4bf0b5d2727e881d974f1c57122c96cf037cd2",
+  "threshold_route_setting": "THRESHOLD_ROUTE_ENABLED",
+  "api_requests": 0
+}

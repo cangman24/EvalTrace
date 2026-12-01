@@ -344,3 +344,10 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 验证章节编号参与匹配能找回答案片段，但词面同分时仍落后。所有编号查询优先章节的试验导致 r065 退化，最终采用明确门槛意图、单编号、唯一章节的策略。适配器显式开关对照，语料、查询和其他配置相同。
 - [x] 本地实际全量复跑 65 条。文档 Hit@1 从 52/65 到 53/65，r023 为唯一最终文档排名变化，答案片段由候选缺失变成首位。回退对照记录 regression / stage=null，专项门禁检查答案片段并保护 r065。40 项单测，本轮模型 API 调用 0。
 - [x] [五分钟面试展示](docs/r023.zh-CN.md)连通业务条款、候选证据、单变量复跑与 M1 恢复。原项目线上行为和回答生成质量待单独验收。代码 a8fc756，远端 [离线验收](https://github.com/cangman24/EvalTrace/actions/runs/46669802157)。
+
+## r023 原 Adaptive-RAG 服务端到端验收
+
+- [x] 原仓库本地分支 `clauseguard/dev` 提交 `7f4bf0b` 接入唯一章节策略。用 `THRESHOLD_ROUTE_ENABLED=true` 启用。
+- [x] FastAPI TestClient 调用真实 `POST /api/v1/chat` 路由。r023 从秒杀片段切换到 NEW10 答案和精确引用，r065 开关前后响应一致。r065 的离线响应仍缺秒杀限制。
+- [x] 原仓库全量 164 项测试通过，Ruff 检查通过。实验走原应用的离线抽取式回答，模型 API 调用 0。复跑命令和原始接口响应见 [服务验收](docs/r023-service.zh-CN.md)。
+- [ ] 独立业务样本和调查收益测量。
