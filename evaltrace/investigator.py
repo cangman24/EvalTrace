@@ -114,7 +114,7 @@ def offline_driver(messages, info):
                                             {"claims": supported_claims(document)})])
 
 
-async def investigate(document, strategy="rule", model=None):
+async def investigate(document, strategy="rule", model=None, *, model_settings=None):
     report = diagnose(document)
     report["strategy"] = strategy
     if strategy == "rule" or not report["comparable"]:
@@ -135,7 +135,7 @@ async def investigate(document, strategy="rule", model=None):
             json.dumps(prompt, ensure_ascii=False), deps=deps,
             model=model or FunctionModel(offline_driver), usage=usage,
             usage_limits=UsageLimits(request_limit=5 if multi else 2, tool_calls_limit=3),
-            model_settings={"temperature": 0, "max_tokens": 1024, "timeout": 25},
+            model_settings={"temperature": 0, "max_tokens": 1024, "timeout": 25, **(model_settings or {})},
         )
         accepted = result.output.model_dump()
     except Exception as exc:
