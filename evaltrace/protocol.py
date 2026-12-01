@@ -1,0 +1,118 @@
+"""Versioned, content-addressed evidence for cross-pipeline investigations."""
+import hashlib
+import json
+
+from evaltrace.batch import compare_runs, compare_case, index_cases
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def evidence(kind, payload):
+    return {"id": digest({"kind": kind, "payload": payload}), "kind": kind, "payload": payload}
+
+
+def bundle(adapter, baseline, candidate, repaired, before, after, component, provenance):
+    records = [
+        evidence("change", {"component": component, "before": before, "after": after}),
+        evidence("replay", {"baseline_digest": digest(baseline), "candidate_digest": digest(candidate),
+                            "repaired": repaired, "settings": before}),
+    ]
+    document = {"protocol_version": "1.0", "adapter": adapter,
+            "baseline": baseline, "candidate": candidate,
+            "allowed_changes": [component], "provenance": provenance, "evidence": records}
+    return json.loads(json.dumps(document, ensure_ascii=False))
+
+
+def validate(document):
+    if not isinstance(document, dict):
+        raise ValueError("Evidence bundle must be an object")
+    if document.get("protocol_version") != "1.0":
+        raise ValueError("Unsupported evidence protocol")
+    for field in ("adapter", "provenance"):
+        if not isinstance(document.get(field), dict) or not document[field]:
+            raise ValueError("Bundle requires adapter and producer provenance")
+    if not isinstance(document.get("evidence"), list):
+        raise ValueError("Bundle requires evidence records")
+    ids = set()
+    for record in document["evidence"]:
+        if not isinstance(record, dict) or not isinstance(record.get("kind"), str) or not isinstance(record.get("payload"), dict):
+            raise ValueError("Malformed evidence record")
+        if set(record) != {"id", "kind", "payload"}:
+            raise ValueError("Malformed evidence record")
+        if record["id"] != digest({"kind": record["kind"], "payload": record["payload"]}):
+            raise ValueError("Evidence content digest mismatch")
+        if record["id"] in ids:
+            raise ValueError("Duplicate evidence identity")
+        ids.add(record["id"])
+    allowed = document.get("allowed_changes", [])
+    if not isinstance(allowed, list) or any(item not in {"config", "code", "model", "index"} for item in allowed):
+        raise ValueError("Unsupported declared change")
+    comparison = compare_runs(document["baseline"], document["candidate"], allowed_changes=allowed)
+    return comparison
+
+
+def diagnose(document):
+    comparison = validate(document)
+    output = []
+    if not comparison["comparable"]:
+        return {"protocol_version": "1.0", "adapter": document["adapter"],
+                "comparable": False, "differences": comparison["differences"], "claims": []}
+    baseline, candidate = document["baseline"], document["candidate"]
+    left, right = index_cases(baseline), index_cases(candidate)
+    records = {item["kind"]: item for item in document["evidence"]}
+    # Ambiguous duplicate kinds are rejected rather than silently selecting a record.
+    if len(records) != len(document["evidence"]):
+        raise ValueError("Ambiguous evidence kinds")
+    for case_id in sorted(left.keys() | right.keys()):
+        finding = compare_case(case_id, left.get(case_id), right.get(case_id))
+        claim = {**finding, "cause": None, "evidence_ids": [],
+                 "confidence": {"level": "insufficient", "basis": "trace requirements not satisfied",
+                                "probability": None}, "claim_source": "deterministic_evidence_checks"}
+        if finding["verdict"] != "insufficient_evidence":
+            claim["confidence"] = {
+                "level": "stage_supported" if finding.get("stage") else "outcome_supported",
+                "basis": "document Hit@1 and ordered chunk constraints",
+                "probability": None}
+        if finding["verdict"] == "regression" and {"change", "replay"}.issubset(records):
+            change, replay = records["change"]["payload"], records["replay"]["payload"]
+            component = change.get("component")
+            before, after = change.get("before", {}), change.get("after", {})
+            differing = {key for key in before.keys() | after.keys() if before.get(key) != after.get(key)}
+            repaired = replay.get("repaired", {})
+            linked = (replay.get("baseline_digest") == digest(baseline)
+                      and replay.get("candidate_digest") == digest(candidate))
+            settings_match = (replay.get("settings") == before
+                              and before == baseline["pipeline"] and after == candidate["pipeline"])
+            repair_comparison = compare_runs(baseline, repaired) if repaired else None
+            repaired_case = index_cases(repaired).get(case_id) if repaired else None
+            restored = (repair_comparison and repair_comparison["comparable"]
+                        and repaired_case == left.get(case_id))
+            if linked and settings_match and differing == {component} and component in document["allowed_changes"] and restored:
+                claim["cause"] = component + "_change"
+                claim["evidence_ids"] = [records[kind]["id"] for kind in ("change", "replay")]
+                claim["confidence"] = {
+                    "level": "controlled_replay_supported",
+                    "basis": "producer recorded one changed input and restoration reproduced the baseline",
+                    "probability": None}
+        output.append(claim)
+    return {"protocol_version": "1.0", "adapter": document["adapter"],
+            "comparable": True, "differences": comparison["differences"], "claims": output}
+
+
+def markdown(report):
+    execution = report.get("execution", {})
+    lines = ["# EvalTrace 跨管线调查", "", "管线 " + report["adapter"]["name"], "",
+             "判断依据为确定性证据校验。模型接受输出单独保存在 accepted_model_output。",
+             "策略 " + report.get("strategy", "rule") + "，执行模式 " + execution.get("mode", "deterministic") + "。",
+             "模型错误 " + str(execution.get("error")) + "。", "",
+             "| 样本 | 结果 | 阶段 | 变更假设 | 证据等级 |",
+             "| --- | --- | --- | --- | --- |"]
+    for claim in report["claims"]:
+        lines.append("| " + " | ".join(str(value) for value in (
+            claim["case_id"], claim["verdict"], claim.get("stage") or "阶段未定",
+            claim["cause"] or "待核验", claim["confidence"]["level"])) + " |")
+    lines += ["", "证据等级表示当前证据满足的检查条件，probability=null。受控复验由适配器生产，来源与哈希见 JSON。"]
+    return "\n".join(lines) + "\n"

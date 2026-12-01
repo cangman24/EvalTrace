@@ -1,5 +1,6 @@
 """Persist a full r002 m1_investigation from a verified pipeline-failure event."""
 import argparse
+import asyncio
 import hashlib
 import json
 import os
@@ -9,6 +10,8 @@ import time
 from dbos import DBOS, SetWorkflowID
 from investigate_case import read, save, ROOT
 from evaltrace.batch import compare_runs
+from evaltrace.protocol import bundle
+from evaltrace.investigator import investigate as investigate_evidence
 from complete_local_rerun import run_job, source_fingerprint
 from local_execution_lock import execution_lock
 from recovery_worker import event
@@ -67,14 +70,34 @@ def m1_execute(directory, source, operation_id, receipt):
 
 
 @DBOS.step()
-def m1_check_result(finding, result, notice, directory):
+def m1_check_result(finding, result, notice, directory, pair=None):
     if result["case_id"] != finding["case_id"] or result["status"] != "SUCCEEDED":
         raise ValueError("Result does not match the m1_investigation")
     ranks = result["rerun"]["rankings"]
     reproduced = ranks["lexical"]["hit_at_1"] and not ranks["lexical-ascending"]["hit_at_1"]
+    protocol_report = None
+    if pair is not None:
+        normalized = json.loads(json.dumps(pair))
+        for run in normalized:
+            run["pipeline"] = {"config": run["pipeline"]}
+        repaired = json.loads(json.dumps(normalized[0]))
+        repaired["run_id"] += "-actual-replay"
+        trace = result["rerun"]
+        repaired["cases"] = [{field: trace[field] for field in (
+            "case_id", "query", "gold_doc_ids", "pre_rerank", "post_rerank", "pre_rerank_chunks")}]
+        document = bundle(
+            {"name": "adaptive-rag", "version": "2a12a62"},
+            normalized[0], normalized[1], repaired,
+            normalized[0]["pipeline"], normalized[1]["pipeline"], "config",
+            {"event_id": notice["event_id"], "source_sha256": notice["source_sha256"],
+             "controlled_change": notice.get("controlled_fault", False)})
+        protocol_report = asyncio.run(investigate_evidence(document, "multi_step"))
+        if protocol_report["execution"].get("error"):
+            raise ValueError("Evidence investigation did not produce an accepted result")
     event(directory, "result_checked")
     return {
         "event": notice, "finding": finding, "execution": result,
+        "protocol_investigation": protocol_report,
         "verdict": "reproduced_under_tested_change" if reproduced else "not_reproduced_under_tested_change",
         "hypothesis": "ascending lexical scores replace descending scores",
         "api_requests": 0,
@@ -91,7 +114,7 @@ def m1_investigation(directory, source, operation_id, notice):
     if receipt["status"] != "SUCCESS":
         raise ValueError("Submission is not confirmed")
     result = m1_execute(directory, source, operation_id, receipt)
-    return m1_check_result(finding, result, notice, directory)
+    return m1_check_result(finding, result, notice, directory, pair)
 
 
 def main():

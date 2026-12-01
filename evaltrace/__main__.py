@@ -59,7 +59,37 @@ def main():
     batch.add_argument("--candidate", type=Path, required=True)
     batch.add_argument("--allow-change", action="append", default=[], metavar="PIPELINE_FIELD")
     batch.add_argument("--markdown", type=Path, help="Write a Chinese Markdown evidence report")
+    investigation = commands.add_parser("investigate", help="Investigate a versioned cross-pipeline bundle")
+    investigation.add_argument("--bundle", type=Path, required=True)
+    investigation.add_argument("--strategy", choices=["rule", "single_prompt", "multi_step"], default="rule")
+    investigation.add_argument("--model", help="Configured Pydantic AI model ID; omitted uses offline integration")
+    investigation.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "investigate":
+        import asyncio
+        from evaltrace.protocol import diagnose, markdown
+        if args.report.resolve() == args.bundle.resolve() or args.report.with_suffix(".md").resolve() == args.bundle.resolve():
+            parser.error("The report must not overwrite its input bundle")
+        if args.model and args.strategy == "rule":
+            parser.error("--model requires a model strategy")
+        try:
+            document = json.loads(args.bundle.read_text(encoding="utf-8"))
+            if args.strategy == "rule":
+                result = diagnose(document)
+                result["strategy"] = "rule"
+                result["execution"] = {"mode": "deterministic", "model_requests": 0, "api_requests": 0}
+            else:
+                from evaltrace.investigator import investigate
+                result = asyncio.run(investigate(document, args.strategy, args.model))
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            args.report.with_suffix(".md").write_text(markdown(result), encoding="utf-8")
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if result["execution"].get("error"):
+            raise SystemExit(1)
+        return
     if args.command == "compare-batch" and args.markdown:
         if args.markdown.resolve() in {args.baseline.resolve(), args.candidate.resolve()}:
             parser.error("The Markdown report must not overwrite either input trace")

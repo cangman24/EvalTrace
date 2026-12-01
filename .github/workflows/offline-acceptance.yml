@@ -47,6 +47,16 @@ jobs:
         run: python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/investigation-recovery
       - name: Recover interrupted evaluation and durable result consumption
         run: python tools/verify_execution_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/execution-recovery
+      - name: Verify shared evidence protocol and independent adapters
+        run: python tools/m2_verify.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/m2
+      - name: Produce controlled failure input for durable evidence investigation
+        run: |
+          '{"reranker":"lexical-ascending"}' | Set-Content .local/ci/m2-fault.json -Encoding utf8
+          python tools/m1_pipeline.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --config .local/ci/m2-fault.json --directory .local/ci/m2-failure --event-id m2-durable-integration
+          if ($LASTEXITCODE -ne 2) { exit 1 }
+          exit 0
+      - name: Verify evidence tools inside the recovered durable workflow
+        run: python tools/m1_verify.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m2-durable
       - name: Preserve reports and recovery evidence
         if: always()
         uses: actions/upload-artifact@v4
