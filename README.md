@@ -18,6 +18,28 @@ Open the generated Chinese `diagnosis.md` and find `r015`: Hit@1 regressed, but 
 
 The demo uses saved local traces and fault-injected development fixtures, with no model API calls. The interface is a CLI with Markdown reports. Acceptance runs after a push; check repository Actions for the actual hosted result.
 
+
+## Investigate r002 with one command
+
+Prepare the pinned Adaptive-RAG source described below and install round-four dependencies:
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/investigate_case.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/investigation/r002-1
+```
+
+The entry point checks comparability and fixed-input reranking evidence, saves input identity and snapshots, obtains a local acceptance receipt through the existing DBOS / ActionLens workflow, executes the read-only rerun, and links the evidence in `report.md` and `investigation.json`. Default inputs are an observed baseline and a fault-injected development fixture. This slice supports r002 only and uses deterministic orchestration without model calls.
+
+The observed experiment created one job and ran one evaluation. Both lexical and passthrough retained Hit@1, so the tested change did not reproduce the regression. This does not establish the original failure cause. Repeat the same command to reuse persisted results. Changed inputs or source are rejected in the same directory; FAILED executions still require review. No Adaptive-RAG web server is needed.
+
+Verify recovery after a final-report write failure:
+
+```powershell
+python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/investigation/r002-resume-1
+```
+
+This injects a report write error after the real evaluation has been persisted. Recovery and completed replay must retain one job, one evaluation and identical reports. Evidence is saved in `resume-verification.json`. This is an exception-injection test; process-kill tests are documented separately below.
+
 ## Run the r001 example
 
 From the repository root, run this command with Python 3.11 or later. The comparison uses only the Python standard library.

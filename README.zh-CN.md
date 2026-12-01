@@ -18,6 +18,30 @@ python tools/demo_diagnosis.py --directory .local/demo/diagnosis-1
 
 演示使用已保存的本地基线与故障注入样本，不调用模型 API。当前提供命令行和 Markdown 报告，尚无 Web 界面。自动化验收在推送后运行，实际状态请查看仓库 Actions。
 
+
+## 一条命令完成 r002 调查
+
+准备 README 中指定版本的 Adaptive-RAG 源码，并安装第四轮依赖：
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/investigate_case.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/investigation/r002-1
+```
+
+入口核对输入可比性与精排证据，保存输入快照和身份，再通过已有 DBOS / ActionLens 工作流取得本地受理回执，调用只读执行器，最后关联原始退化与真实对照实验。默认输入来自四样本开发集：基线为本地实测，对照为故障注入。当前仅支持 r002 的固定输入精排退化调查，编排不调用模型。
+
+查看输出目录的 `report.md` 与 `investigation.json`。本地实测为一条任务、一次评测；lexical 与 passthrough 均命中首位，结论为「本次策略变更未复现退化」，不推断原始故障根因。
+
+原命令再次运行会复用任务与执行结果；同目录换输入或源码时拒绝复用。失败后保留目录，再运行同一命令继续；FAILED 执行记录仍需核对，不能保证所有错误都自动恢复。复跑真实检索无需启动 Adaptive-RAG Web 服务。
+
+验证「评测已保存、最终报告尚未写出」的故障窗口：
+
+```powershell
+python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/investigation/r002-resume-1
+```
+
+该实验注入报告写入异常，不是杀进程。恢复和再次运行后，预期仍为一条任务、一次评测，报告完全一致；证据保存在 `resume-verification.json`。杀进程恢复实验见后文。
+
 ## 运行 r001 示例
 
 在仓库根目录用 Python 3.11 或更高版本执行以下命令。对比功能只使用 Python 标准库。

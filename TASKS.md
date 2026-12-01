@@ -211,3 +211,27 @@ GitHub 用于版本管理、验收和交流。日常实现与真实轨迹生成�
 - [x] 本地实际执行上述验收命令：22 项单测通过；读取完成 1 次、诊断开始 2 次、诊断完成 1 次；提交函数 1 次、受理任务 1 条、核对成功 1 次。API 请求及新增费用为 0。证据在 .local/demo-prep-1。
 - [ ] 本轮 git push 因无法连接 github.com:443 失败，本地提交已保存。gh 未登录；连接器尚无该提交的 CI 状态。待网络恢复后推送 round-3/targeted-rerun 并核对 Actions；当前未声称远端验收通过。
 - [ ] 下一切片由用户实际体验 r015 报告，走读业务判断与恢复边界，再决定是否接入统一调查入口。当前仍是命令行工具与本地实验，没有常驻服务或 Web UI。
+
+## 压缩计划第一切片：统一单案例调查入口
+
+2026-12-01 完成。按用户要求，将后续范围压缩到约原计划四分之一，优先串联已有能力，不扩建平台。
+
+- [x] tools/investigate_case.py 提供一条命令，围绕 r002 完成运行可比性及精排证据检查、输入身份与快照保存、DBOS / ActionLens 本地任务受理、实际固定候选复跑、关联报告生成。当前只支持已验证的 r002 精排退化，确定性编排不调用模型。
+- [x] 输入目录绑定案例、两份轨迹内容哈希、Adaptive-RAG 源码/语料/数据集指纹及实验类型。同目录不同输入拒绝复用；已有快照被修改时拒绝接续。外层本机锁避免两个入口同时写调查状态。
+- [x] 实测 .local/round5/investigation-r002-1：原始基线 observed、对照 fault_injected，轨迹判定 regression / reranking。真实 lexical 与 passthrough 均 Hit@1 命中，最终 not_reproduced_under_tested_change，不将注入故障当成真实根因。
+- [x] 新增 tools/verify_investigation.py。在实际评测成功保存后注入最终报告写入异常，恢复及再次运行报告一致，仍为 accepted_jobs=1、evaluation_attempts=1、evaluation_completed=1。该实验为异常注入，不是进程终止；既有杀进程验收独立保留。
+- [x] 新增 3 项行为测试，验证不可比或无退化输入不能提交任务、输入身份冲突不能提交任务、真实复跑结论不能继承注入退化且拒绝案例错配。共 25 项测试通过。
+- [x] 双语 README 补充统一入口、重放与故障验收命令及恢复边界。模型 API 请求 0，新增 API 费用 0。
+- [ ] 第二切片集中验收和 GitHub 推送/托管 Actions 核验；不增加第二条管线、Web UI、36 例或未经验证的效果指标。第三切片按证据整理简历与技术走读，尽量合并交付。
+
+正常复跑命令：
+```powershell
+python tools/investigate_case.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round5/my-investigation
+```
+
+故障验收命令：
+```powershell
+python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/round5/my-investigation-verifier
+```
+
+已运行验收证据在 .local/round5/investigation-r002-verifier-1/resume-verification.json，完整关联报告为 investigation.json / report.md。源码入口为 tools/investigate_case.py 的 investigate()，复用 complete_local_rerun.run_job() 和 submission_worker.py，不复制恢复账本。总调查由 CLI 接续，并非整个流程已经成为单个 DBOS 工作流；FAILED 执行仍需核对，源码导出仍使用 hash 向量与词面精排。
