@@ -86,3 +86,5 @@ python tools/benchmark_diagnosis.py --baseline examples/diagnosis-smoke/baseline
 样例来自本地真实评测及其标明来源的故障注入副本。报告记录每种策略的预测、工具调用和模型请求次数。离线驱动复用基线规则，因此分数仅用于验收集成和计分。配置模型提供方及其依赖后，可通过 `--model` 指定 Pydantic AI 的模型 ID，报告将记录模型返回的 Token 用量。
 
 如果本机已经运行 OpenAI 兼容服务，在评测命令末尾加上 `--model <服务中的模型ID> --base-url http://127.0.0.1:8080/v1`，并使用单独的报告路径。服务须支持聊天补全和工具调用。本地模式使用温度 0、单次输出上限 256 Token，报告逐样本记录失败。
+
+模型辅助策略先检查证据完整性和 Hit@1 是否实际下降。证据缺失时返回 `insufficient_evidence`；Hit@1 不变或改善时返回 `no_regression`。两类情况都记录跳过原因，模型请求和 Token 为零。Hit@1 不变时，排在后面的相关文档仍可能发生名次变化。总分包含这些确定性判断，可从逐样本记录查看哪些结论经过了模型。

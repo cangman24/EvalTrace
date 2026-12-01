@@ -187,10 +187,13 @@ async def evaluate(baseline, candidate, labels, model_name=None, *, base_url=Non
         prediction = rule(case_id, trace)
         strategies = {"fixed_rule": {"prediction": prediction, "model_requests": 0, "tool_calls": []}}
         for name in ("single_prompt", "multi_step"):
-            if prediction == "insufficient_evidence":
+            if prediction in {"insufficient_evidence", "no_regression"}:
                 strategies[name] = {
-                    "prediction": "insufficient_evidence",
-                    "skipped": "evidence_preflight",
+                    "prediction": prediction,
+                    "skipped": (
+                        "evidence_preflight" if prediction == "insufficient_evidence"
+                        else "no_hit_at_1_regression"
+                    ),
                     "model_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
