@@ -1,0 +1,222 @@
+{
+  "pilot": "investigation-benefit-pilot-v1",
+  "frozen_protocol_digest": "32879afbaef2a95dd595b986477042a19a74f2543d34a95ef6f9e4e2385f839d",
+  "selected_bundle_digests": {
+    "m3-001": "c26772a8b0151cf7db490d1ce364efba39661593d0230141ed8adb06da329bf7",
+    "m3-002": "4c9f34092754a6ea1288c0daa1f6505a0a27aa339df07e344b853c6472973b7a",
+    "m3-017": "7080da0e06536184a5f29068293631621dc1a3735217f78e5be44cfee748aaa8",
+    "m3-018": "a5c36454c084ebc998cce9b94bb26f03fdf96f421be6440e681a372a8192cebd",
+    "m3-029": "d264f95afbf3542d215089fbda6ef123e0101210b8d6286ee5f80ccdffcff3ed",
+    "m3-030": "0216911c2201ee26d608b1e79b5bfa5a31d670ddd28c5c6506044321e5c3a78e",
+    "m3-033": "ac3fafd18bc71a7693497fd6398e9455d8fb8fbbc25c305ef85badd436401e5c",
+    "m3-034": "ba19d327ec3381fbf2fe6e3d92af3ae801b9c235d28a36981e4eca804fefc78b"
+  },
+  "case_count": 8,
+  "human_participants": 0,
+  "model_api_requests": 0,
+  "measurement": "warm in-process file loading, JSON decoding and the same deterministic diagnosis",
+  "repeats_per_case_per_path": 6,
+  "correct_claims_each_path": 8,
+  "reads_per_case": {
+    "separate_files": 4,
+    "bundled_file": 1
+  },
+  "median_ms": {
+    "separate_files": 0.703,
+    "bundled_file": 0.303
+  },
+  "samples": {
+    "case-01": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          3671300,
+          780600,
+          653700,
+          700100,
+          610500,
+          581100
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          855500,
+          352300,
+          315900,
+          285600,
+          274000,
+          258300
+        ]
+      }
+    },
+    "case-02": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          3779200,
+          1091200,
+          907500,
+          837800,
+          657300,
+          587500
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          827900,
+          281300,
+          320700,
+          315300,
+          347000,
+          265000
+        ]
+      }
+    },
+    "case-03": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          3145100,
+          1000100,
+          691000,
+          598200,
+          573500,
+          550500
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          873300,
+          372500,
+          300800,
+          266600,
+          251700,
+          258500
+        ]
+      }
+    },
+    "case-04": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          8432000,
+          729800,
+          864500,
+          716100,
+          577600,
+          575200
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          1071200,
+          284400,
+          434200,
+          402600,
+          254000,
+          255800
+        ]
+      }
+    },
+    "case-05": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          2962000,
+          697100,
+          518500,
+          470500,
+          469000,
+          431200
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          682200,
+          243800,
+          150700,
+          150100,
+          133600,
+          130000
+        ]
+      }
+    },
+    "case-06": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          3664200,
+          823100,
+          524800,
+          482300,
+          457200,
+          454600
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          7397100,
+          293900,
+          192400,
+          216300,
+          134700,
+          151400
+        ]
+      }
+    },
+    "case-07": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          3737500,
+          905000,
+          742500,
+          705900,
+          775000,
+          629700
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          1329800,
+          417900,
+          320900,
+          309500,
+          291500,
+          324800
+        ]
+      }
+    },
+    "case-08": {
+      "separate_files": {
+        "reads_per_trial": 4,
+        "elapsed_ns": [
+          4693100,
+          802600,
+          1053200,
+          1037500,
+          661200,
+          675100
+        ]
+      },
+      "bundled_file": {
+        "reads_per_trial": 1,
+        "elapsed_ns": [
+          895100,
+          304500,
+          497800,
+          465800,
+          309900,
+          286000
+        ]
+      }
+    }
+  }
+}
