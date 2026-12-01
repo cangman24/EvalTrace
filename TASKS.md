@@ -272,3 +272,21 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 
 ## 后续开发总计划
 按最高指令与原简历统一安排 M1–M3，实施顺序与验收口径见 [开发计划](docs/development-roadmap.zh-CN.md)。当前起点为 M1。
+
+## M1 完整交付
+
+2026-12-01 围绕 r002 完成真实失败到修复复验。
+
+- [x] 新增 m1_pipeline.py，以固定 Adaptive-RAG 源码实际运行 lexical 基线与配置候选。受控配置 lexical-ascending 按低分优先实际排序，事件标 controlled_fault，保存源码、配置、提交与产物哈希，Hit@1 退化时门禁退出 2。
+- [x] 新增 m1_investigation.py，读取、诊断、提交、复跑执行和结果核对纳入同一个 DBOS 工作流。复用现有 ActionLens 提交和执行器。调查身份由来源事件与输入身份生成，关联稳定操作键与任务。旧 r002 入口及固定实验 ID 保持默认兼容。
+- [x] 新增 m1_verify.py，实际终止结果已保存而步骤未确认的工作进程，随后恢复和重复投递。远端核验 reports_read=1、diagnoses=1、accepted_jobs=1、evaluation_attempts=1、result_step_attempts=2、result_checks=1。异事件写同目录被拒绝，原结果完整。
+- [x] GitHub m1.yml 的 pipeline 失败且确认 regression=true 后，investigate 任务自动下载同次产物。校验仓库、运行、提交、源码及产物哈希后启动调查。当前为同工作流依赖任务触发。
+- [x] 基线通过 https://github.com/cangman24/EvalTrace/actions/runs/46604482309 ，提交 a7f8b09。
+- [x] 受控故障提交 ef26854 导致实际 gate 失败，自动调查与恢复验收成功 https://github.com/cangman24/EvalTrace/actions/runs/46604725157 。下载证据包核验 verdict=reproduced_under_tested_change，基线命中 true、候选 false。
+- [x] 修复配置提交 5050e09，复验通过 https://github.com/cangman24/EvalTrace/actions/runs/46605169676 。下载 event.json 核验基线和候选均 true，regression=false。
+- [x] 原有 25 项单测通过，本地旧提交回执中断验收通过，原有远端验收在功能提交 a7f8b09 也通过（运行 46604482297）。
+- [x] 交付 docs/m1.zh-CN.md 与 docs/m1-evidence.json。故障和修复的远端证据 ZIP 已保存 .local/m1/remote-fault.zip、remote-fixed.zip，防止七天后远端产物过期影响本地追溯。
+- [x] 本轮模型 API 调用和新增模型 API 费用均为 0。GitHub 托管计算按账户配额计量，本轮未查询其账单。
+- [ ] 后续 M2 继续通用协议、第二管线和模型取证。人工排查对照用时未测量。当前去重范围为同一调查持久存储，跨目录、多机去重仍需共享事件注册和存储。
+
+修复提交 5050e09 的完整兼容性验收亦已通过，运行 https://github.com/cangman24/EvalTrace/actions/runs/46605169677 。

@@ -1,5 +1,7 @@
 # EvalTrace 整体流程与 r002 五分钟走读
 
+本文讲解早期 tools/investigate_case.py 入口。完整持久调查及真实 CI 闭环已在 [M1](m1.zh-CN.md) 交付。
+
 核对日期：2026-12-01。依据当前代码、用户运行目录 `.local/my-investigation` 及已通过的 [GitHub 验收](https://github.com/cangman24/EvalTrace/actions/runs/46600527277)。
 
 本次只整理已有能力，不修改简历。简历原文继续作为后续开发目标；功能可通过开发逐项补齐，效果指标须按实际实验核验，未达到的保留差距。
