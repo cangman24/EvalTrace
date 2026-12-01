@@ -117,7 +117,7 @@ def main():
             snapshot = inputs / (name + ".json")
             content = (bundle / snapshot.name).read_bytes()
             if snapshot.exists() and snapshot.read_bytes() != content:
-                raise ValueError("Saved m1_investigation snapshot was modified")
+                raise ValueError("Saved investigation snapshot was modified")
             snapshot.write_bytes(content)
         job = root / "job"
         job.mkdir(exist_ok=True)
@@ -145,7 +145,7 @@ def main():
                 + "阶段 " + result["finding"]["stage"] + "\n\n"
                 + "结论 " + result["verdict"] + "\n\n"
                 + "已在同批候选上实际比较 lexical 与 lexical-ascending。"
-                + "本次为受控排序配置故障，证据见 m1_investigation.json。\n",
+                + "本次为受控排序配置故障，证据见 investigation.json。\n",
                 encoding="utf-8")
             print(json.dumps({"investigation_id": identity, "verdict": result["verdict"], "api_requests": 0}))
         finally:

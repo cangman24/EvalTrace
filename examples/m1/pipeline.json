@@ -1,1 +1,3 @@
-{"reranker":"lexical-ascending"}
+{
+  "reranker": "lexical"
+}
