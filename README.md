@@ -125,3 +125,12 @@ python tools/verify_recovery.py --directory .local/round4/my-first-recovery
 ```
 
 The verifier starts its own DBOS worker, kills that child process during the diagnosis step, and restarts it with the same SQLite database and workflow ID. It then starts the completed workflow once more. The expected execution counts are one completed read, two diagnosis starts, and one diagnosis completion. The recovered JSON must match a direct comparison. Logs, database, report and verification.json stay in the experiment directory. This experiment makes zero model calls and tests read-only step recovery.
+
+## Recover a lost submission receipt
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/verify_submission_recovery.py --directory .local/round4/my-first-submission
+```
+
+The verifier kills its own worker after a local SQLite executor has accepted a job but before the submission returns. DBOS resumes the workflow, ActionLens reports UNCERTAIN after the experiment lease expires, and a separate read-only reconciliation step finds the existing acceptance record. The business submission runs once and the executor stores one job. A third worker retrieves the successful workflow without creating another job. This is a local executor simulation of submission acceptance. Executing the queued evaluation is a later integration. The half-second lease is an experiment setting.

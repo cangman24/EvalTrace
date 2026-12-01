@@ -125,3 +125,12 @@ python tools/verify_recovery.py --directory .local/round4/my-first-recovery
 ```
 
 验收脚本启动自己的 DBOS Worker，在诊断步骤中途终止该子进程，再使用同一份 SQLite 数据库和工作流 ID 重启。完成后再启动一次，确认已完成步骤不会重复执行。预期读取完成 1 次、诊断开始 2 次、诊断完成 1 次，恢复后的 JSON 与直接对比一致。日志、数据库、报告和 verification.json 保存在实验目录。本实验验证只读步骤恢复，模型调用为零。
+
+## 恢复丢失的提交回执
+
+```powershell
+python -m pip install -r requirements-round4.txt
+python tools/verify_submission_recovery.py --directory .local/round4/my-first-submission
+```
+
+验收脚本在本地 SQLite 执行器已受理任务、提交尚未返回时终止自己的 Worker。DBOS 恢复工作流，ActionLens 在实验租约过期后返回 UNCERTAIN，独立的只读核对步骤按业务键找回受理记录。提交函数执行一次，执行器保存一条任务。第三次启动读取已完成的工作流，不再创建任务。本实验模拟本地执行器的任务受理，实际评测执行留待后续接入。半秒租约仅用于实验。
