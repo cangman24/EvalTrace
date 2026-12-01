@@ -1,0 +1,89 @@
+{
+  "version": "m3-v1",
+  "purpose": "frozen synthetic controlled-change acceptance",
+  "case_count": 36,
+  "allocation": {
+    "config": 6,
+    "code": 4,
+    "model": 6,
+    "index": 6,
+    "unchanged": 6,
+    "missing": 4,
+    "mixed": 4
+  },
+  "scoring": {
+    "primary": "exact verdict, stage and cause per labeled case",
+    "failures": "included as incorrect",
+    "evidence_support": "check evidence references against content-addressed records for accepted causal claims",
+    "top3": "not measured; current public output has one prediction",
+    "cost_budget_cny": 3
+  },
+  "domains": [
+    [
+      "delivery",
+      [
+        "Does remote delivery cost extra",
+        "When does delivery tracking update",
+        "Can delivery address change",
+        "How does delivery insurance work",
+        "Is weekend delivery available",
+        "Can delivery timing change"
+      ]
+    ],
+    [
+      "returns",
+      [
+        "Which returns need approval",
+        "How are returns fees calculated",
+        "Can returns packaging be opened",
+        "When do returns refunds arrive",
+        "Which returns are excluded",
+        "How can returns status update"
+      ]
+    ],
+    [
+      "warranty",
+      [
+        "When does warranty coverage start",
+        "Which warranty faults qualify",
+        "How does warranty repair work",
+        "Can warranty ownership transfer",
+        "Which warranty documents matter",
+        "Does warranty cover accessories"
+      ]
+    ],
+    [
+      "payment",
+      [
+        "When does payment settlement complete",
+        "Which payment methods qualify",
+        "Can payment invoice change",
+        "How do payment refunds work",
+        "Why does payment verification fail",
+        "Can payment currency change"
+      ]
+    ],
+    [
+      "account",
+      [
+        "How does account recovery work",
+        "Can account email change",
+        "When does account access expire",
+        "Which account permissions apply",
+        "How can account identity verify",
+        "Can account ownership transfer"
+      ]
+    ],
+    [
+      "security",
+      [
+        "When does security review start",
+        "Which security events require action",
+        "How does security token expire",
+        "Can security policy change",
+        "Where do security logs appear",
+        "How does security approval work"
+      ]
+    ]
+  ]
+}
