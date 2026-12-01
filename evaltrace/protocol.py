@@ -105,14 +105,21 @@ def diagnose(document):
 def markdown(report):
     execution = report.get("execution", {})
     lines = ["# EvalTrace 跨管线调查", "", "管线 " + report["adapter"]["name"], "",
-             "判断依据为确定性证据校验。模型接受输出单独保存在 accepted_model_output。",
+             "最终判断见 final_output，逐案来源见 prediction_sources。参考证据等级来自确定性校验。",
              "策略 " + report.get("strategy", "rule") + "，执行模式 " + execution.get("mode", "deterministic") + "。",
              "模型错误 " + str(execution.get("error")) + "。", "",
-             "| 样本 | 结果 | 阶段 | 变更假设 | 证据等级 |",
-             "| --- | --- | --- | --- | --- |"]
-    for claim in report["claims"]:
+             "| 样本 | 结果 | 阶段 | 变更假设 | 判断来源 | 参考证据等级 |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    final = {claim["case_id"]: claim for claim in report.get("final_output", {}).get("claims", [])}
+    for reference in report["claims"]:
+        case_id = reference["case_id"]
+        claim = final.get(case_id, reference)
+        source = report.get("prediction_sources", {}).get(case_id, "rule")
+        if "final_output" in report and case_id not in final:
+            claim = {"case_id": case_id, "verdict": "模型未完成", "stage": None, "cause": None}
+            source = "model_failed"
         lines.append("| " + " | ".join(str(value) for value in (
-            claim["case_id"], claim["verdict"], claim.get("stage") or "阶段未定",
-            claim["cause"] or "待核验", claim["confidence"]["level"])) + " |")
+            case_id, claim["verdict"], claim.get("stage") or "阶段未定",
+            claim["cause"] or "待核验", source, reference["confidence"]["level"])) + " |")
     lines += ["", "证据等级表示当前证据满足的检查条件，probability=null。受控复验由适配器生产，来源与哈希见 JSON。"]
     return "\n".join(lines) + "\n"

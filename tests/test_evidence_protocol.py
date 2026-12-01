@@ -23,6 +23,46 @@ def sample(component="config"):
 
 
 class EvidenceProtocolTests(unittest.TestCase):
+    def test_preflight_skips_both_strategies_without_invoking_the_model(self):
+        from pydantic_ai.models.function import FunctionModel
+        from evaltrace.investigator import investigate
+        def unexpected(messages, info):
+            raise AssertionError("A deterministic case reached the model")
+        unchanged = sample()
+        unchanged["candidate"] = copy.deepcopy(unchanged["baseline"])
+        missing = sample()
+        missing["candidate"]["cases"][0].pop("pre_rerank_chunks")
+        missing["evidence"] = []
+        for document, verdict in ((unchanged,"unchanged"),(missing,"insufficient_evidence")):
+            for strategy in ("single_prompt","multi_step"):
+                result = asyncio.run(investigate(document, strategy, FunctionModel(unexpected)))
+                self.assertEqual(result["execution"]["model_requests"],0)
+                self.assertEqual(result["execution"]["api_requests"],0)
+                self.assertIsNone(result["accepted_model_output"])
+                self.assertEqual(result["final_output"]["claims"][0]["verdict"],verdict)
+                self.assertEqual(result["prediction_sources"],{"r002":"preflight"})
+
+    def test_mixed_batch_preserves_replay_identity_and_case_sources(self):
+        from evaltrace.investigator import investigate
+        document = sample()
+        stable = copy.deepcopy(document["baseline"]["cases"][0])
+        stable["case_id"] = "r003"
+        for name in ("baseline","candidate"):
+            document[name]["cases"].append(copy.deepcopy(stable))
+        payload = document["evidence"][1]["payload"]
+        payload["repaired"]["cases"].append(copy.deepcopy(stable))
+        payload["baseline_digest"] = digest(document["baseline"])
+        payload["candidate_digest"] = digest(document["candidate"])
+        document["evidence"][1] = evidence("replay",payload)
+        original = copy.deepcopy(document)
+        for strategy in ("single_prompt","multi_step"):
+            result = asyncio.run(investigate(document,strategy))
+            self.assertEqual(document,original)
+            self.assertEqual(result["prediction_sources"],{"r003":"preflight","r002":"model"})
+            self.assertEqual(len(result["accepted_model_output"]["claims"]),1)
+            self.assertEqual(result["accepted_model_output"]["claims"][0]["cause"],"config_change")
+            self.assertEqual([claim["case_id"] for claim in result["final_output"]["claims"]],["r002","r003"])
+
     def test_same_stage_has_different_evidence_supported_causes(self):
         config = diagnose(sample("config"))["claims"][0]
         model = diagnose(sample("model"))["claims"][0]

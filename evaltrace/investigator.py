@@ -31,19 +31,22 @@ class Investigation:
     document: dict
     calls: list[str] = field(default_factory=list)
     rejected: list[dict] = field(default_factory=list)
+    target_case_ids: list[str] | None = None
 
 
 FIELDS = ("case_id", "verdict", "stage", "cause", "evidence_ids")
 
 
-def supported_claims(document):
-    return [{key: claim.get(key) for key in FIELDS} for claim in diagnose(document)["claims"]]
+def supported_claims(document, case_ids=None):
+    return [{key: claim.get(key) for key in FIELDS} for claim in diagnose(document)["claims"]
+            if case_ids is None or claim["case_id"] in case_ids]
 
 
 def make_agent(multi):
     target = Agent(
         deps_type=Investigation, output_type=Answer, retries=1,
         instructions=(
+            "Return claims only for the case_ids assigned in the request. "
             "Investigate document Hit@1 changes using supplied trace and content-addressed evidence. Use only the exact enum values declared by the output schema. "
             "Read ordered chunk inputs to support a retrieval or reranking stage. "
             "A cause named for the actual component (config_change, code_change, model_change or index_change) requires linked baseline/candidate replay digests, a single "
@@ -74,7 +77,7 @@ def make_agent(multi):
 
     @target.output_validator
     def validate_claims(ctx: RunContext[Investigation], output: Answer) -> Answer:
-        expected = supported_claims(ctx.deps.document)
+        expected = supported_claims(ctx.deps.document, ctx.deps.target_case_ids)
         actual = [claim.model_dump() for claim in output.claims]
         tools_complete = not multi or {"read_trace", "read_changes", "read_replay"}.issubset(ctx.deps.calls)
         expected_by_case = {claim["case_id"]: claim for claim in expected}
@@ -112,21 +115,38 @@ def offline_driver(messages, info):
     else:
         document = request["document"]
     return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name,
-                                            {"claims": supported_claims(document)})])
+                                            {"claims": supported_claims(document, request.get("case_ids"))})])
 
 
 async def investigate(document, strategy="rule", model=None, *, model_settings=None):
     report = diagnose(document)
     report["strategy"] = strategy
     if strategy == "rule" or not report["comparable"]:
+        report["final_output"] = {"claims": supported_claims(document)}
+        report["prediction_sources"] = {claim["case_id"]: "rule" for claim in report["claims"]}
         report["execution"] = {"mode": "deterministic", "model_requests": 0, "api_requests": 0}
         return report
+
+    preflight = [{key: claim.get(key) for key in FIELDS} for claim in report["claims"]
+                 if claim["verdict"] != "regression"]
+    target_ids = [claim["case_id"] for claim in report["claims"] if claim["verdict"] == "regression"]
+    report["preflight_claims"] = preflight
+    report["accepted_model_output"] = None
+    report["prediction_sources"] = {claim["case_id"]: "preflight" for claim in preflight}
+    if not target_ids:
+        report["final_output"] = {"claims": preflight}
+        report["execution"] = {
+            "mode": "preflight", "skipped": "no_regression_or_insufficient_evidence",
+            "model_requests": 0, "api_requests": 0, "input_tokens": 0, "output_tokens": 0,
+            "tool_calls": [], "rejected_conclusions": [], "elapsed_ms": 0, "error": None}
+        return report
+
     multi = strategy == "multi_step"
-    deps = Investigation(document)
+    deps = Investigation(document, target_case_ids=target_ids)
     target = make_agent(multi)
     usage = RunUsage()
     started = perf_counter()
-    prompt = {"task": "Investigate the supplied run comparison"}
+    prompt = {"task": "Investigate only the assigned regression cases", "case_ids": target_ids}
     if not multi:
         prompt["document"] = document
     error = None
@@ -143,6 +163,12 @@ async def investigate(document, strategy="rule", model=None, *, model_settings=N
         # Persist bounded failures without retaining provider response bodies or credentials.
         error = type(exc).__name__
     report["accepted_model_output"] = accepted
+    final = {claim["case_id"]: claim for claim in preflight}
+    for claim in accepted["claims"] if accepted else []:
+        final[claim["case_id"]] = claim
+        report["prediction_sources"][claim["case_id"]] = "model"
+    report["final_output"] = {
+        "claims": [final[claim["case_id"]] for claim in report["claims"] if claim["case_id"] in final]}
     report["execution"] = {
         "mode": "configured_model" if model else "offline_integration",
         "model_requests": usage.requests, "api_requests": usage.requests if model else 0,

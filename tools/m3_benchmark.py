@@ -72,7 +72,9 @@ def summary(records, total, live):
         results[strategy] = {
             "correct": sum(row["correct"] for row in rows), "denominator": total,
             "completed": len(rows), "failed": sum(bool(row["error"]) for row in rows),
-            "not_run": total-len(rows), "p50_ms": median([row["elapsed_ms"] for row in rows]) if rows else None,
+            "not_run": total-len(rows),
+            "preflight_cases": sum(row.get("prediction_source") == "preflight" for row in rows),
+            "model_cases": sum(row.get("prediction_source") == "model" for row in rows), "p50_ms": median([row["elapsed_ms"] for row in rows]) if rows else None,
             "model_requests": sum(row["execution"].get("model_requests", 0) for row in rows),
             "input_tokens": sum(row["execution"].get("input_tokens") or 0 for row in rows),
             "output_tokens": sum(row["execution"].get("output_tokens") or 0 for row in rows),
@@ -128,14 +130,15 @@ async def evaluate(args):
                 if strategy == "rule":
                     prediction = report["claims"][0]
                 else:
-                    accepted = report.get("accepted_model_output")
+                    accepted = report.get("final_output") or report.get("accepted_model_output")
                     prediction = accepted["claims"][0] if accepted and accepted["claims"] else None
                 row = {"case_id": case_id, "strategy": strategy, "expected": expected,
                        "prediction": prediction, "correct": exact(prediction, expected),
                        "error": report["execution"].get("error"),
                        "valid_evidence_ids": report["claims"][0]["evidence_ids"],
                        "elapsed_ms": round((perf_counter() - start) * 1000),
-                       "execution": report["execution"]}
+                       "execution": report["execution"],
+                       "prediction_source": report.get("prediction_sources", {}).get(case_id)}
                 records.append(row)
                 with (directory / "cases.jsonl").open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(row, ensure_ascii=False) + "\n")
