@@ -290,3 +290,18 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [ ] 后续 M2 继续通用协议、第二管线和模型取证。人工排查对照用时未测量。当前去重范围为同一调查持久存储，跨目录、多机去重仍需共享事件注册和存储。
 
 修复提交 5050e09 的完整兼容性验收亦已通过，运行 https://github.com/cangman24/EvalTrace/actions/runs/46605169677 。
+
+## M2 跨管线协议与工具调查工程交付
+
+2026-12-01 完成工程集成与远端验收，真实模型收益列入 M3。
+
+- [x] evaltrace/protocol.py 定义 1.0 bundle，复用既有轨迹和比较器。声明计划变更，校验内容寻址记录，输出 case_id、stage、verdict、evidence、cause、evidence_ids 与 confidence。证据等级按轨迹/阶段/受控恢复条件定义，probability=null。
+- [x] tools/m2_adapters.py 接入实际 SQLite FTS5 全文检索与本地词项评分。四篇英文开发文档、r002 英文查询与适配器命名空间，分别实际改变排序配置、排序函数、词项权重和索引文档，然后恢复运行。Adaptive-RAG 仍读取固定版本原始文档及中文 r002。
+- [x] 同一 python -m evaltrace investigate 命令可读两条管线的 bundle，JSON 和 Markdown 报告保留来源。固定规则与模型策略拥有同样的可用证据。
+- [x] evaltrace/investigator.py 提供单次和多步 Pydantic AI 接口，三个工具分别读取轨迹、变更、复验。原因主张必须有实际证据引用，编造引用、超出证据的原因或阶段被拒绝并允许一次纠正。模型可以保留 cause=null。失败和接受的模型输出与规则检查分开记录。
+- [x] M1 结果核对步骤转换实际复跑为协议 bundle，接入多步调查工具，并继续支持 DBOS 恢复。
+- [x] 32 项单测通过。两条实际管线、五组受控变更、十五次三策略离线集成通过。离线驱动复用确定性证据检查，model_quality_measured=false。
+- [x] 远端最终验收 https://github.com/cangman24/EvalTrace/actions/runs/46607845260 全部通过，测试代码提交 146e5df45aec35cc494b21b73379daeec19e7d61。下载产物核对 M2 集成15次及持久步骤中的三次取证调用，受理任务/评测尝试均为1、结果步骤尝试2，异事件被拒绝。
+- [x] docs/m2.zh-CN.md 给出协议、运行命令与能力边界，docs/m2-evidence.json 保存远端摘要，完整 ZIP 在 .local/m2/remote-acceptance.zip，避免七天远端产物保留期影响本地追溯。
+- [x] 本轮模型 API 请求及新增模型费用为0。进程未配置 DEEPSEEK_API_KEY / OPENAI_API_KEY。GitHub 托管计算账单未查询。
+- [ ] M3 正式模型对照与统计校准。当前 model_change 对应本地词项评分参数，LLM 或神经重排权重替换仍待正式实验。五组开发案例不代表36例规模或目标准确率，当前未证明模型优于完整证据的固定规则。

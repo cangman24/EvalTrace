@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[M2 cross-pipeline protocol and investigation tools (Chinese)](docs/m2.zh-CN.md) adds the shared investigate CLI, SQLite FTS5 adapter and content-addressed evidence.
+
 [M1 durable investigation and CI failure-to-fix walkthrough (Chinese)](docs/m1.zh-CN.md) includes a real controlled ranking regression, automatic investigation and a successful repaired run.
 
 EvalTrace helps developers see where a RAG evaluation regressed. It compares two retrieval traces and shows the evidence behind a stage-level diagnosis.
