@@ -248,3 +248,14 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 本轮模型 API 请求和新增费用为 0。完整证据在 .local/round5/acceptance-1，各实验独立保存日志和摘要。
 - [x] 已推送开发分支 round-3/targeted-rerun。GitHub Windows / Python 3.12 托管运行 46600527277 对代码提交 3cdd627550d2a5bec62a3e9deefc847c282a4727 全部验收成功，包括统一调查恢复与真实执行恢复；证据包 offline-evidence-windows-py312 已上传，artifact 15463576960，保留至 2026-12-08。运行链接：https://github.com/cangman24/EvalTrace/actions/runs/46600527277 。本轮未合并 main。
 - [ ] 最后切片：以现有证据整理可投递简历与核心技术走读，不增加新业务功能。
+
+## 整体流程图与 r002 五分钟走读
+
+2026-12-01 按用户本轮要求交付文档。
+
+- [x] 新增 docs/r002-walkthrough.zh-CN.md：实际流程 Mermaid 图、组件职责、演示前准备、五分钟分段讲解词、真实排名对照、重复运行与故障窗口说明、代码阅读顺序。
+- [x] 文档逐项核对用户 .local/my-investigation 的实际证据：问题为“满59包邮吗偏远地区呢”，8 个候选片段、6 篇候选文档；lexical 的 shipping/coupons 排名为 1/3，passthrough 为 1/5，两者 Hit@1 均命中；任务、评测尝试和完成均为 1。
+- [x] 图中区分实线运行与虚线 CI 验收，并展示完成结果的复用路径。DBOS 只持久化当前提交工作流，Pydantic AI 处于独立实验；未将计划能力画成已经接入。
+- [x] README 中英文入口已补充。文档本地链接及案例字段已检查；只改文档，未重复运行无需变更验证的业务测试，未调用模型 API。
+- [x] 用户明确调整后续方向：保留原简历，不执行先前建议的简历改写；尽可能通过开发补齐简历承诺。原“最后切片整理可投递简历”的待办按本条调整。功能交付与实验效果分开验收，未达到的指标如实记录差距，不预设必然达到。
+- [ ] 用户走读后继续对照原简历安排开发优先级；本轮没有扩大开发范围或修改 PDF。

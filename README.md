@@ -19,6 +19,8 @@ Open the generated Chinese `diagnosis.md` and find `r015`: Hit@1 regressed, but 
 The demo uses saved local traces and fault-injected development fixtures, with no model API calls. The interface is a CLI with Markdown reports. Acceptance runs after a push; check repository Actions for the actual hosted result.
 
 
+[Architecture and five-minute r002 walkthrough (Chinese)](docs/r002-walkthrough.zh-CN.md) explains the actual evidence, rerun and recovery flow.
+
 ## Investigate r002 with one command
 
 Prepare the pinned Adaptive-RAG source described below and install round-four dependencies:

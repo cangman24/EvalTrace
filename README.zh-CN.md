@@ -19,6 +19,8 @@ python tools/demo_diagnosis.py --directory .local/demo/diagnosis-1
 演示使用已保存的本地基线与故障注入样本，不调用模型 API。当前提供命令行和 Markdown 报告，尚无 Web 界面。自动化验收在推送后运行，实际状态请查看仓库 Actions。
 
 
+[整体流程图与 r002 五分钟走读](docs/r002-walkthrough.zh-CN.md)：按实际运行证据讲解输入、归因、复跑与恢复。
+
 ## 一条命令完成 r002 调查
 
 准备 README 中指定版本的 Adaptive-RAG 源码，并安装第四轮依赖：
