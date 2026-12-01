@@ -83,7 +83,7 @@ def score(response, case):
     }
 
 
-def evaluate(snapshot, cases, enabled):
+def evaluate(snapshot, cases, enabled, *, include_trace=False):
     from app.config.settings import Settings
     from app.main import create_app
     from fastapi.testclient import TestClient
@@ -104,6 +104,8 @@ def evaluate(snapshot, cases, enabled):
                 "message": row["query"], "user_id": "business-holdout",
             })
             results[row["id"]] = score(response, row)
+            if include_trace:
+                results[row["id"]]["trace_id"] = response.headers.get("x-trace-id")
     return results
 
 

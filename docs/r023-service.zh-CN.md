@@ -19,6 +19,28 @@
 
 [ClauseGuard 实际响应](../examples/r023/clauseguard-service-check.json)
 
+## EvalTrace 本地业务回归检查
+
+EvalTrace 用同一份 ClauseGuard 提交 `2a82d14` 和语料，分别初始化三个隔离的 FastAPI 应用，调用 `POST /api/v1/chat`。先启用门槛策略建立已修复基线，再用候选开关发起对照，最后恢复开关复验。检查要求 HTTP 200、未拒答、包含「满 99 减 10」，并引用 `coupons / 新客券 NEW10`。
+
+| 运行 | 门槛策略 | 答案事实 | 条款引用 | 检查 |
+| --- | --- | --- | --- | --- |
+| 基线 | 开启 | 满 99 减 10 | 新客券 NEW10 | 通过 |
+| 受控候选 | 关闭 | 返回秒杀节选，缺少门槛答案 | 秒杀 | 失败 |
+| 恢复 | 开启 | 满 99 减 10 | 新客券 NEW10 | 通过 |
+
+受控候选的回复来自实际接口调用。开关是唯一主动变更的配置，恢复后答案、引用和路由策略与基线一致。报告保留三次回复、引用、事实评分与 trace ID。结论为 `regression`，阶段为 `null`，因为接口证据覆盖最终回答，未采集召回和精排轨迹。另一次让候选保持开启，三次检查均通过。两组模型 API 调用均为 0。
+
+从 EvalTrace 根目录运行，复用 ClauseGuard 的虚拟环境和源码提交。每次使用新的输出文件。
+
+```powershell
+& 'E:\lfs\agentaidev\ClauseGuard\.venv\Scripts\python.exe' tools/verify_clauseguard_r023.py --source 'E:\lfs\agentaidev\ClauseGuard' --candidate disabled --output .local/r023/business-gate/my-run.json
+```
+
+上述命令预期退出 `2`，表示确认业务退化。用 `--candidate enabled` 跑无退化对照，预期退出 `0`。接口状态异常或基线、恢复验证失败时，退出 `1`，结果视为检查未完成。
+
+[实跑 JSON](../examples/r023/clauseguard-business-gate.json) · [回归命令入口](../tools/verify_clauseguard_r023.py)
+
 ## 历史基线 Adaptive-RAG
 
 在 Adaptive-RAG 本地开发分支 `clauseguard/dev` 的 `7f4bf0b` 中接入门槛查询策略。启动时用章节编号构建查询表。查询明确询问金额门槛并精确匹配唯一章节时，混合召回预留一个候选位，精排在已有候选中把该章节放到首位。通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。

@@ -370,3 +370,10 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 用冻结的 8 条 M3 合成案例搭建两人交叉试测。原始材料和报告使用同一证据，并保存计时、材料打开数、结论和引用的评分入口。
 - [x] 运行离线程序对照。每条每方式 6 次，两种输入均为 8/8。4 份材料与 1 份聚合证据包的耗时中位数分别为 0.703 ms 与 0.303 ms。模型 API 请求为 0。
 - [ ] 获取两名参与者的真实用时、材料打开数、结论和依据。程序读取耗时只用于检验对照和测量脚本。[试测与复跑说明](docs/investigation-benefit.zh-CN.md)
+
+## r023 ClauseGuard 本地业务回归检查
+
+- [x] EvalTrace 复用业务事实与引用评分，针对同一 ClauseGuard 提交 2a82d14 调用真实接口。开关开启、关闭、恢复的对照实际得到通过、失败、通过，门禁退出 2。开启、开启、开启的对照返回 0。最终两组共 6 次本地 ASGI 请求，模型 API 请求为 0。
+- [x] 报告保留三次响应和 trace ID。答案事实或引用缺失会触发退化；接口异常、基线或恢复异常退出 1。接口证据不足以定检索阶段，stage=null。[复跑说明](docs/r023-service.zh-CN.md) · [实跑证据](examples/r023/clauseguard-business-gate.json)
+- [x] 43 项 EvalTrace 单测通过。重跑原 16 条业务样本，实际报告与归档 JSON 内容一致。
+- [ ] 将本地检查的失败和证据接到 GitHub Actions 自动调查。
