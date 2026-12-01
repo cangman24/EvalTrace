@@ -65,6 +65,8 @@ jobs:
         run: python tools/m3_meta.py --cases .local/ci/m3-cases --directory .local/ci/m3-meta
       - name: Verify five process interruptions in each recovery window
         run: python tools/m3_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m3-recovery
+      - name: Verify r023 answer chunk and the original 65 queries
+        run: python tools/verify_r023.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/r023
       - name: Preserve reports and recovery evidence
         if: always()
         uses: actions/upload-artifact@v4
