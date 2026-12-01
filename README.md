@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[r023 business-case fix and five-minute walkthrough (Chinese)](docs/r023.zh-CN.md) shows how an answer chunk was recovered and ranked first.
+
 [M3 real-model comparison, fifteen recovery trials and meta-regression (Chinese)](docs/m3.zh-CN.md) publishes frozen cases, the initial schema failure, repaired verification and costs.
 
 [M2 cross-pipeline protocol and investigation tools (Chinese)](docs/m2.zh-CN.md) adds the shared investigate CLI, SQLite FTS5 adapter and content-addressed evidence.

@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+[r023 业务问题修复与五分钟演示](docs/r023.zh-CN.md)展示答案片段从候选缺失到首位的证据。
+
 [M3 真实模型对照、15次恢复与元回归](docs/m3.zh-CN.md)记录冻结案例、首轮接口失败、修复复验及预算。
 
 [M2 跨管线协议与工具调查](docs/m2.zh-CN.md) 提供统一 investigate 命令、SQLite FTS5 适配及内容寻址证据。

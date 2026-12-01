@@ -337,3 +337,10 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [ ] 面试展示按CI失败、证据调查、修复复验、恢复日志串联，逐条对照原简历；指标仍按真实记录引用。
 
 前置判断修复的完整GitHub验收已通过，运行 https://github.com/cangman24/EvalTrace/actions/runs/46613426992 ，验证代码0b1c7df，包含38项单测及15次恢复。
+
+## r023 业务查询查证、修复与回归
+
+- [x] 核对固定版本 Adaptive-RAG 的原查询、标注和条款。r023 问「NEW10满多少能用」，标注为 coupons，正确条款为满 99 减 10。原候选命中的 coupons 片段是 SHIP0，NEW10 片段只存在于索引。
+- [x] 验证章节编号参与匹配能找回答案片段，但词面同分时仍落后。所有编号查询优先章节的试验导致 r065 退化，最终采用明确门槛意图、单编号、唯一章节的策略。适配器显式开关对照，语料、查询和其他配置相同。
+- [x] 本地实际全量复跑 65 条。文档 Hit@1 从 52/65 到 53/65，r023 为唯一最终文档排名变化，答案片段由候选缺失变成首位。回退对照记录 regression / stage=null，专项门禁检查答案片段并保护 r065。40 项单测，本轮模型 API 调用 0。
+- [x] [五分钟面试展示](docs/r023.zh-CN.md)连通业务条款、候选证据、单变量复跑与 M1 恢复。原项目线上行为和回答生成质量待单独验收。代码 a8fc756，远端 [离线验收](https://github.com/cangman24/EvalTrace/actions/runs/46669802157)。
