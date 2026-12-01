@@ -219,6 +219,27 @@ async def evaluate(baseline, candidate, labels, model_name=None, *, base_url=Non
             name: sum(case["strategies"][name].get("error") is not None for case in cases)
             for name in ("single_prompt", "multi_step")
         },
+        "by_diagnosis": {
+            diagnosis: {
+                "count": sum(case["expected"] == diagnosis for case in cases),
+                "correct": {
+                    strategy: sum(
+                        case["expected"] == diagnosis
+                        and case["strategies"][strategy]["prediction"] == diagnosis
+                        for case in cases
+                    )
+                    for strategy in ("fixed_rule", "single_prompt", "multi_step")
+                },
+            }
+            for diagnosis in sorted(set(labels.values()))
+        },
+        "model_strategy_decisions": {
+            strategy: {
+                "preflight": sum("skipped" in case["strategies"][strategy] for case in cases),
+                "sent_to_model": sum("skipped" not in case["strategies"][strategy] for case in cases),
+            }
+            for strategy in ("single_prompt", "multi_step")
+        },
         "cases": cases,
     }
 

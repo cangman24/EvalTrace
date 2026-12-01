@@ -88,3 +88,13 @@ python tools/benchmark_diagnosis.py --baseline examples/diagnosis-smoke/baseline
 如果本机已经运行 OpenAI 兼容服务，在评测命令末尾加上 `--model <服务中的模型ID> --base-url http://127.0.0.1:8080/v1`，并使用单独的报告路径。服务须支持聊天补全和工具调用。本地模式使用温度 0、单次输出上限 256 Token，报告逐样本记录失败。
 
 模型辅助策略先检查证据完整性和 Hit@1 是否实际下降。证据缺失时返回 `insufficient_evidence`；Hit@1 不变或改善时返回 `no_regression`。两类情况都记录跳过原因，模型请求和 Token 为零。Hit@1 不变时，排在后面的相关文档仍可能发生名次变化。总分包含这些确定性判断，可从逐样本记录查看哪些结论经过了模型。
+
+## 扩展开发案例
+
+[diagnosis15 案例集](examples/diagnosis15/manifest.json) 从真实的 65 条评测轨迹选出 15 条，排除了 r001–r004。五种场景各 3 条，标签来自记录在清单中的故障注入操作，指标范围为文档级 Hit@1。这些案例用于开发验收。
+
+```powershell
+python tools/benchmark_diagnosis.py --baseline examples/diagnosis15/baseline.json --candidate examples/diagnosis15/candidate.json --labels examples/diagnosis15/labels.json --report .local/round3/diagnosis15-smoke.json
+```
+
+报告按诊断类型计分，并区分调用前直接判定与进入模型策略的案例。6 条由调用前检查处理，9 条进入模型策略。离线驱动复用规则逻辑，因此 15/15 用于验收集成。同时改变精排输入和最终排名的案例，期望标签为 `unresolved`，即阶段未定。

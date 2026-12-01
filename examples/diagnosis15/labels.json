@@ -1,0 +1,17 @@
+{
+  "r005": "retrieval",
+  "r007": "retrieval",
+  "r010": "retrieval",
+  "r011": "reranking",
+  "r013": "reranking",
+  "r014": "reranking",
+  "r015": "unresolved",
+  "r016": "unresolved",
+  "r017": "unresolved",
+  "r018": "no_regression",
+  "r019": "no_regression",
+  "r020": "no_regression",
+  "r022": "insufficient_evidence",
+  "r024": "insufficient_evidence",
+  "r028": "insufficient_evidence"
+}

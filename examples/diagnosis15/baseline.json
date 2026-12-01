@@ -1,0 +1,862 @@
+{
+  "run_id": "adaptive-rag-r65-diagnosis15-baseline",
+  "origin": "observed",
+  "dataset_sha256": "2de6a3676428d57ecc45379889f4e79403a343711ba93bca11dda2d05534a3d9",
+  "corpus_sha256": "5c999eca76c42926e07be480716d5d0bae22c4b45c0cdd0587c0bc7f37692914",
+  "pipeline": {
+    "source_commit": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+    "retrieval": "bm25+hash+rrf",
+    "reranker": "lexical",
+    "candidate_limit": 8,
+    "output_limit": 5
+  },
+  "cases": [
+    {
+      "case_id": "r005",
+      "query": "数码保修多长时间",
+      "gold_doc_ids": [
+        "warranty"
+      ],
+      "pre_rerank": [
+        "warranty",
+        "installment_huabei",
+        "warranty_jewelry",
+        "payment_methods",
+        "return_policy",
+        "shipping_cod",
+        "handoff_hours"
+      ],
+      "post_rerank": [
+        "warranty",
+        "warranty_jewelry",
+        "return_policy",
+        "handoff_hours"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "warranty_1f88fd5f_00",
+          "doc_id": "warranty"
+        },
+        {
+          "chunk_id": "installment_huabei_55f3f6f1_02",
+          "doc_id": "installment_huabei"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_01",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "payment_methods_82a85cb2_02",
+          "doc_id": "payment_methods"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_04",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_03",
+          "doc_id": "shipping_cod"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_02",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "handoff_hours_2d7a34e9_02",
+          "doc_id": "handoff_hours"
+        }
+      ]
+    },
+    {
+      "case_id": "r007",
+      "query": "订单多久不支付会取消",
+      "gold_doc_ids": [
+        "faq"
+      ],
+      "pre_rerank": [
+        "live_presale",
+        "faq",
+        "gift_card",
+        "shipping_split",
+        "return_custom",
+        "promo_stacking",
+        "shipping_remote",
+        "shipping_address"
+      ],
+      "post_rerank": [
+        "faq",
+        "promo_stacking",
+        "shipping_split",
+        "shipping_address",
+        "live_presale"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "live_presale_2eba858e_02",
+          "doc_id": "live_presale"
+        },
+        {
+          "chunk_id": "faq_1021b2da_00",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "gift_card_25ceb666_03",
+          "doc_id": "gift_card"
+        },
+        {
+          "chunk_id": "shipping_split_5cae1477_02",
+          "doc_id": "shipping_split"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_02",
+          "doc_id": "return_custom"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_03",
+          "doc_id": "promo_stacking"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_03",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "shipping_address_7242689a_01",
+          "doc_id": "shipping_address"
+        }
+      ]
+    },
+    {
+      "case_id": "r010",
+      "query": "夜间能不能审核退款",
+      "gold_doc_ids": [
+        "faq"
+      ],
+      "pre_rerank": [
+        "faq",
+        "points_expiry",
+        "return_food",
+        "gift_card",
+        "return_policy",
+        "price_protect",
+        "handoff_hours",
+        "shipping_remote"
+      ],
+      "post_rerank": [
+        "faq",
+        "return_policy",
+        "return_food",
+        "handoff_hours",
+        "price_protect"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "faq_1021b2da_03",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "points_expiry_52095870_01",
+          "doc_id": "points_expiry"
+        },
+        {
+          "chunk_id": "return_food_287bf71d_03",
+          "doc_id": "return_food"
+        },
+        {
+          "chunk_id": "gift_card_25ceb666_03",
+          "doc_id": "gift_card"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_03",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "price_protect_f0bf249d_03",
+          "doc_id": "price_protect"
+        },
+        {
+          "chunk_id": "handoff_hours_2d7a34e9_01",
+          "doc_id": "handoff_hours"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_01",
+          "doc_id": "shipping_remote"
+        }
+      ]
+    },
+    {
+      "case_id": "r011",
+      "query": "拆封的数码产品能无理由退吗",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "return_policy",
+        "faq",
+        "invoice_vat",
+        "shipping_cod",
+        "shipping_remote",
+        "return_food",
+        "warranty_battery"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "shipping_cod",
+        "return_food",
+        "shipping_remote"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "return_policy_2f2e66b9_05",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "faq_1021b2da_02",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_01",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "invoice_vat_d600f1a3_03",
+          "doc_id": "invoice_vat"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_03",
+          "doc_id": "shipping_cod"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_02",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "return_food_287bf71d_02",
+          "doc_id": "return_food"
+        },
+        {
+          "chunk_id": "warranty_battery_a9dec946_02",
+          "doc_id": "warranty_battery"
+        }
+      ]
+    },
+    {
+      "case_id": "r013",
+      "query": "超过7天又没有质量问题能退吗",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "return_policy",
+        "gift_card",
+        "return_custom",
+        "handoff_hours",
+        "shipping_cod",
+        "payment_methods",
+        "cross_border",
+        "return_food"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "cross_border",
+        "shipping_cod",
+        "return_custom",
+        "return_food"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "return_policy_2f2e66b9_04",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "gift_card_25ceb666_02",
+          "doc_id": "gift_card"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_02",
+          "doc_id": "return_custom"
+        },
+        {
+          "chunk_id": "handoff_hours_2d7a34e9_03",
+          "doc_id": "handoff_hours"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_03",
+          "doc_id": "shipping_cod"
+        },
+        {
+          "chunk_id": "payment_methods_82a85cb2_02",
+          "doc_id": "payment_methods"
+        },
+        {
+          "chunk_id": "cross_border_60f6605a_02",
+          "doc_id": "cross_border"
+        },
+        {
+          "chunk_id": "return_food_287bf71d_03",
+          "doc_id": "return_food"
+        }
+      ]
+    },
+    {
+      "case_id": "r014",
+      "query": "贴身服饰洗了还能退吗",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "return_policy",
+        "payment_methods",
+        "packaging_gift",
+        "refund_timeline",
+        "return_apparel",
+        "account_security",
+        "live_presale",
+        "promo_stacking"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "return_apparel",
+        "packaging_gift",
+        "refund_timeline",
+        "live_presale"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "return_policy_2f2e66b9_05",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "payment_methods_82a85cb2_01",
+          "doc_id": "payment_methods"
+        },
+        {
+          "chunk_id": "packaging_gift_89a65515_03",
+          "doc_id": "packaging_gift"
+        },
+        {
+          "chunk_id": "refund_timeline_dbf0b0cb_03",
+          "doc_id": "refund_timeline"
+        },
+        {
+          "chunk_id": "return_apparel_bef262ac_01",
+          "doc_id": "return_apparel"
+        },
+        {
+          "chunk_id": "account_security_afb16737_03",
+          "doc_id": "account_security"
+        },
+        {
+          "chunk_id": "live_presale_2eba858e_01",
+          "doc_id": "live_presale"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_02",
+          "doc_id": "promo_stacking"
+        }
+      ]
+    },
+    {
+      "case_id": "r015",
+      "query": "江浙沪多久发货",
+      "gold_doc_ids": [
+        "shipping"
+      ],
+      "pre_rerank": [
+        "shipping_address",
+        "shipping",
+        "gift_card",
+        "shipping_cod",
+        "shipping_remote",
+        "shipping_split"
+      ],
+      "post_rerank": [
+        "shipping",
+        "shipping_cod",
+        "shipping_address",
+        "shipping_split"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "shipping_address_7242689a_03",
+          "doc_id": "shipping_address"
+        },
+        {
+          "chunk_id": "shipping_6c5f3232_00",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "gift_card_25ceb666_02",
+          "doc_id": "gift_card"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_01",
+          "doc_id": "shipping_cod"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_00",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "shipping_6c5f3232_02",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_03",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "shipping_split_5cae1477_02",
+          "doc_id": "shipping_split"
+        }
+      ]
+    },
+    {
+      "case_id": "r016",
+      "query": "新疆要多久能到",
+      "gold_doc_ids": [
+        "shipping"
+      ],
+      "pre_rerank": [
+        "shipping",
+        "pickup_return",
+        "shipping_address",
+        "logistics_exception",
+        "live_presale",
+        "warranty_battery",
+        "return_custom"
+      ],
+      "post_rerank": [
+        "shipping",
+        "shipping_address",
+        "warranty_battery",
+        "pickup_return"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "shipping_6c5f3232_00",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "pickup_return_d230b6de_03",
+          "doc_id": "pickup_return"
+        },
+        {
+          "chunk_id": "shipping_address_7242689a_01",
+          "doc_id": "shipping_address"
+        },
+        {
+          "chunk_id": "logistics_exception_b97f65d5_02",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "shipping_address_7242689a_02",
+          "doc_id": "shipping_address"
+        },
+        {
+          "chunk_id": "live_presale_2eba858e_03",
+          "doc_id": "live_presale"
+        },
+        {
+          "chunk_id": "warranty_battery_a9dec946_01",
+          "doc_id": "warranty_battery"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_01",
+          "doc_id": "return_custom"
+        }
+      ]
+    },
+    {
+      "case_id": "r017",
+      "query": "偏远附加费多少钱",
+      "gold_doc_ids": [
+        "shipping"
+      ],
+      "pre_rerank": [
+        "shipping",
+        "coupons",
+        "shipping_split",
+        "shipping_remote",
+        "complaint_sla",
+        "shipping_address",
+        "exchange_size"
+      ],
+      "post_rerank": [
+        "shipping",
+        "coupons",
+        "shipping_remote",
+        "shipping_address"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "shipping_6c5f3232_01",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "coupons_2d68704d_02",
+          "doc_id": "coupons"
+        },
+        {
+          "chunk_id": "coupons_2d68704d_01",
+          "doc_id": "coupons"
+        },
+        {
+          "chunk_id": "shipping_split_5cae1477_03",
+          "doc_id": "shipping_split"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_00",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "complaint_sla_f6fe97f8_01",
+          "doc_id": "complaint_sla"
+        },
+        {
+          "chunk_id": "shipping_address_7242689a_01",
+          "doc_id": "shipping_address"
+        },
+        {
+          "chunk_id": "exchange_size_216f0802_03",
+          "doc_id": "exchange_size"
+        }
+      ]
+    },
+    {
+      "case_id": "r018",
+      "query": "支付后多久没发货可以催",
+      "gold_doc_ids": [
+        "shipping"
+      ],
+      "pre_rerank": [
+        "faq",
+        "shipping",
+        "return_electronics",
+        "shipping_split",
+        "return_apparel",
+        "live_presale",
+        "promo_stacking"
+      ],
+      "post_rerank": [
+        "shipping",
+        "faq",
+        "shipping_split",
+        "live_presale"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "faq_1021b2da_00",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "shipping_6c5f3232_02",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "return_electronics_ecb5e89c_02",
+          "doc_id": "return_electronics"
+        },
+        {
+          "chunk_id": "shipping_split_5cae1477_03",
+          "doc_id": "shipping_split"
+        },
+        {
+          "chunk_id": "return_apparel_bef262ac_02",
+          "doc_id": "return_apparel"
+        },
+        {
+          "chunk_id": "faq_1021b2da_03",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "live_presale_2eba858e_02",
+          "doc_id": "live_presale"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_03",
+          "doc_id": "promo_stacking"
+        }
+      ]
+    },
+    {
+      "case_id": "r019",
+      "query": "物流停滞多久可以找客服",
+      "gold_doc_ids": [
+        "shipping"
+      ],
+      "pre_rerank": [
+        "logistics_exception",
+        "shipping",
+        "handoff_hours",
+        "faq",
+        "exchange_size",
+        "return_food"
+      ],
+      "post_rerank": [
+        "shipping",
+        "logistics_exception",
+        "faq",
+        "handoff_hours"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "logistics_exception_b97f65d5_01",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "shipping_6c5f3232_03",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "handoff_hours_2d7a34e9_03",
+          "doc_id": "handoff_hours"
+        },
+        {
+          "chunk_id": "logistics_exception_b97f65d5_00",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "faq_1021b2da_03",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "exchange_size_216f0802_03",
+          "doc_id": "exchange_size"
+        },
+        {
+          "chunk_id": "handoff_hours_2d7a34e9_01",
+          "doc_id": "handoff_hours"
+        },
+        {
+          "chunk_id": "return_food_287bf71d_01",
+          "doc_id": "return_food"
+        }
+      ]
+    },
+    {
+      "case_id": "r020",
+      "query": "家居百货保修几个月",
+      "gold_doc_ids": [
+        "warranty"
+      ],
+      "pre_rerank": [
+        "warranty_jewelry",
+        "warranty",
+        "logistics_exception",
+        "warranty_battery",
+        "return_custom",
+        "points_expiry",
+        "packaging_gift"
+      ],
+      "post_rerank": [
+        "warranty",
+        "warranty_jewelry",
+        "warranty_battery",
+        "points_expiry"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_02",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "warranty_1f88fd5f_00",
+          "doc_id": "warranty"
+        },
+        {
+          "chunk_id": "logistics_exception_b97f65d5_01",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_01",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "warranty_battery_a9dec946_01",
+          "doc_id": "warranty_battery"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_02",
+          "doc_id": "return_custom"
+        },
+        {
+          "chunk_id": "points_expiry_52095870_01",
+          "doc_id": "points_expiry"
+        },
+        {
+          "chunk_id": "packaging_gift_89a65515_01",
+          "doc_id": "packaging_gift"
+        }
+      ]
+    },
+    {
+      "case_id": "r022",
+      "query": "保修检测要多久",
+      "gold_doc_ids": [
+        "warranty"
+      ],
+      "pre_rerank": [
+        "warranty",
+        "logistics_exception",
+        "warranty_battery",
+        "installment_huabei",
+        "promo_stacking",
+        "warranty_jewelry",
+        "gift_card"
+      ],
+      "post_rerank": [
+        "warranty",
+        "warranty_battery",
+        "warranty_jewelry",
+        "logistics_exception"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "warranty_1f88fd5f_02",
+          "doc_id": "warranty"
+        },
+        {
+          "chunk_id": "logistics_exception_b97f65d5_01",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "warranty_battery_a9dec946_01",
+          "doc_id": "warranty_battery"
+        },
+        {
+          "chunk_id": "installment_huabei_55f3f6f1_03",
+          "doc_id": "installment_huabei"
+        },
+        {
+          "chunk_id": "warranty_1f88fd5f_00",
+          "doc_id": "warranty"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_02",
+          "doc_id": "promo_stacking"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_01",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "gift_card_25ceb666_01",
+          "doc_id": "gift_card"
+        }
+      ]
+    },
+    {
+      "case_id": "r024",
+      "query": "新客券能和品类券叠加吗",
+      "gold_doc_ids": [
+        "coupons"
+      ],
+      "pre_rerank": [
+        "coupons",
+        "missing_wrong_item",
+        "promo_stacking",
+        "account_security",
+        "return_custom",
+        "return_apparel"
+      ],
+      "post_rerank": [
+        "coupons",
+        "promo_stacking",
+        "return_custom",
+        "missing_wrong_item"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "coupons_2d68704d_00",
+          "doc_id": "coupons"
+        },
+        {
+          "chunk_id": "missing_wrong_item_3dcbac87_01",
+          "doc_id": "missing_wrong_item"
+        },
+        {
+          "chunk_id": "coupons_2d68704d_02",
+          "doc_id": "coupons"
+        },
+        {
+          "chunk_id": "missing_wrong_item_3dcbac87_03",
+          "doc_id": "missing_wrong_item"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_01",
+          "doc_id": "promo_stacking"
+        },
+        {
+          "chunk_id": "account_security_afb16737_02",
+          "doc_id": "account_security"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_03",
+          "doc_id": "return_custom"
+        },
+        {
+          "chunk_id": "return_apparel_bef262ac_03",
+          "doc_id": "return_apparel"
+        }
+      ]
+    },
+    {
+      "case_id": "r028",
+      "query": "退款原路返回多久到账",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "price_protect",
+        "return_policy",
+        "privacy_cs",
+        "refund_timeline",
+        "membership_plus",
+        "exchange_size",
+        "repair_onsite",
+        "shipping"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "refund_timeline",
+        "price_protect",
+        "exchange_size",
+        "privacy_cs"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "price_protect_f0bf249d_03",
+          "doc_id": "price_protect"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_03",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "privacy_cs_0c4fad81_02",
+          "doc_id": "privacy_cs"
+        },
+        {
+          "chunk_id": "refund_timeline_dbf0b0cb_01",
+          "doc_id": "refund_timeline"
+        },
+        {
+          "chunk_id": "membership_plus_ab644d62_03",
+          "doc_id": "membership_plus"
+        },
+        {
+          "chunk_id": "exchange_size_216f0802_03",
+          "doc_id": "exchange_size"
+        },
+        {
+          "chunk_id": "repair_onsite_ede3d888_02",
+          "doc_id": "repair_onsite"
+        },
+        {
+          "chunk_id": "shipping_6c5f3232_02",
+          "doc_id": "shipping"
+        }
+      ]
+    }
+  ]
+}

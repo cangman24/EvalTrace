@@ -88,3 +88,13 @@ The fixtures are a subset of the observed evaluation and its labeled fault-injec
 For a running local OpenAI-compatible service, append `--model <served-model-id> --base-url http://127.0.0.1:8080/v1` to the benchmark command. Use a separate report path for the model run. The endpoint must expose chat completions with tool calling. Local settings are temperature 0 and a 256-token completion limit. The report records failures per strategy and case.
 
 The model-assisted strategies first validate the evidence and check whether Hit@1 actually regressed. Incomplete cases return `insufficient_evidence`; unchanged or improved Hit@1 returns `no_regression`. Both paths record the skip reason and zero model requests/tokens. Lower-ranked relevant documents can still move when Hit@1 stays unchanged. Overall scores include these deterministic decisions; use per-case records to distinguish them from model predictions.
+
+## Extended development cases
+
+The [diagnosis15 suite](examples/diagnosis15/manifest.json) contains 15 cases from the observed 65-query run, excluding r001–r004. Each of five scenarios has three cases. Labels come from recorded injection operations. They are development cases, with document-level Hit@1 as the target metric.
+
+```powershell
+python tools/benchmark_diagnosis.py --baseline examples/diagnosis15/baseline.json --candidate examples/diagnosis15/candidate.json --labels examples/diagnosis15/labels.json --report .local/round3/diagnosis15-smoke.json
+```
+
+The report includes per-diagnosis counts and separates preflight decisions from cases sent to the model. Six cases are resolved before inference; nine enter the model strategies. The offline driver repeats the rule logic, so its 15/15 result verifies the integration. A changed input plus a changed ranking has the expected label `unresolved`.
