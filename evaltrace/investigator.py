@@ -48,7 +48,7 @@ def make_agent(multi):
             "A component_change cause requires linked baseline/candidate replay digests, a single "
             "changed pipeline component, matching before/after pipeline settings and a restored "
             "run matching baseline. Cite both change and replay evidence IDs for such a cause. "
-            "Return cause=null if checks cannot support it. Do not use a probability. "
+            "You may abstain from a cause with cause=null and empty evidence_ids. Return cause=null if checks cannot support it. Do not use a probability. "
             + ("Read all three evidence tools before concluding." if multi else "")
         ),
     )
@@ -76,7 +76,21 @@ def make_agent(multi):
         expected = supported_claims(ctx.deps.document)
         actual = [claim.model_dump() for claim in output.claims]
         tools_complete = not multi or {"read_trace", "read_changes", "read_replay"}.issubset(ctx.deps.calls)
-        if not tools_complete or actual != expected:
+        expected_by_case = {claim["case_id"]: claim for claim in expected}
+        supported = len(actual) == len(expected) and len({claim["case_id"] for claim in actual}) == len(actual)
+        for claim in actual:
+            reference = expected_by_case.get(claim["case_id"])
+            if reference is None:
+                supported = False
+                continue
+            supported = supported and claim["verdict"] == reference["verdict"]
+            supported = supported and claim["stage"] in (None, reference["stage"])
+            if claim["cause"] is None:
+                supported = supported and not claim["evidence_ids"]
+            else:
+                supported = supported and claim["cause"] == reference["cause"]
+                supported = supported and set(claim["evidence_ids"]) == set(reference["evidence_ids"])
+        if not tools_complete or not supported:
             ctx.deps.rejected.append({"claims": actual, "reason": "claim or evidence does not satisfy protocol"})
             raise ModelRetry("Check the ordered traces, linked replay and evidence IDs. "
                              "Return only conclusions supported by the evidence protocol.")

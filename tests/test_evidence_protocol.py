@@ -61,6 +61,18 @@ class EvidenceProtocolTests(unittest.TestCase):
         document["candidate"]["pipeline"]["model"] = {"shipping": 1}
         self.assertFalse(diagnose(document)["comparable"])
 
+    def test_model_can_abstain_without_being_forced_to_copy_rule_cause(self):
+        from pydantic_ai.messages import ModelResponse, ToolCallPart
+        from pydantic_ai.models.function import FunctionModel
+        from evaltrace.investigator import make_agent, Investigation
+        def abstain(messages, info):
+            return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {"claims": [{
+                "case_id": "r002", "verdict": "regression", "stage": "reranking",
+                "cause": None, "evidence_ids": []}]})])
+        result = asyncio.run(make_agent(False).run(
+            "Investigate", deps=Investigation(sample()), model=FunctionModel(abstain)))
+        self.assertIsNone(result.output.claims[0].cause)
+
     def test_hallucinated_evidence_rejected_in_both_model_strategies(self):
         from pydantic_ai.messages import ModelResponse, ToolCallPart
         from pydantic_ai.models.function import FunctionModel
