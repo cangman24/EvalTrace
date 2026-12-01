@@ -1,5 +1,6 @@
 """Keep service failures and business regressions distinct for the r023 gate."""
 
+import hashlib
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -7,7 +8,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from eval_clauseguard_holdout import score
-from verify_clauseguard_r023 import CASE, gate_outcome
+from investigate_clauseguard_r023 import read_gate
+from verify_clauseguard_r023 import CASE, REFERENCE_COMMIT, gate_outcome
 
 
 def response(answer="满 99 减 10", citations=None, status=200):
@@ -47,3 +49,19 @@ class ClauseGuardGateTests(unittest.TestCase):
         good = response()
         verdict, _, exit_code = gate_outcome(good, good, good)
         self.assertEqual((verdict, exit_code), ("pass", 0))
+
+
+class ClauseGuardGateArtifactTests(unittest.TestCase):
+    artifact = Path(__file__).resolve().parents[1] / "examples/r023/clauseguard-business-gate.json"
+
+    def test_confirmed_regression_uses_expected_commit_and_digest(self):
+        digest = hashlib.sha256(self.artifact.read_bytes()).hexdigest()
+        report = read_gate(self.artifact, digest, REFERENCE_COMMIT)
+        self.assertEqual(report["verdict"], "regression")
+
+    def test_rejects_mismatched_digest_or_commit_before_replay(self):
+        digest = hashlib.sha256(self.artifact.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            read_gate(self.artifact, "0" * 64, REFERENCE_COMMIT)
+        with self.assertRaisesRegex(ValueError, "source commit"):
+            read_gate(self.artifact, digest, "0" * 40)

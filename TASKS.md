@@ -376,4 +376,11 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] EvalTrace 复用业务事实与引用评分，针对同一 ClauseGuard 提交 2a82d14 调用真实接口。开关开启、关闭、恢复的对照实际得到通过、失败、通过，门禁退出 2。开启、开启、开启的对照返回 0。最终两组共 6 次本地 ASGI 请求，模型 API 请求为 0。
 - [x] 报告保留三次响应和 trace ID。答案事实或引用缺失会触发退化；接口异常、基线或恢复异常退出 1。接口证据不足以定检索阶段，stage=null。[复跑说明](docs/r023-service.zh-CN.md) · [实跑证据](examples/r023/clauseguard-business-gate.json)
 - [x] 43 项 EvalTrace 单测通过。重跑原 16 条业务样本，实际报告与归档 JSON 内容一致。
-- [ ] 将本地检查的失败和证据接到 GitHub Actions 自动调查。
+- [x] 调查接线与本地验证，见下节。
+
+## r023 GitHub Actions 调查接线
+
+- [x] 工作流仅在确认业务退化后启动调查。调查核对同次运行产物的摘要、场景及提交，并用相同设置独立跑三次接口。
+- [x] 本地实跑门禁退出 2，调查确认复现，两个阶段的六个 trace ID 已核对。模型 API 请求为 0。
+- [x] 45 项单测通过。工作流 Bash 语法验证通过，本地覆盖退出 0、退出 1、退出 2 有报告、退出 2 缺报告四条路径。
+- [ ] GitHub 托管验收需要固定源码提交和只读检出权限。发布 ClauseGuard 提交到远端验收分支的自动审批被拦截，等待用户明确授权。当前结果是本地验收，见 [复跑说明](docs/r023-service.zh-CN.md)。

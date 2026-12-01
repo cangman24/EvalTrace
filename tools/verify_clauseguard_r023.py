@@ -8,6 +8,7 @@ import subprocess
 from eval_clauseguard_holdout import evaluate, snapshot_of
 
 REFERENCE_COMMIT = "2a82d1405745bd905a368d155f2918a26d8c7616"
+PROTOCOL = "clauseguard-r023-service-gate-v1"
 SETTING = "THRESHOLD_ROUTE_ENABLED"
 CASE = {
     "id": "r023",
@@ -51,7 +52,7 @@ def run_gate(source, revision, candidate_enabled):
         runs["baseline"]["response"], runs["candidate"]["response"], runs["recovery"]["response"],
     )
     return {
-        "protocol": "clauseguard-r023-service-gate-v1",
+        "protocol": PROTOCOL,
         "case": CASE,
         "clauseguard_commit": commit,
         "endpoint": "POST /api/v1/chat",

@@ -41,6 +41,20 @@ EvalTrace 用同一份 ClauseGuard 提交 `2a82d14` 和语料，分别初始化�
 
 [实跑 JSON](../examples/r023/clauseguard-business-gate.json) · [回归命令入口](../tools/verify_clauseguard_r023.py)
 
+### GitHub Actions 调查接线
+
+[ClauseGuard r023 regression 工作流](../.github/workflows/clauseguard-r023.yml)的 `gate` 任务运行接口检查并上传证据。门禁退出 `2` 时，把报告的 SHA-256 作为作业输出交给 `investigate`。调查下载同一次运行的证据，核对摘要、业务样本和 ClauseGuard 提交，重新执行三次接口调用。报告保留两组 trace ID，核对答案、引用、策略以及事实评分，阶段仍为 `null`。
+
+本地已用真实接口验收门禁加调查，六次调用得到两轮一致的「通过、失败、通过」。调查返回 `reproduced_under_tested_change`，模型 API 请求为 0。GitHub 托管环境的实际运行待验证。工作流使用固定 ClauseGuard 提交和只读检出；两个仓库均为私有，托管运行需要该提交存在于 ClauseGuard 远端、并能通过 `CLAUSEGUARD_R023_READ_KEY` 检出。[GitHub 部署密钥说明](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
+
+在 EvalTrace 根目录用本地门禁报告复验调查。输出文件使用新路径。
+
+```powershell
+$gate = '.local/r023/business-gate/my-run.json'
+$sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $gate).Hash.ToLowerInvariant()
+& 'E:\lfs\agentaidev\ClauseGuard\.venv\Scripts\python.exe' tools/investigate_clauseguard_r023.py --gate $gate --sha256 $sha --source 'E:\lfs\agentaidev\ClauseGuard' --output .local/r023/ci-rehearsal/my-investigation.json
+```
+
 ## 历史基线 Adaptive-RAG
 
 在 Adaptive-RAG 本地开发分支 `clauseguard/dev` 的 `7f4bf0b` 中接入门槛查询策略。启动时用章节编号构建查询表。查询明确询问金额门槛并精确匹配唯一章节时，混合召回预留一个候选位，精排在已有候选中把该章节放到首位。通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。
