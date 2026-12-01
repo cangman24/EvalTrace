@@ -1,5 +1,26 @@
 # r023 原服务端到端验证
 
+## 当前业务仓库 ClauseGuard
+
+用户确认当前业务项目为 `E:\lfs\agentaidev\ClauseGuard`。r023 修复已从旧检出目录迁入该仓库，本地提交 `2a82d14`。入口仍为 `POST /api/v1/chat`，通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。
+
+| 查询 | 开关关闭 | 开关开启 |
+| --- | --- | --- |
+| r023 | HTTP 200，返回秒杀片段，引用「秒杀」 | HTTP 200，返回「满 99 减 10」，引用「新客券 NEW10」 |
+| r065 | HTTP 200，返回叠加条款 | 答案与引用一致，秒杀条件仍待独立处理 |
+
+在当前工作树运行全量测试，173 项通过。将 `2a82d14` 单独解包至临时目录后，新增的接口回归也通过，修复可独立复现。实际响应使用本地离线摘录、内存 SQLite 和临时运行目录，模型 API 请求为 0。
+
+在 ClauseGuard 根目录复跑：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/e2e/test_threshold_route.py
+```
+
+[ClauseGuard 实际响应](../examples/r023/clauseguard-service-check.json)
+
+## 历史基线 Adaptive-RAG
+
 在 Adaptive-RAG 本地开发分支 `clauseguard/dev` 的 `7f4bf0b` 中接入门槛查询策略。启动时用章节编号构建查询表。查询明确询问金额门槛并精确匹配唯一章节时，混合召回预留一个候选位，精排在已有候选中把该章节放到首位。通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。
 
 使用 FastAPI TestClient 经实际 `POST /api/v1/chat` 路由调用原应用的依赖容器、LangGraph、检索和响应装配。两组均使用内存 SQLite、hash 向量和词面排序，回答取自原应用的离线资料摘录。生成模型 API 调用为 0。

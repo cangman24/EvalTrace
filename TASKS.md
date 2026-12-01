@@ -351,3 +351,9 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] FastAPI TestClient 调用真实 `POST /api/v1/chat` 路由。r023 从秒杀片段切换到 NEW10 答案和精确引用，r065 开关前后响应一致。r065 的离线响应仍缺秒杀限制。
 - [x] 原仓库全量 164 项测试通过，Ruff 检查通过。实验走原应用的离线抽取式回答，模型 API 调用 0。复跑命令和原始接口响应见 [服务验收](docs/r023-service.zh-CN.md)。
 - [ ] 独立业务样本和调查收益测量。
+
+## ClauseGuard 项目迁移与原接口复验
+
+- [x] 当前业务仓库为 E:/lfs/agentaidev/ClauseGuard。Adaptive-rag 检出与固定快照保留为历史基线。迁移仅涉及 r023 的七个文件，保留现有工作树改动，ClauseGuard 本地提交 2a82d14。
+- [x] 隔离调用实际 /api/v1/chat。r023 从秒杀片段改为「满 99 减 10」，引用「新客券 NEW10」。r065 开关前后响应一致，现有离线答复仍只覆盖叠加条件。模型 API 请求为 0。[接口证据](examples/r023/clauseguard-service-check.json)
+- [x] 当前工作树 173 项测试通过。单独解包本地提交后，接口专项同样通过。配置、命令与边界见 [服务验收](docs/r023-service.zh-CN.md)。
