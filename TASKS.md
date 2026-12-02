@@ -403,3 +403,4 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 真实接口三组对照。原始两轮召回均遗漏正确条款。修正单个术语后正确条款均排第三。测试置顶后两项事实恢复，离线 Agent 回复的引用仍为空。三组均没有精排，模型 API 调用 0。
 - [x] 46 项 EvalTrace 单测通过。三组逐案轨迹和复跑命令见 [r045 调查](docs/r045.zh-CN.md)。
 - [x] 修复跨省改派检索和知识工具引用，原题与同义问法均加入常规接口测试。ClauseGuard 草稿 PR #2 的日常 CI 两组通过。[PR](https://github.com/cangman24/ClauseGuard/pull/2) · [修复报告](examples/r045/repaired.json)
+- [x] ClauseGuard PR #2 已合并到 main，合并提交 f03e5ce 与已测候选的文件树一致。合并后 Python 3.11 和 3.12 的日常 CI 均通过。[主分支验收](https://github.com/cangman24/ClauseGuard/actions/runs/46830762041)
