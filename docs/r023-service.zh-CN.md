@@ -77,6 +77,26 @@ $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $gate).Hash.ToLowerInvariant
 
 [本地双提交比较](../tools/clauseguard_pr_gate.py) · [评分器导出命令](../tools/export_clauseguard_pr_gate.py) · [ClauseGuard PR 工作流](https://github.com/cangman24/ClauseGuard/blob/5e9302947c91aa9655cad0d458bffd828ac73abc/.github/workflows/evaltrace-r023.yml)
 
+### 同一个 PR 的回归、调查和复验
+
+[ClauseGuard 草稿 PR #1](https://github.com/cangman24/ClauseGuard/pull/1) 的测试基线更新到 `09c16ec`。门禁和调查在同一次 GitHub Actions 运行中分别执行。调查读取门禁产物，校验 SHA-256、PR 编号及两份提交，再用同一语料、依赖和策略独立调用两次接口。
+
+| PR 候选 | 门禁 | 调查 |
+| --- | --- | --- |
+| `35a95f8` 受控改动门槛匹配词 | 基线通过，候选错引「秒杀」条款，门禁标红 | 自动启动。独立复跑的答案、引用和评分与门禁一致。 [故障与调查](https://github.com/cangman24/ClauseGuard/actions/runs/46821824188) |
+| `1788798` 恢复原匹配词 | 答案「满 99 减 10」与「新客券 NEW10」引用恢复，门禁转绿 | 跳过。 [同一 PR 的修复复验](https://github.com/cangman24/ClauseGuard/actions/runs/46822244033) |
+
+调查报告包含原始和复跑请求的 trace ID。结果为 `reproduced_under_tested_change`，阶段未定。两轮共核对六次接口请求和三份归档，模型 API 请求为 0。原始 ZIP 和 JSON 位于 `.local/r023/pr-investigation`。工作流触发范围为现有 ClauseGuard 测试 PR 分支。
+
+本地复跑时，把两份源码分别检出为报告中的 `09c16ec` 和 `35a95f8`，在 EvalTrace 根目录用下载的红灯报告运行。把两个 checkout 路径替换为实际目录，并使用新的输出文件名。
+
+```powershell
+$gate = '.local/r023/pr-investigation/red-r023-evidence.json'
+& 'E:\lfs\agentaidev\ClauseGuard\.venv\Scripts\python.exe' tools/clauseguard_pr_gate.py investigate --baseline '<基线 checkout>' --candidate '<故障 checkout>' --repository cangman24/ClauseGuard --pr-number 1 --gate $gate --sha256 ((Get-FileHash -Algorithm SHA256 $gate).Hash.ToLowerInvariant()) --output .local/r023/pr-investigation/local-replay.json
+```
+
+[双提交调查入口](../tools/clauseguard_pr_gate.py) · [PR 工作流](https://github.com/cangman24/ClauseGuard/blob/09c16eca7a46fc6f41bdd46b3777b32027ad7895/.github/workflows/evaltrace-r023.yml)
+
 ## 历史基线 Adaptive-RAG
 
 在 Adaptive-RAG 本地开发分支 `clauseguard/dev` 的 `7f4bf0b` 中接入门槛查询策略。启动时用章节编号构建查询表。查询明确询问金额门槛并精确匹配唯一章节时，混合召回预留一个候选位，精排在已有候选中把该章节放到首位。通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。

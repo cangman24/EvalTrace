@@ -390,3 +390,9 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 
 - [x] 用同一 r023 答案和引用规则比较基线与候选真实接口。两份应用独立进程执行，评分器从基线读取，语料和依赖锁保持一致。
 - [x] [ClauseGuard 草稿 PR #1](https://github.com/cangman24/ClauseGuard/pull/1) 用候选提交 41ffc71 实际触发红灯，修复提交 0aa86ed 触发绿灯。已核对两个产物、四个 trace ID，模型 API 请求为 0。45 项 EvalTrace 单测通过。[PR 验收记录](docs/r023-service.zh-CN.md)
+
+## r023 同一个 PR 触发自动调查
+
+- [x] 门禁把报告摘要、PR 身份和两份提交交给调查任务。调查验证证据绑定后独立复跑，保留实际回复、引用和 trace ID。
+- [x] PR #1 的受控候选 `35a95f8` 实际标红并自动调查成功，修复候选 `1788798` 自动通过且跳过调查。核对三份归档和六个独立 trace ID，模型 API 请求 0。
+- [x] 46 项单测通过，基线评分器与 EvalTrace 重新导出的副本摘要一致。[PR 闭环与复跑说明](docs/r023-service.zh-CN.md)
