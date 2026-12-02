@@ -64,6 +64,19 @@ $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath $gate).Hash.ToLowerInvariant
 & 'E:\lfs\agentaidev\ClauseGuard\.venv\Scripts\python.exe' tools/investigate_clauseguard_r023.py --gate $gate --sha256 $sha --source 'E:\lfs\agentaidev\ClauseGuard' --output .local/r023/ci-rehearsal/my-investigation.json
 ```
 
+### 用 ClauseGuard 的测试 PR 触发
+
+[ClauseGuard 草稿 PR #1](https://github.com/cangman24/ClauseGuard/pull/1) 以测试分支提交 `5e93029` 为基线。每次由 PR 事件触发，使用基线里的 EvalTrace 导出评分器，分别启动基线、候选的 ClauseGuard 应用。两边使用相同知识库树、依赖锁和启用的门槛策略。门禁同时验证「满 99 减 10」和「新客券 NEW10」引用。
+
+| 候选提交 | 实际 API 结果 | PR 检查 |
+| --- | --- | --- |
+| `41ffc71` 暂时修改门槛匹配词 | 候选返回秒杀条款，缺少正确金额和引用 | [红灯，退出 2](https://github.com/cangman24/ClauseGuard/actions/runs/46795709072) |
+| `0aa86ed` 恢复原匹配词 | 候选答出正确金额并引用新客券条款 | [绿灯，退出 0](https://github.com/cangman24/ClauseGuard/actions/runs/46795922986) |
+
+两组报告均保存原始回复、引用、提交 SHA 与 trace ID。已核对四次实际接口调用、两份产物摘要和相同的输入版本，模型 API 请求 0。原始 ZIP 和 JSON 归档于 `.local/r023/pr-acceptance`。工作流触发范围是 ClauseGuard 的测试基线分支。
+
+[本地双提交比较](../tools/clauseguard_pr_gate.py) · [评分器导出命令](../tools/export_clauseguard_pr_gate.py) · [ClauseGuard PR 工作流](https://github.com/cangman24/ClauseGuard/blob/5e9302947c91aa9655cad0d458bffd828ac73abc/.github/workflows/evaltrace-r023.yml)
+
 ## 历史基线 Adaptive-RAG
 
 在 Adaptive-RAG 本地开发分支 `clauseguard/dev` 的 `7f4bf0b` 中接入门槛查询策略。启动时用章节编号构建查询表。查询明确询问金额门槛并精确匹配唯一章节时，混合召回预留一个候选位，精排在已有候选中把该章节放到首位。通过 `THRESHOLD_ROUTE_ENABLED=true` 启用，默认关闭。

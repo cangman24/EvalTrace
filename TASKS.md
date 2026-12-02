@@ -385,3 +385,8 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 45 项单测通过。工作流 Bash 语法验证通过，本地覆盖退出 0、退出 1、退出 2 有报告、退出 2 缺报告四条路径。
 - [x] 用户授权后，将固定提交 2a82d14 发布到 ClauseGuard 私有仓库分支 `acceptance/evaltrace-r023`，配置专用只读部署密钥。
 - [x] GitHub 正常组 46692609041 门禁通过、调查跳过。故障组 46692609320 门禁退出 2、调查成功，复跑结果为 `reproduced_under_tested_change`。核对三个产物摘要、门禁与调查的关联摘要和九个 trace ID，模型 API 请求为 0。[托管验收记录](docs/r023-service.zh-CN.md)
+
+## r023 ClauseGuard 测试 PR 验收
+
+- [x] 用同一 r023 答案和引用规则比较基线与候选真实接口。两份应用独立进程执行，评分器从基线读取，语料和依赖锁保持一致。
+- [x] [ClauseGuard 草稿 PR #1](https://github.com/cangman24/ClauseGuard/pull/1) 用候选提交 41ffc71 实际触发红灯，修复提交 0aa86ed 触发绿灯。已核对两个产物、四个 trace ID，模型 API 请求为 0。45 项 EvalTrace 单测通过。[PR 验收记录](docs/r023-service.zh-CN.md)
