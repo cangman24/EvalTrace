@@ -383,4 +383,5 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 工作流仅在确认业务退化后启动调查。调查核对同次运行产物的摘要、场景及提交，并用相同设置独立跑三次接口。
 - [x] 本地实跑门禁退出 2，调查确认复现，两个阶段的六个 trace ID 已核对。模型 API 请求为 0。
 - [x] 45 项单测通过。工作流 Bash 语法验证通过，本地覆盖退出 0、退出 1、退出 2 有报告、退出 2 缺报告四条路径。
-- [ ] GitHub 托管验收需要固定源码提交和只读检出权限。发布 ClauseGuard 提交到远端验收分支的自动审批被拦截，等待用户明确授权。当前结果是本地验收，见 [复跑说明](docs/r023-service.zh-CN.md)。
+- [x] 用户授权后，将固定提交 2a82d14 发布到 ClauseGuard 私有仓库分支 `acceptance/evaltrace-r023`，配置专用只读部署密钥。
+- [x] GitHub 正常组 46692609041 门禁通过、调查跳过。故障组 46692609320 门禁退出 2、调查成功，复跑结果为 `reproduced_under_tested_change`。核对三个产物摘要、门禁与调查的关联摘要和九个 trace ID，模型 API 请求为 0。[托管验收记录](docs/r023-service.zh-CN.md)

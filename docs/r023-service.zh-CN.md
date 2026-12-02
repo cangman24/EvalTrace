@@ -45,7 +45,16 @@ EvalTrace 用同一份 ClauseGuard 提交 `2a82d14` 和语料，分别初始化�
 
 [ClauseGuard r023 regression 工作流](../.github/workflows/clauseguard-r023.yml)的 `gate` 任务运行接口检查并上传证据。门禁退出 `2` 时，把报告的 SHA-256 作为作业输出交给 `investigate`。调查下载同一次运行的证据，核对摘要、业务样本和 ClauseGuard 提交，重新执行三次接口调用。报告保留两组 trace ID，核对答案、引用、策略以及事实评分，阶段仍为 `null`。
 
-本地已用真实接口验收门禁加调查，六次调用得到两轮一致的「通过、失败、通过」。调查返回 `reproduced_under_tested_change`，模型 API 请求为 0。GitHub 托管环境的实际运行待验证。工作流使用固定 ClauseGuard 提交和只读检出；两个仓库均为私有，托管运行需要该提交存在于 ClauseGuard 远端、并能通过 `CLAUSEGUARD_R023_READ_KEY` 检出。[GitHub 部署密钥说明](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
+本地已用真实接口验收门禁加调查，六次调用得到两轮一致的「通过、失败、通过」。调查返回 `reproduced_under_tested_change`。
+
+2026-12-02 完成 GitHub 托管验收。两组运行使用同一 EvalTrace 提交 `d3de66c`，通过只读部署密钥检出 ClauseGuard 私有验收分支的 `2a82d14`。
+
+| 运行 | 门禁 | 自动调查 |
+| --- | --- | --- |
+| [正常组](https://github.com/cangman24/EvalTrace/actions/runs/46692609041) | 通过，退出 0 | 跳过 |
+| [受控故障组](https://github.com/cangman24/EvalTrace/actions/runs/46692609320) | 确认退化，退出 2 | 成功，独立复跑确认退化与恢复 |
+
+三份远端产物的 ZIP 摘要均已核对。故障调查引用的摘要与门禁原始报告一致。九次真实接口请求均有独立 trace ID，模型 API 请求为 0。原始 ZIP 和 JSON 归档于本地 `.local/r023/hosted-acceptance/2026-12-02`。托管验证的触发入口是 EvalTrace 的两个验收分支。
 
 在 EvalTrace 根目录用本地门禁报告复验调查。输出文件使用新路径。
 
