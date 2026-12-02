@@ -1,0 +1,470 @@
+{
+  "case_id": "r045",
+  "status": "known_failure",
+  "runs": [
+    {
+      "case": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "answer_regex": "(?:不能|不可|不得|无法|不支持|不允许)\\s*(?:跨省|改到外省)",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "answer_regex": "(?<!不)(?:只能|只可|可以|可)\\s*(?:申请[「“]?)?改派[」”]?\\s*(?:到|至)?同城",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          }
+        ]
+      },
+      "dataset_entry": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "relevant_doc_ids": [
+          "shipping_address"
+        ],
+        "gold_answer_contains": [
+          "跨省"
+        ]
+      },
+      "clauseguard_commit": "09c16eca7a46fc6f41bdd46b3777b32027ad7895",
+      "endpoint": "POST /api/v1/chat",
+      "variant": "observed",
+      "policy_sha256": "1aa1053644ce8a1c1a81f9c926e38618ef085628e063fd53d85d1606a005def9",
+      "generation": "offline_extractive",
+      "model_api_requests": 0,
+      "source_excerpt": {
+        "path": "knowledge/shipping_address.md",
+        "title": "shipping_address",
+        "section": "已揽收",
+        "text": "已有运费单号只能申请「改派」到同城其他地址，不能跨省。改派是否成功取决于承运商，平台无法保证。"
+      },
+      "response": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《shipping_split》中的资料节选，请核对原文：\n\n> 拆单场景下,催发货针对未揽收的子单。已有运单号的子单请走物流查询。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false,
+        "trace_id": "tr_e00f47df59264da5be97350fcf2cb1f1"
+      },
+      "trace": {
+        "indexed_policy": [
+          {
+            "chunk_id": "shipping_address_7242689a_02",
+            "title": "shipping_address",
+            "section": "已揽收"
+          }
+        ],
+        "retrieval": [
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_split_5cae1477_01",
+                "title": "shipping_split",
+                "section": "多仓"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          },
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_split_5cae1477_01",
+                "title": "shipping_split",
+                "section": "多仓"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          }
+        ],
+        "reranking": []
+      }
+    },
+    {
+      "case": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "answer_regex": "(?:不能|不可|不得|无法|不支持|不允许)\\s*(?:跨省|改到外省)",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "answer_regex": "(?<!不)(?:只能|只可|可以|可)\\s*(?:申请[「“]?)?改派[」”]?\\s*(?:到|至)?同城",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          }
+        ]
+      },
+      "dataset_entry": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "relevant_doc_ids": [
+          "shipping_address"
+        ],
+        "gold_answer_contains": [
+          "跨省"
+        ]
+      },
+      "clauseguard_commit": "09c16eca7a46fc6f41bdd46b3777b32027ad7895",
+      "endpoint": "POST /api/v1/chat",
+      "variant": "policy_term_correction",
+      "policy_sha256": "97c8a803734bb16b7ef016e8ca15cda467f915532b7931bb4666865121ff4bf7",
+      "generation": "offline_extractive",
+      "model_api_requests": 0,
+      "source_excerpt": {
+        "path": "knowledge/shipping_address.md",
+        "title": "shipping_address",
+        "section": "已揽收",
+        "text": "已有运单号只能申请「改派」到同城其他地址，不能跨省。改派是否成功取决于承运商，平台无法保证。"
+      },
+      "response": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《shipping_split》中的资料节选，请核对原文：\n\n> 拆单场景下,催发货针对未揽收的子单。已有运单号的子单请走物流查询。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false,
+        "trace_id": "tr_c5f17a569f3540f9b9b0da1ba808dd01"
+      },
+      "trace": {
+        "indexed_policy": [
+          {
+            "chunk_id": "shipping_address_7242689a_02",
+            "title": "shipping_address",
+            "section": "已揽收"
+          }
+        ],
+        "retrieval": [
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          },
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          }
+        ],
+        "reranking": []
+      }
+    },
+    {
+      "case": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "answer_regex": "(?:不能|不可|不得|无法|不支持|不允许)\\s*(?:跨省|改到外省)",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "answer_regex": "(?<!不)(?:只能|只可|可以|可)\\s*(?:申请[「“]?)?改派[」”]?\\s*(?:到|至)?同城",
+            "citations": [
+              {
+                "title": "shipping_address",
+                "section": "已揽收"
+              }
+            ]
+          }
+        ]
+      },
+      "dataset_entry": {
+        "id": "r045",
+        "query": "已经有运单号了还能改到外省吗",
+        "relevant_doc_ids": [
+          "shipping_address"
+        ],
+        "gold_answer_contains": [
+          "跨省"
+        ]
+      },
+      "clauseguard_commit": "09c16eca7a46fc6f41bdd46b3777b32027ad7895",
+      "endpoint": "POST /api/v1/chat",
+      "variant": "policy_term_correction_and_candidate_priority_control",
+      "policy_sha256": "97c8a803734bb16b7ef016e8ca15cda467f915532b7931bb4666865121ff4bf7",
+      "generation": "offline_extractive",
+      "model_api_requests": 0,
+      "source_excerpt": {
+        "path": "knowledge/shipping_address.md",
+        "title": "shipping_address",
+        "section": "已揽收",
+        "text": "已有运单号只能申请「改派」到同城其他地址，不能跨省。改派是否成功取决于承运商，平台无法保证。"
+      },
+      "response": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《shipping_address》中的资料节选，请核对原文：\n\n> 已有运单号只能申请「改派」到同城其他地址,不能跨省。改派是否成功取决于承运商,平台无法保证。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "已揽收后不能跨省改派",
+            "in_answer": true,
+            "cited": false
+          },
+          {
+            "label": "可以申请改派到同城地址",
+            "in_answer": true,
+            "cited": false
+          }
+        ],
+        "passed": false,
+        "trace_id": "tr_bf2cb6a28c504120a9a9ee6b70fdc1cf"
+      },
+      "trace": {
+        "indexed_policy": [
+          {
+            "chunk_id": "shipping_address_7242689a_02",
+            "title": "shipping_address",
+            "section": "已揽收"
+          }
+        ],
+        "retrieval": [
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "unmodified_chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ],
+            "chunks": [
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          },
+          {
+            "query": "已经有运单号了还能改到外省吗",
+            "top_k": 4,
+            "unmodified_chunks": [
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ],
+            "chunks": [
+              {
+                "chunk_id": "shipping_address_7242689a_02",
+                "title": "shipping_address",
+                "section": "已揽收"
+              },
+              {
+                "chunk_id": "shipping_split_5cae1477_03",
+                "title": "shipping_split",
+                "section": "催发"
+              },
+              {
+                "chunk_id": "warranty_battery_a9dec946_01",
+                "title": "warranty_battery",
+                "section": "电池"
+              },
+              {
+                "chunk_id": "coupons_2d68704d_02",
+                "title": "coupons",
+                "section": "叠加规则"
+              }
+            ]
+          }
+        ],
+        "reranking": []
+      }
+    }
+  ]
+}
