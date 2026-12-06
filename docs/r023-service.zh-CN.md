@@ -132,6 +132,8 @@ python tools/verify_business_gate.py --directory .local/business-gate-demo
 
 命令仅使用 Python 标准库和已归档响应。预期为 11 条评分用例、12 条 CLI 状态检查及 2 个被拒的错误评分器。门禁正常通过退出 0，已确认退化退出 2，输入、来源或控制组不足退出 1。每次均重新读取原始 answer 与 citations 评分，报告中已有的 passed 标志不参与最终判定。
 
+已用实现提交 06b66fb 的 git archive 和新建的 venv --without-pip 环境复跑该命令，全部检查通过。该体验命令无需安装第三方包。完整 51 项单测及业务接口复验使用各自原有依赖环境。
+
 `python -m evaltrace gate` 接收 `--input`、`--expected-sha256`、`--expected-revision` 和 `--report`。调用方须从选定的 CI 上游输出或受控本地执行取得预期摘要与源码版本。读取入口还核对当前契约、评分器、接口执行脚本，以及固定政策和依赖锁的摘要。三个接口响应须具备独立 trace ID。当前门禁报告保存三次开关值，运行方式为 offline_extractive。
 
 `source_verification=matched_caller_references` 表示与调用方提供的参考相符。调用方需负责参考的可信来源，自行声明字段及重算哈希不足以证明真实执行。本轮只加固 r023 业务门禁，通用证据协议的生产者认证仍待后续设计。旧 v1 记录继续归档，缺少本轮评分身份的记录在新 gate 入口返回 incomplete。旧调查入口读取历史记录时也会重新核对答案评分。

@@ -412,4 +412,5 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] `python -m evaltrace gate` 重新评分原始响应，绑定调用方的报告摘要和源码参考，以及评分器、接口执行脚本、政策与依赖身份。通过退出 0、退化退出 2、证据不足退出 1。
 - [x] 11 条评分用例、12 条 CLI 状态检查、2 个故意放宽的评分器均完成验收。51 项单测通过，包含导出给 ClauseGuard 的独立评分器一致性检查。离线自验收接入 Offline acceptance。
 - [x] 固定 ClauseGuard 2a82d14 的正常组和受控退化组重新调用实际接口，共六个独立 trace ID，均得到预期结果。原始接口响应及反例摘要保存在 examples/r023。模型 API 请求为 0。
+- [x] 从实现提交 06b66fb 的 git archive 提取干净源码，用 venv --without-pip 新环境重跑自验收。11 条评分、12 条 CLI 和 2 个错误评分器检查全部通过，无需安装第三方包。
 - [x] 可信参考由调用方负责，报告明确使用 matched_caller_references。通用协议来源认证、自由生成答案的语义评分和当前差旅业务不属于本切片已验证范围。

@@ -136,5 +136,20 @@
       "wrong_chunk"
     ]
   },
-  "model_api_requests": 0
+  "model_api_requests": 0,
+  "clean_checkout": {
+    "tested_commit": "06b66fb341d3933f64384bdbad2cf33715375e65",
+    "environment": "fresh venv --without-pip, committed git archive",
+    "third_party_packages_required": 0,
+    "checked_packages_absent": [
+      "pydantic",
+      "pydantic_ai",
+      "fastapi",
+      "dbos",
+      "actionlens"
+    ],
+    "scoring_cases": 11,
+    "cli_cases": 12,
+    "rejected_mutants": 2
+  }
 }
