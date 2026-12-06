@@ -1,5 +1,7 @@
 # EvalTrace
 
+Verify the r023 offline business gate with `python tools/verify_business_gate.py --directory .local/business-gate-demo`. Saved API responses and labeled negative controls exercise 11 scoring cases, 12 CLI outcomes and two deliberately weakened scorers. No model key is required. [Contract and evidence boundaries](docs/r023-service.zh-CN.md#r023-离线门禁加固)
+
 **English** | [简体中文](README.zh-CN.md)
 
 [r023 business-case fix and five-minute walkthrough (Chinese)](docs/r023.zh-CN.md) shows how an answer chunk was recovered and ranked first.

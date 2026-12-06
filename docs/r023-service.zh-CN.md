@@ -120,3 +120,20 @@ Set-Location E:\lfs\agentaidev\Adaptive-rag
 [实际接口响应](../examples/r023/service-check.json) · [检索批量复跑证据](../examples/r023/verification.json)
 
 [ClauseGuard 16 条独立样本验收](clauseguard-holdout.zh-CN.md)记录扩展到新问题后的对照结果。
+## r023 离线门禁加固
+
+2026-12-06 固定评分契约 `r023-offline-excerpt-v2`。r023 的完整答复须匹配已审核的政策摘录或四种简短金额写法，允许 Unicode 标点和空白归一。引用同时核对文档、章节、document_id 和 chunk_id。答复中的额外说明也参与检查，否定、矛盾和错误引用样本均会失败。该契约用于当前离线摘录路径，自由生成回答需要单独制定评分口径。其他业务样本继续使用各自原有评分规则。
+
+从 EvalTrace 根目录运行一次自验收，输出目录需使用新名称。
+
+```powershell
+python tools/verify_business_gate.py --directory .local/business-gate-demo
+```
+
+命令仅使用 Python 标准库和已归档响应。预期为 11 条评分用例、12 条 CLI 状态检查及 2 个被拒的错误评分器。门禁正常通过退出 0，已确认退化退出 2，输入、来源或控制组不足退出 1。每次均重新读取原始 answer 与 citations 评分，报告中已有的 passed 标志不参与最终判定。
+
+`python -m evaltrace gate` 接收 `--input`、`--expected-sha256`、`--expected-revision` 和 `--report`。调用方须从选定的 CI 上游输出或受控本地执行取得预期摘要与源码版本。读取入口还核对当前契约、评分器、接口执行脚本，以及固定政策和依赖锁的摘要。三个接口响应须具备独立 trace ID。当前门禁报告保存三次开关值，运行方式为 offline_extractive。
+
+`source_verification=matched_caller_references` 表示与调用方提供的参考相符。调用方需负责参考的可信来源，自行声明字段及重算哈希不足以证明真实执行。本轮只加固 r023 业务门禁，通用证据协议的生产者认证仍待后续设计。旧 v1 记录继续归档，缺少本轮评分身份的记录在新 gate 入口返回 incomplete。旧调查入口读取历史记录时也会重新核对答案评分。
+
+两组新接口复验从 ClauseGuard `2a82d14` 提取临时快照。正常组为通过、通过、通过，退化组为通过、失败、通过，共六个独立 trace ID，模型 API 请求为 0。日常业务工作树的差旅改动需单独验收。 [接口原始响应与门禁结果](../examples/r023/gate-service-v2.json) · [离线反例与退出状态](../examples/r023/gate-acceptance.json) · [核心评分与证据读取](../evaltrace/business.py)

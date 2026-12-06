@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-from eval_clauseguard_holdout import evaluate
+from eval_clauseguard_holdout import evaluate, score
 from verify_clauseguard_r023 import CASE
 
 
@@ -84,6 +84,11 @@ def read_regression(gate, digest, pull_request, revisions):
         raise ValueError("Gate report refers to a different pull request, commit, or case")
 
     responses = report["responses"]
+    from types import SimpleNamespace
+    for response in responses.values():
+        checked = score(SimpleNamespace(status_code=response["status"], json=lambda: response), CASE)
+        if checked["passed"] is not response["passed"]:
+            raise ValueError("Gate evidence does not show a confirmed business regression under the current contract")
     if (report["verdict"], report["exit_code"], report["threshold_route_enabled"]) != (
         "regression", 2, True,
     ) or [responses[name]["passed"] for name in REVISIONS] != [True, False] or any(

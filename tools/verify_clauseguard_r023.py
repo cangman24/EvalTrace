@@ -1,37 +1,16 @@
 """Check ClauseGuard r023's answer and citation against a known-good configuration."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 
 from eval_clauseguard_holdout import evaluate, snapshot_of
+from evaltrace.business import R023_CASE as CASE, R023_PROTOCOL as PROTOCOL, gate_outcome, scoring_identity
 
 REFERENCE_COMMIT = "2a82d1405745bd905a368d155f2918a26d8c7616"
-PROTOCOL = "clauseguard-r023-service-gate-v1"
 SETTING = "THRESHOLD_ROUTE_ENABLED"
-CASE = {
-    "id": "r023",
-    "query": "NEW10满多少能用",
-    "facts": [{
-        "label": "NEW10 满 99 元减 10 元",
-        "answer_regex": r"满\s*99\s*(?:元)?\s*减\s*10(?!\d|\.\d)",
-        "citations": [{"title": "coupons", "section": "新客券 NEW10"}],
-    }],
-}
-
-
-def gate_outcome(baseline, candidate, recovery):
-    responses = (baseline, candidate, recovery)
-    if any(row["status"] != 200 or not isinstance(row["refused"], bool) for row in responses):
-        return "incomplete", "The chat endpoint did not return a valid answer response for every run.", 1
-    if not baseline["passed"] or not recovery["passed"]:
-        return "incomplete", "The known-good configuration failed its baseline or recovery check.", 1
-    if any(baseline[field] != recovery[field] for field in ("answer", "citations", "strategy")):
-        return "incomplete", "The recovery response did not match the baseline.", 1
-    if candidate["passed"]:
-        return "pass", "The candidate met the answer and citation requirements.", 0
-    return "regression", "The candidate failed the business check and restoring the setting recovered it.", 2
 
 
 def run_gate(source, revision, candidate_enabled):
@@ -40,6 +19,13 @@ def run_gate(source, revision, candidate_enabled):
         text=True,
     ).strip()
     with snapshot_of(source, commit) as snapshot:
+        verification = {
+            "scoring": scoring_identity(),
+            "inputs": {
+                "policy_sha256": hashlib.sha256((snapshot / "knowledge/coupons.md").read_bytes()).hexdigest(),
+                "dependency_lock_sha256": hashlib.sha256((snapshot / "uv.lock").read_bytes()).hexdigest(),
+            },
+        }
         runs = {}
         for name, enabled in (("baseline", True), ("candidate", candidate_enabled), ("recovery", True)):
             runs[name] = {
@@ -58,6 +44,8 @@ def run_gate(source, revision, candidate_enabled):
         "endpoint": "POST /api/v1/chat",
         "generation": "offline_extractive",
         "model_api_requests": 0,
+        "origin": "observed_offline_api",
+        "verification": verification,
         "setting": SETTING,
         "verdict": verdict,
         "stage": None,

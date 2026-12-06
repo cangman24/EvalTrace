@@ -14,7 +14,8 @@ from verify_clauseguard_r023 import CASE, REFERENCE_COMMIT, gate_outcome
 
 def response(answer="满 99 减 10", citations=None, status=200):
     if citations is None:
-        citations = [{"title": "coupons", "section": "新客券 NEW10"}]
+        citations = [{"title": "coupons", "section": "新客券 NEW10",
+                      "document_id": "coupons_2d68704d", "chunk_id": "coupons_2d68704d_00"}]
     body = {"answer": answer, "citations": citations, "refused": False, "strategy": "single"}
     return score(SimpleNamespace(status_code=status, json=lambda: body), CASE)
 

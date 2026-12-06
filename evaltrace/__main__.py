@@ -64,7 +64,29 @@ def main():
     investigation.add_argument("--strategy", choices=["rule", "single_prompt", "multi_step"], default="rule")
     investigation.add_argument("--model", help="Configured Pydantic AI model ID; omitted uses offline integration")
     investigation.add_argument("--report", type=Path, required=True)
+    gate = commands.add_parser("gate", help="Rescore the frozen r023 offline API report")
+    gate.add_argument("--input", type=Path, required=True)
+    gate.add_argument("--expected-sha256", help="Artifact digest supplied by the caller or CI job")
+    gate.add_argument("--expected-revision", help="Source commit supplied by the caller or CI job")
+    gate.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "gate":
+        from evaltrace.business import check_artifact
+        if args.report.resolve() == args.input.resolve():
+            raise SystemExit("The report must not overwrite the input")
+        if args.report.exists():
+            raise SystemExit("Give each run a new report path")
+        try:
+            result = check_artifact(args.input, args.expected_sha256, args.expected_revision)
+        except (ValueError, OSError, TypeError, KeyError) as error:
+            result = {"verdict": "incomplete", "exit_code": 1,
+                      "source_verification": "unverified", "reason": str(error)}
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        with args.report.open("x", encoding="utf-8") as output:
+            json.dump(result, output, ensure_ascii=False, indent=2)
+            output.write("\n")
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        raise SystemExit(result["exit_code"])
     if args.command == "investigate":
         import asyncio
         from evaltrace.protocol import diagnose, markdown

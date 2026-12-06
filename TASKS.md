@@ -404,3 +404,12 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 46 项 EvalTrace 单测通过。三组逐案轨迹和复跑命令见 [r045 调查](docs/r045.zh-CN.md)。
 - [x] 修复跨省改派检索和知识工具引用，原题与同义问法均加入常规接口测试。ClauseGuard 草稿 PR #2 的日常 CI 两组通过。[PR](https://github.com/cangman24/ClauseGuard/pull/2) · [修复报告](examples/r045/repaired.json)
 - [x] ClauseGuard PR #2 已合并到 main，合并提交 f03e5ce 与已测候选的文件树一致。合并后 Python 3.11 和 3.12 的日常 CI 均通过。[主分支验收](https://github.com/cangman24/ClauseGuard/actions/runs/46830762041)
+## r023 门禁正确性与证据边界验收
+
+2026-12-06 按项目审计建议完成本切片。
+
+- [x] r023 离线答复按完整已审核摘录或简短金额写法核对，引用检查具体文档及片段身份。矛盾、否定、错误金额和仅章节引用均进入反例验收。
+- [x] `python -m evaltrace gate` 重新评分原始响应，绑定调用方的报告摘要和源码参考，以及评分器、接口执行脚本、政策与依赖身份。通过退出 0、退化退出 2、证据不足退出 1。
+- [x] 11 条评分用例、12 条 CLI 状态检查、2 个故意放宽的评分器均完成验收。51 项单测通过，包含导出给 ClauseGuard 的独立评分器一致性检查。离线自验收接入 Offline acceptance。
+- [x] 固定 ClauseGuard 2a82d14 的正常组和受控退化组重新调用实际接口，共六个独立 trace ID，均得到预期结果。原始接口响应及反例摘要保存在 examples/r023。模型 API 请求为 0。
+- [x] 可信参考由调用方负责，报告明确使用 matched_caller_references。通用协议来源认证、自由生成答案的语义评分和当前差旅业务不属于本切片已验证范围。

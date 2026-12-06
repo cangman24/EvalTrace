@@ -7,7 +7,6 @@ import io
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -15,6 +14,9 @@ import zipfile
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from evaltrace.business import score
+
 SUITE = ROOT / "examples/clauseguard-holdout-v1/cases.json"
 
 
@@ -55,32 +57,6 @@ def snapshot_of(repository, commit):
         finally:
             os.chdir(previous)
             sys.path.pop(0)
-
-
-def score(response, case):
-    body = response.json()
-    answer = body.get("answer", "")
-    citations = body.get("citations", [])
-    cited_sections = {(citation["title"], citation["section"]) for citation in citations}
-    facts = []
-    for target in case["facts"]:
-        facts.append({
-            "label": target["label"],
-            "in_answer": bool(re.search(target["answer_regex"], answer, re.IGNORECASE)),
-            "cited": any((entry["title"], entry["section"]) in cited_sections
-                         for entry in target["citations"]),
-        })
-    return {
-        "status": response.status_code,
-        "refused": body.get("refused"),
-        "answer": answer,
-        "citations": citations,
-        "strategy": body.get("strategy"),
-        "token_usage": body.get("token_usage"),
-        "facts": facts,
-        "passed": response.status_code == 200 and body.get("refused") is False
-        and all(fact["in_answer"] and fact["cited"] for fact in facts),
-    }
 
 
 def evaluate(snapshot, cases, enabled, *, include_trace=False):

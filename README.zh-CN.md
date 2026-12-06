@@ -1,5 +1,7 @@
 # EvalTrace
 
+核验 r023 离线业务门禁，运行 `python tools/verify_business_gate.py --directory .local/business-gate-demo`。使用保存的接口响应和标明来源的反例，无需模型密钥。结果包含 11 条评分用例、12 条命令行状态检查和 2 个故意放宽的评分器。[契约与证据边界](docs/r023-service.zh-CN.md#r023-离线门禁加固)
+
 [English](README.md) | **简体中文**
 
 [r023 业务问题修复与五分钟演示](docs/r023.zh-CN.md)展示答案片段从候选缺失到首位的证据。

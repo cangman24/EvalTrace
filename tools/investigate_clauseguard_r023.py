@@ -4,8 +4,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 from verify_clauseguard_r023 import CASE, PROTOCOL, REFERENCE_COMMIT, SETTING, gate_outcome, run_gate
+from eval_clauseguard_holdout import score
 
 RUN_NAMES = ("baseline", "candidate", "recovery")
 RESPONSE_FIELDS = ("status", "refused", "answer", "citations", "strategy", "facts", "passed")
@@ -25,6 +27,10 @@ def read_gate(path, expected_sha256, revision):
     if tuple(runs[name]["setting"] for name in RUN_NAMES) != (True, False, True):
         raise ValueError("Expected the controlled rollback of the threshold setting")
     baseline, candidate, recovery = (runs[name]["response"] for name in RUN_NAMES)
+    for response in (baseline, candidate, recovery):
+        checked = score(SimpleNamespace(status_code=response["status"], json=lambda: response), CASE)
+        if checked["passed"] is not response["passed"]:
+            raise ValueError("Saved score differs from the current answer contract")
     verdict, _, exit_code = gate_outcome(baseline, candidate, recovery)
     if (verdict, exit_code) != ("regression", 2) or (report["verdict"], report["exit_code"]) != (
         verdict, exit_code,

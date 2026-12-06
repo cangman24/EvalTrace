@@ -9,6 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from clauseguard_pr_gate import CASE, read_regression
+from evaltrace.business import R023_CONTRACT
 
 
 class PullRequestEvidenceTests(unittest.TestCase):
@@ -23,8 +24,10 @@ class PullRequestEvidenceTests(unittest.TestCase):
             "exit_code": 2,
             "threshold_route_enabled": True,
             "responses": {
-                "baseline": {"passed": True, "status": 200, "refused": False, "trace_id": "base"},
-                "candidate": {"passed": False, "status": 200, "refused": False, "trace_id": "head"},
+                "baseline": {"passed": True, "status": 200, "refused": False, "trace_id": "base",
+                             "answer": "满99减10", "citations": [R023_CONTRACT["citation"]]},
+                "candidate": {"passed": False, "status": 200, "refused": False, "trace_id": "head",
+                              "answer": "满199减10", "citations": [R023_CONTRACT["citation"]]},
             },
         }
         with tempfile.TemporaryDirectory() as directory:
