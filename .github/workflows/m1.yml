@@ -1,0 +1,90 @@
+name: M1 pipeline regression
+
+on:
+  push:
+    paths:
+      - 'examples/m1/**'
+      - 'tools/m1_*.py'
+      - 'tools/export_adaptive_rag.py'
+      - 'tools/complete_local_rerun.py'
+      - 'tools/submission_worker.py'
+      - '.github/workflows/m1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  pipeline:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    outputs:
+      regression: ${{ steps.evaluate.outputs.regression }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-round*.txt
+      - run: python -m pip install -r requirements-round4.txt
+      - uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
+        with:
+          repository: JEen-wang/Adaptive-rag
+          ref: 2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          path: .local/source
+          persist-credentials: false
+      - name: Evaluate actual pipeline and enforce regression gate
+        id: evaluate
+        run: python tools/m1_pipeline.py --source .local/source --directory .local/pipeline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pipeline-evidence
+          path: .local/pipeline/
+          include-hidden-files: true
+          retention-days: 7
+
+  investigate:
+    needs: pipeline
+    if: ${{ always() && needs.pipeline.result == 'failure' && needs.pipeline.outputs.regression == 'true' }}
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-round4.txt
+      - uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
+        with:
+          repository: JEen-wang/Adaptive-rag
+          ref: 2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          path: .local/source
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pipeline-evidence
+          path: .local/pipeline
+      - name: Recover full investigation and verify duplicate event delivery
+        run: python tools/m1_verify.py --source .local/source --bundle .local/pipeline --directory .local/investigation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-investigation-evidence
+          path: .local/investigation/
+          include-hidden-files: true
+          retention-days: 7

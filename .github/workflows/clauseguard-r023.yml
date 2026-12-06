@@ -1,0 +1,114 @@
+name: ClauseGuard r023 regression
+
+on:
+  push:
+    branches:
+      - acceptance/r023-normal
+      - acceptance/r023-controlled-fault
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Threshold strategy in the candidate run
+        type: choice
+        options:
+          - enabled
+          - disabled
+        default: enabled
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  CLAUSEGUARD_REVISION: 2a82d1405745bd905a368d155f2918a26d8c7616
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      regression: ${{ steps.evaluate.outputs.regression }}
+      report_sha256: ${{ steps.evaluate.outputs.report_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the pinned ClauseGuard revision
+        uses: actions/checkout@v4
+        with:
+          repository: cangman24/ClauseGuard
+          ref: ${{ env.CLAUSEGUARD_REVISION }}
+          path: .local/clauseguard
+          ssh-key: ${{ secrets.CLAUSEGUARD_R023_READ_KEY }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - name: Install frozen ClauseGuard dependencies
+        run: uv sync --project .local/clauseguard --python 3.12 --frozen --no-dev
+      - name: Call the chat API and enforce the business check
+        id: evaluate
+        shell: bash
+        env:
+          CANDIDATE: ${{ inputs.candidate || (github.ref_name == 'acceptance/r023-controlled-fault' && 'disabled' || 'enabled') }}
+        run: |
+          report=.local/ci/r023/gate.json
+          status=0
+          .local/clauseguard/.venv/bin/python tools/verify_clauseguard_r023.py \
+            --source .local/clauseguard --revision "$CLAUSEGUARD_REVISION" \
+            --candidate "$CANDIDATE" --output "$report" || status=$?
+          if [[ "$status" == 2 && -f "$report" ]]; then
+            sha=$(sha256sum "$report")
+            echo "regression=true" >> "$GITHUB_OUTPUT"
+            echo "report_sha256=${sha%% *}" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$status"
+      - name: Upload gate response evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clauseguard-r023-gate
+          path: .local/ci/r023/gate.json
+          include-hidden-files: true
+          retention-days: 7
+
+  investigate:
+    needs: gate
+    if: ${{ always() && needs.gate.result == 'failure' && needs.gate.outputs.regression == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the pinned ClauseGuard revision
+        uses: actions/checkout@v4
+        with:
+          repository: cangman24/ClauseGuard
+          ref: ${{ env.CLAUSEGUARD_REVISION }}
+          path: .local/clauseguard
+          ssh-key: ${{ secrets.CLAUSEGUARD_R023_READ_KEY }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - name: Install frozen ClauseGuard dependencies
+        run: uv sync --project .local/clauseguard --python 3.12 --frozen --no-dev
+      - uses: actions/download-artifact@v4
+        with:
+          name: clauseguard-r023-gate
+          path: .local/ci/r023
+      - name: Verify the gate artifact and replay the controlled change
+        env:
+          REPORT_SHA256: ${{ needs.gate.outputs.report_sha256 }}
+        run: |
+          .local/clauseguard/.venv/bin/python tools/investigate_clauseguard_r023.py \
+            --gate .local/ci/r023/gate.json --sha256 "$REPORT_SHA256" \
+            --source .local/clauseguard --revision "$CLAUSEGUARD_REVISION" \
+            --output .local/ci/r023/investigation.json
+      - name: Upload investigation and replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clauseguard-r023-investigation
+          path: .local/ci/r023/investigation.json
+          include-hidden-files: true
+          retention-days: 7

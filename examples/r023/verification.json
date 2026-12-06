@@ -1,0 +1,60 @@
+{
+  "case_id": "r023",
+  "query": "NEW10满多少能用",
+  "dataset_sha256": "2de6a3676428d57ecc45379889f4e79403a343711ba93bca11dda2d05534a3d9",
+  "corpus_sha256": "5c999eca76c42926e07be480716d5d0bae22c4b45c0cdd0587c0bc7f37692914",
+  "change": [
+    {
+      "field": "pipeline.threshold_route",
+      "baseline": "disabled",
+      "candidate": "unique-heading-v1",
+      "allowed": true
+    }
+  ],
+  "answer_chunk_ids": [
+    "coupons_2d68704d_00"
+  ],
+  "before": {
+    "document_hit_at_1": false,
+    "answer_in_candidates": [],
+    "answer_in_result": [],
+    "first_chunk": {
+      "chunk_id": "promo_stacking_a3820716_02",
+      "section": "秒杀",
+      "text": "秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。"
+    }
+  },
+  "after": {
+    "document_hit_at_1": true,
+    "answer_in_candidates": [
+      "coupons_2d68704d_00"
+    ],
+    "answer_in_result": [
+      "coupons_2d68704d_00"
+    ],
+    "first_chunk": {
+      "chunk_id": "coupons_2d68704d_00",
+      "section": "新客券 NEW10",
+      "text": "满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。"
+    }
+  },
+  "batch": {
+    "size": 65,
+    "before_hits": 52,
+    "after_hits": 53,
+    "gains": [
+      "r023"
+    ],
+    "losses": [],
+    "changed_rankings": [
+      "r023"
+    ]
+  },
+  "rollback": {
+    "verdict": "regression",
+    "stage": null,
+    "reason": "rerank_inputs_changed_or_unavailable"
+  },
+  "failures": [],
+  "api_requests": 0
+}

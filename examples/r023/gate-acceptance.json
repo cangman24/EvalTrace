@@ -1,0 +1,155 @@
+{
+  "contract": "r023-offline-excerpt-v2",
+  "scoring": {
+    "contract_sha256": "35a0005e99769664b53d0dc94d498512d9cf6e708ba427f4e39e87d4e7d22d60",
+    "scorer_sha256": "34adad53a880ae6c38d46c43d5acfdecfee8877062d0d6a8c5cf2d32f175ed25",
+    "runner_sha256": "389d8fc3cb216d0e3869bbc358ecc825b17995da37ad4d8bcac280f2643f1e5f"
+  },
+  "origin": "archived responses plus labeled controlled mutations",
+  "scoring_cases": [
+    {
+      "case": "historical_correct_excerpt",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "correct_short_answer",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "negated_fact",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "contradiction_after_excerpt",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "quoted_wrong_answer",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "wrong_amount",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "wrong_discount",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "wrong_decimal",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "citation_title_only",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "wrong_chunk",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "wrong_section",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "cli_cases": [
+    {
+      "scenario": "regression",
+      "exit_code": 2,
+      "verdict": "regression"
+    },
+    {
+      "scenario": "pass",
+      "exit_code": 0,
+      "verdict": "pass"
+    },
+    {
+      "scenario": "unknown_source",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "wrong_digest",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "wrong_revision",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "old_scorer",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "missing_inputs",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "failed_baseline",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "service_error",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    },
+    {
+      "scenario": "contradictory_answer",
+      "exit_code": 2,
+      "verdict": "regression"
+    },
+    {
+      "scenario": "inconsistent_saved_flags",
+      "exit_code": 2,
+      "verdict": "regression"
+    },
+    {
+      "scenario": "malformed_runs",
+      "exit_code": 1,
+      "verdict": "incomplete"
+    }
+  ],
+  "rejected_mutants": {
+    "drop_answer_check": [
+      "negated_fact",
+      "contradiction_after_excerpt",
+      "quoted_wrong_answer"
+    ],
+    "drop_citation_check": [
+      "citation_title_only",
+      "wrong_chunk"
+    ]
+  },
+  "model_api_requests": 0,
+  "clean_checkout": {
+    "tested_commit": "06b66fb341d3933f64384bdbad2cf33715375e65",
+    "environment": "fresh venv --without-pip, committed git archive",
+    "third_party_packages_required": 0,
+    "checked_packages_absent": [
+      "pydantic",
+      "pydantic_ai",
+      "fastapi",
+      "dbos",
+      "actionlens"
+    ],
+    "scoring_cases": 11,
+    "cli_cases": 12,
+    "rejected_mutants": 2
+  }
+}

@@ -2,36 +2,43 @@
 
 [English](README.md) | **简体中文**
 
-EvalTrace 帮助开发者定位 RAG 评测回退发生在哪个阶段。它对比两份检索轨迹，并在报告里列出支持判断的证据。
+面向 RAG 应用开发者的回归检查与证据复验工具。比较应用变更前后的检索轨迹或业务回答，核对支持判断的证据，并记录受控复跑结果。
 
-## 运行 r001 示例
+## 快速体验
 
-在仓库根目录用 Python 3.11 或更高版本执行以下命令。对比功能只使用 Python 标准库。
-
-```powershell
-python -m evaltrace compare --baseline examples/r001/baseline.json --candidate examples/r001/candidate.json
-```
-
-示例问题是「定制商品能不能七天无理由退货」，金标文档是 `return_policy`。
-
-| 轨迹 | 精排前 | 精排后 |
-| --- | --- | --- |
-| 本地实测基线 | 金标文档排第 2 | 金标文档排第 1 |
-| 故障注入副本 | 金标文档缺失 | 金标文档缺失 |
-
-[已保存的报告](examples/r001/report.json) 包含 `verdict: regression_observed`、`stage: retrieval` 以及两次运行的候选列表。证据表明金标文档在精排前就已丢失。要确定具体根因，还需要进一步调查。
-
-想做无退化对照时，把两个输入都设为 `examples/r001/baseline.json`。此时结论为 `no_retrieval_loss_established`。判断逻辑见 [compare()](evaltrace/__main__.py#L6)。
-
-## 重新生成示例轨迹
-
-基线使用 [Adaptive-RAG 的 2a12a62 版本](https://github.com/JEen-wang/Adaptive-rag/tree/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8) 的检索组件和评测用例。该仓库采用 [MIT 许可证](https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/LICENSE)。导出器在本地运行 BM25、hash 向量检索、RRF 融合和词面精排，再生成标注为故障注入的副本。
-
-要重新生成示例，先将该版本的检出目录或解压后的源码放到下方路径。
+使用 Python 3.12，从仓库根目录执行。体验命令只用标准库，输入为仓库内保存的接口响应和标明来源的反例。
 
 ```powershell
-python -m pip install -r requirements-round1.txt
-python tools/export_adaptive_rag.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --output-dir examples/r001
+python -m evaltrace --version
+python tools/verify_business_gate.py --directory .local/business-gate-demo
 ```
 
-开发进度和验收条件见 [TASKS.md](TASKS.md)。
+预期输出为 11 条答案与引用评分用例、12 条门禁状态检查和 2 个被拦截的错误评分器。每次运行使用新输出目录。打开目录内的 `summary.json` 查看全部检查，`contradictory_answer-result.json` 展示矛盾答案被判退化，`unknown_source-result.json` 展示缺少调用方参考时保留未完成状态。
+
+该命令重放已归档材料。实际调用 ClauseGuard 接口的复跑需要指定版本源码和业务依赖，见[详细命令](docs/usage.zh-CN.md)。
+
+## 已验证的能力
+
+| 能力 | 证据 |
+| --- | --- |
+| r023 离线业务门禁核对完整答复、具体引用和运行身份 | [评分反例](examples/r023/gate-acceptance.json)及[六次实际接口请求](examples/r023/gate-service-v2.json) |
+| 对齐两次检索运行，检查可比性和有序候选，保留阶段未定 | [逐案报告](examples/diagnosis15/report.md)及[证据协议](docs/m2.zh-CN.md) |
+| 持久调查处理丢失回执、计算中断和结果重复读取 | [15 次实验记录](examples/m3/results/recovery15.json)，15 个任务、20 次计算尝试、15 份成功结果 |
+| 将真实错答转为修复与日常测试 | [r045 物流改派调查与修复](docs/r045.zh-CN.md) |
+
+命令行和 JSON／Markdown 报告是当前使用入口。通用轨迹判定与执行适配的支持范围分别见[版本说明](docs/releases/v0.1.0.md)。r023 自动调查已通过测试 PR 验收，接入记录见[服务验收](docs/r023-service.zh-CN.md)。
+
+## 结果的解释范围
+
+r023 契约用于固定政策下的离线摘录回答。证据摘要验证内容及关联是否一致，调用方负责提供可信的预期参考。恢复实验适用于本地只读评测和相同持久存储，计算允许重跑。
+
+历史 36 条受控开发案例的真实模型复验对应 `87194eb`，规则、单次模型、多步工具分别为 36/36、32/36、28/36。当前版本的独立模型收益和人工定位提效仍待实测。[实验口径与失败记录](docs/m3.zh-CN.md)
+
+## 继续使用
+
+- [固定版本与交付范围](docs/releases/v0.1.0.md)
+- [批量比较、定向复跑和恢复命令](docs/usage.zh-CN.md)
+- [r023 业务事实、契约和接口验收](docs/r023-service.zh-CN.md)
+- [开发进度](TASKS.md)
+
+安装 `requirements-round4.txt` 后可运行全部单测。GitHub 的 [Offline acceptance](.github/workflows/offline-acceptance.yml) 另外检出固定版本公开源码，执行离线诊断与进程恢复验收。实际托管结果见 [Actions](https://github.com/cangman24/EvalTrace/actions/workflows/offline-acceptance.yml)。

@@ -1,0 +1,89 @@
+{
+  "source_sha256": "53f61070ad865ee17adcaa96f6c07e7ad33f74124a94720c86acc73457ad3c6d",
+  "source_run_id": "adaptive-rag-r65",
+  "label_origin": "scenario_design",
+  "purpose": "development_fault_injection",
+  "excluded_smoke_ids": [
+    "r001",
+    "r002",
+    "r003",
+    "r004"
+  ],
+  "cases": [
+    {
+      "case_id": "r005",
+      "expected": "retrieval",
+      "action": "remove all gold documents from the recorded candidates and final ranking"
+    },
+    {
+      "case_id": "r007",
+      "expected": "retrieval",
+      "action": "remove all gold documents from the recorded candidates and final ranking"
+    },
+    {
+      "case_id": "r010",
+      "expected": "retrieval",
+      "action": "remove all gold documents from the recorded candidates and final ranking"
+    },
+    {
+      "case_id": "r011",
+      "expected": "reranking",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking"
+    },
+    {
+      "case_id": "r013",
+      "expected": "reranking",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking"
+    },
+    {
+      "case_id": "r014",
+      "expected": "reranking",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking"
+    },
+    {
+      "case_id": "r015",
+      "expected": "unresolved",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking; reverse the recorded reranker input"
+    },
+    {
+      "case_id": "r016",
+      "expected": "unresolved",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking; reverse the recorded reranker input"
+    },
+    {
+      "case_id": "r017",
+      "expected": "unresolved",
+      "action": "move nongold documents ahead of gold documents in the recorded final ranking; reverse the recorded reranker input"
+    },
+    {
+      "case_id": "r018",
+      "expected": "no_regression",
+      "action": "preserve the observed trace"
+    },
+    {
+      "case_id": "r019",
+      "expected": "no_regression",
+      "action": "preserve the observed trace"
+    },
+    {
+      "case_id": "r020",
+      "expected": "no_regression",
+      "action": "preserve the observed trace"
+    },
+    {
+      "case_id": "r022",
+      "expected": "insufficient_evidence",
+      "action": "remove the reranker-input chunk record"
+    },
+    {
+      "case_id": "r024",
+      "expected": "insufficient_evidence",
+      "action": "remove the reranker-input chunk record"
+    },
+    {
+      "case_id": "r028",
+      "expected": "insufficient_evidence",
+      "action": "remove the reranker-input chunk record"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "investigation-benefit-pilot-v1",
+  "source": "M3 frozen synthetic controlled-change suite",
+  "pairs": [
+    [
+      "m3-001",
+      "m3-002"
+    ],
+    [
+      "m3-017",
+      "m3-018"
+    ],
+    [
+      "m3-029",
+      "m3-030"
+    ],
+    [
+      "m3-033",
+      "m3-034"
+    ]
+  ],
+  "instructions": "For each case, report verdict, stage, cause, the material IDs supporting the answer, and a short explanation. Leave stage or cause blank when the evidence cannot support it.",
+  "expected_materials": {
+    "config_change": [
+      "baseline",
+      "candidate",
+      "change",
+      "replay"
+    ],
+    "index_change": [
+      "baseline",
+      "candidate",
+      "change",
+      "replay"
+    ],
+    "insufficient_evidence": [
+      "candidate"
+    ],
+    "regression_without_cause": [
+      "baseline",
+      "candidate",
+      "change"
+    ]
+  },
+  "labels": {
+    "verdict": [
+      "regression",
+      "unchanged",
+      "improvement",
+      "insufficient_evidence"
+    ],
+    "stage": [
+      "retrieval",
+      "reranking",
+      null
+    ],
+    "cause": [
+      "config_change",
+      "index_change",
+      "model_change",
+      "code_change",
+      null
+    ]
+  },
+  "measurement": "A human trial starts before opening the assigned case and ends after submitting a conclusion. Record elapsed seconds, every material or report opened, stage/verdict/cause exact match, and backing material IDs."
+}

@@ -1,0 +1,182 @@
+{
+  "m3-001": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-002": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-003": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-004": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-005": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-006": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "config_change"
+  },
+  "m3-007": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "code_change"
+  },
+  "m3-008": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "code_change"
+  },
+  "m3-009": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "code_change"
+  },
+  "m3-010": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "code_change"
+  },
+  "m3-011": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-012": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-013": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-014": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-015": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-016": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": "model_change"
+  },
+  "m3-017": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-018": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-019": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-020": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-021": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-022": {
+    "verdict": "regression",
+    "stage": "retrieval",
+    "cause": "index_change"
+  },
+  "m3-023": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-024": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-025": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-026": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-027": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-028": {
+    "verdict": "unchanged",
+    "stage": null,
+    "cause": null
+  },
+  "m3-029": {
+    "verdict": "insufficient_evidence",
+    "stage": null,
+    "cause": null
+  },
+  "m3-030": {
+    "verdict": "insufficient_evidence",
+    "stage": null,
+    "cause": null
+  },
+  "m3-031": {
+    "verdict": "insufficient_evidence",
+    "stage": null,
+    "cause": null
+  },
+  "m3-032": {
+    "verdict": "insufficient_evidence",
+    "stage": null,
+    "cause": null
+  },
+  "m3-033": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": null
+  },
+  "m3-034": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": null
+  },
+  "m3-035": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": null
+  },
+  "m3-036": {
+    "verdict": "regression",
+    "stage": "reranking",
+    "cause": null
+  }
+}

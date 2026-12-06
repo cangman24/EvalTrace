@@ -1,0 +1,990 @@
+{
+  "protocol": "clauseguard-business-holdout-v1",
+  "suite_sha256": "8f0cb31befc9695288968b46313f5ec6e00bf0c9d275f1f71b6d4a84a63f1e60",
+  "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+  "runtime": "same local FastAPI test application, offline extractive answer, memory SQLite; vary only THRESHOLD_ROUTE_ENABLED",
+  "scoring": "HTTP 200, no refusal, every labeled fact present in the answer, and a matching document title and section cited for every fact",
+  "generation": "offline_extractive",
+  "model_api_requests": 0,
+  "overall": {
+    "total": 16,
+    "baseline": 5,
+    "enabled": 9,
+    "facts": 19,
+    "baseline_facts": 6,
+    "enabled_facts": 10
+  },
+  "by_group": {
+    "threshold": {
+      "total": 8,
+      "baseline": 2,
+      "enabled": 6,
+      "baseline_facts": 2,
+      "enabled_facts": 6,
+      "facts": 8
+    },
+    "eligibility": {
+      "total": 4,
+      "baseline": 2,
+      "enabled": 2,
+      "baseline_facts": 2,
+      "enabled_facts": 2,
+      "facts": 4
+    },
+    "stacking": {
+      "total": 4,
+      "baseline": 1,
+      "enabled": 1,
+      "baseline_facts": 2,
+      "enabled_facts": 2,
+      "facts": 7
+    }
+  },
+  "gains": [
+    "t01",
+    "t02",
+    "t03",
+    "t04"
+  ],
+  "losses": [],
+  "response_changes": [
+    "t01",
+    "t02",
+    "t03",
+    "t04"
+  ],
+  "cases": [
+    {
+      "id": "t01",
+      "group": "threshold",
+      "query": "新客券 new10 的使用门槛是多少？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+        "citations": [
+          {
+            "document_id": "coupons_2d68704d",
+            "title": "coupons",
+            "chunk_id": "coupons_2d68704d_00",
+            "section": "新客券 NEW10"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "t02",
+      "group": "threshold",
+      "query": "我领到了 NEW10，购物车满几元才可以用？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+        "citations": [
+          {
+            "document_id": "coupons_2d68704d",
+            "title": "coupons",
+            "chunk_id": "coupons_2d68704d_00",
+            "section": "新客券 NEW10"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "t03",
+      "group": "threshold",
+      "query": "包邮券 SHIP0 的起用金额是几块？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 59 免基础运费,不可抵偏远附加费。",
+        "citations": [
+          {
+            "document_id": "coupons_2d68704d",
+            "title": "coupons",
+            "chunk_id": "coupons_2d68704d_01",
+            "section": "包邮券 SHIP0"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "t04",
+      "group": "threshold",
+      "query": "普通配送的 ship0 满多少元就可以抵基础运费？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 59 免基础运费,不可抵偏远附加费。",
+        "citations": [
+          {
+            "document_id": "coupons_2d68704d",
+            "title": "coupons",
+            "chunk_id": "coupons_2d68704d_01",
+            "section": "包邮券 SHIP0"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "t05",
+      "group": "threshold",
+      "query": "订单至少多少元才能用新客券 NEW10？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《promo_stacking》中的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《promo_stacking》中的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "t06",
+      "group": "threshold",
+      "query": "SHIP0 这张包邮券要凑到多少钱？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "t07",
+      "group": "threshold",
+      "query": "直播间优惠券 LIVE15 的使用门槛是多少？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《live_presale》的资料节选，请核对原文：\n\n> 直播间优惠券 LIVE15(满 150 减 15)仅直播当场订单可用,过期 2 小时自动作废。",
+        "citations": [
+          {
+            "document_id": "live_presale_2eba858e",
+            "title": "live_presale",
+            "chunk_id": "live_presale_2eba858e_03",
+            "section": "直播价"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "LIVE15 满 150 元减 15 元",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《live_presale》的资料节选，请核对原文：\n\n> 直播间优惠券 LIVE15(满 150 减 15)仅直播当场订单可用,过期 2 小时自动作废。",
+        "citations": [
+          {
+            "document_id": "live_presale_2eba858e",
+            "title": "live_presale",
+            "chunk_id": "live_presale_2eba858e_03",
+            "section": "直播价"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "LIVE15 满 150 元减 15 元",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "t08",
+      "group": "threshold",
+      "query": "PLUS_SHIP 运费券满几元才有效？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 年卡 149 元。每月发放 3 张运费券 PLUS_SHIP(满 1 元可用,不可抵偏远/岛屿费),积分倍率 1.5 倍。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_01",
+            "section": "权益"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "PLUS_SHIP 满 1 元可用",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 年卡 149 元。每月发放 3 张运费券 PLUS_SHIP(满 1 元可用,不可抵偏远/岛屿费),积分倍率 1.5 倍。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_01",
+            "section": "权益"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "PLUS_SHIP 满 1 元可用",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "e01",
+      "group": "eligibility",
+      "query": "同一个账号最多能领取几张新客券 NEW10？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "账号限领一张 NEW10",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "账号限领一张 NEW10",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "e02",
+      "group": "eligibility",
+      "query": "带名字刻字的定制杯能抵扣 NEW10 吗？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《return_custom》的资料节选，请核对原文：\n\n> 定制商品不可使用 NEW10 与品类券,可用积分抵扣商品款,不可抵运费。",
+        "citations": [
+          {
+            "document_id": "return_custom_d31491b4",
+            "title": "return_custom",
+            "chunk_id": "return_custom_d31491b4_03",
+            "section": "券"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "定制商品不可使用 NEW10",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《return_custom》的资料节选，请核对原文：\n\n> 定制商品不可使用 NEW10 与品类券,可用积分抵扣商品款,不可抵运费。",
+        "citations": [
+          {
+            "document_id": "return_custom_d31491b4",
+            "title": "return_custom",
+            "chunk_id": "return_custom_d31491b4_03",
+            "section": "券"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "定制商品不可使用 NEW10",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "e03",
+      "group": "eligibility",
+      "query": "秒杀标价结账能不能用 SHOP50 店铺券？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "秒杀不可用 SHOP50",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "秒杀不可用 SHOP50",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "e04",
+      "group": "eligibility",
+      "query": "偏远地区的附加运费能不能拿 SHIP0 抵？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 无法抵偏远附加费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《membership_plus》的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [
+          {
+            "document_id": "membership_plus_ab644d62",
+            "title": "membership_plus",
+            "chunk_id": "membership_plus_ab644d62_03",
+            "section": "叠加"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHIP0 无法抵偏远附加费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "s01",
+      "group": "stacking",
+      "query": "我下普通订单，NEW10 和 PLUS_SHIP 能放在同一单抵吗？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《membership_plus》中的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "PLUS_SHIP 与 NEW10 可同单使用",
+            "in_answer": true,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《membership_plus》中的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "PLUS_SHIP 与 NEW10 可同单使用",
+            "in_answer": true,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "s02",
+      "group": "stacking",
+      "query": "秒杀价能用 NEW10 吗？普通订单能把它和 PLUS_SHIP 一起抵吗？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《membership_plus》中的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "秒杀不可用 NEW10",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "普通场景 PLUS_SHIP 与 NEW10 可同单使用",
+            "in_answer": true,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型。找到《membership_plus》中的资料节选，请核对原文：\n\n> PLUS 运费券可与 NEW10 同单使用:NEW10 抵商品款,PLUS_SHIP 抵基础运费。",
+        "citations": [],
+        "strategy": "agent",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "秒杀不可用 NEW10",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "普通场景 PLUS_SHIP 与 NEW10 可同单使用",
+            "in_answer": true,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "s03",
+      "group": "stacking",
+      "query": "大促时店铺券 SHOP50 和平台券是叠加还是二选一？PLUS_SHIP 呢？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 「满 300 减 50」店铺券 SHOP50 与平台券默认二选一。PLUS_SHIP 运费券例外,可叠加。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_01",
+            "section": "大促"
+          }
+        ],
+        "strategy": "multi",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHOP50 与平台券默认二选一",
+            "in_answer": true,
+            "cited": true
+          },
+          {
+            "label": "PLUS_SHIP 为可叠加的例外",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 「满 300 减 50」店铺券 SHOP50 与平台券默认二选一。PLUS_SHIP 运费券例外,可叠加。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_01",
+            "section": "大促"
+          }
+        ],
+        "strategy": "multi",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "SHOP50 与平台券默认二选一",
+            "in_answer": true,
+            "cited": true
+          },
+          {
+            "label": "PLUS_SHIP 为可叠加的例外",
+            "in_answer": true,
+            "cited": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "s04",
+      "group": "stacking",
+      "query": "想对比新客券 NEW10 和包邮券 SHIP0，两张的使用门槛分别是多少？",
+      "baseline": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      },
+      "enabled": {
+        "status": 200,
+        "refused": false,
+        "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+        "citations": [
+          {
+            "document_id": "promo_stacking_a3820716",
+            "title": "promo_stacking",
+            "chunk_id": "promo_stacking_a3820716_02",
+            "section": "秒杀"
+          }
+        ],
+        "strategy": "single",
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "facts": [
+          {
+            "label": "NEW10 满 99 元减 10 元",
+            "in_answer": false,
+            "cited": false
+          },
+          {
+            "label": "SHIP0 满 59 元免基础运费",
+            "in_answer": false,
+            "cited": false
+          }
+        ],
+        "passed": false
+      }
+    }
+  ]
+}

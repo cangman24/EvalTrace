@@ -1,0 +1,242 @@
+{
+  "run_id": "adaptive-rag-r65-smoke-subset",
+  "origin": "observed",
+  "dataset_sha256": "2de6a3676428d57ecc45379889f4e79403a343711ba93bca11dda2d05534a3d9",
+  "corpus_sha256": "5c999eca76c42926e07be480716d5d0bae22c4b45c0cdd0587c0bc7f37692914",
+  "pipeline": {
+    "source_commit": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+    "retrieval": "bm25+hash+rrf",
+    "reranker": "lexical",
+    "candidate_limit": 8,
+    "output_limit": 5
+  },
+  "cases": [
+    {
+      "case_id": "r001",
+      "query": "定制商品能不能七天无理由退货",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "pickup_return",
+        "return_policy",
+        "logistics_exception",
+        "warranty_jewelry",
+        "packaging_gift",
+        "installment_huabei"
+      ],
+      "post_rerank": [
+        "return_policy",
+        "pickup_return",
+        "warranty_jewelry"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "pickup_return_d230b6de_03",
+          "doc_id": "pickup_return"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_01",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "logistics_exception_b97f65d5_02",
+          "doc_id": "logistics_exception"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_03",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "packaging_gift_89a65515_02",
+          "doc_id": "packaging_gift"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_04",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "installment_huabei_55f3f6f1_02",
+          "doc_id": "installment_huabei"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_02",
+          "doc_id": "return_policy"
+        }
+      ]
+    },
+    {
+      "case_id": "r002",
+      "query": "满59包邮吗偏远地区呢",
+      "gold_doc_ids": [
+        "shipping",
+        "coupons"
+      ],
+      "pre_rerank": [
+        "shipping",
+        "pickup_return",
+        "shipping_cod",
+        "shipping_remote",
+        "coupons",
+        "promo_stacking"
+      ],
+      "post_rerank": [
+        "shipping",
+        "shipping_cod",
+        "coupons",
+        "promo_stacking",
+        "shipping_remote"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "shipping_6c5f3232_01",
+          "doc_id": "shipping"
+        },
+        {
+          "chunk_id": "pickup_return_d230b6de_03",
+          "doc_id": "pickup_return"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_02",
+          "doc_id": "shipping_cod"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_00",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "coupons_2d68704d_01",
+          "doc_id": "coupons"
+        },
+        {
+          "chunk_id": "shipping_remote_104aa5d1_02",
+          "doc_id": "shipping_remote"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_02",
+          "doc_id": "promo_stacking"
+        },
+        {
+          "chunk_id": "shipping_cod_9a3c8717_01",
+          "doc_id": "shipping_cod"
+        }
+      ]
+    },
+    {
+      "case_id": "r003",
+      "query": "质量问题运费谁承担",
+      "gold_doc_ids": [
+        "return_policy"
+      ],
+      "pre_rerank": [
+        "cross_border",
+        "return_custom",
+        "warranty_jewelry",
+        "pickup_return",
+        "faq",
+        "missing_wrong_item",
+        "exchange_size",
+        "promo_stacking"
+      ],
+      "post_rerank": [
+        "cross_border",
+        "return_custom",
+        "pickup_return",
+        "exchange_size",
+        "warranty_jewelry"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "cross_border_60f6605a_02",
+          "doc_id": "cross_border"
+        },
+        {
+          "chunk_id": "return_custom_d31491b4_02",
+          "doc_id": "return_custom"
+        },
+        {
+          "chunk_id": "warranty_jewelry_579c96b6_03",
+          "doc_id": "warranty_jewelry"
+        },
+        {
+          "chunk_id": "pickup_return_d230b6de_03",
+          "doc_id": "pickup_return"
+        },
+        {
+          "chunk_id": "faq_1021b2da_01",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "missing_wrong_item_3dcbac87_03",
+          "doc_id": "missing_wrong_item"
+        },
+        {
+          "chunk_id": "exchange_size_216f0802_02",
+          "doc_id": "exchange_size"
+        },
+        {
+          "chunk_id": "promo_stacking_a3820716_02",
+          "doc_id": "promo_stacking"
+        }
+      ]
+    },
+    {
+      "case_id": "r004",
+      "query": "电子发票多久能开",
+      "gold_doc_ids": [
+        "faq"
+      ],
+      "pre_rerank": [
+        "account_security",
+        "invoice_vat",
+        "packaging_gift",
+        "payment_methods",
+        "faq",
+        "return_policy",
+        "return_apparel",
+        "complaint_sla"
+      ],
+      "post_rerank": [
+        "faq",
+        "invoice_vat",
+        "packaging_gift",
+        "return_apparel",
+        "account_security"
+      ],
+      "pre_rerank_chunks": [
+        {
+          "chunk_id": "account_security_afb16737_01",
+          "doc_id": "account_security"
+        },
+        {
+          "chunk_id": "invoice_vat_d600f1a3_00",
+          "doc_id": "invoice_vat"
+        },
+        {
+          "chunk_id": "packaging_gift_89a65515_02",
+          "doc_id": "packaging_gift"
+        },
+        {
+          "chunk_id": "payment_methods_82a85cb2_02",
+          "doc_id": "payment_methods"
+        },
+        {
+          "chunk_id": "faq_1021b2da_01",
+          "doc_id": "faq"
+        },
+        {
+          "chunk_id": "return_policy_2f2e66b9_05",
+          "doc_id": "return_policy"
+        },
+        {
+          "chunk_id": "return_apparel_bef262ac_02",
+          "doc_id": "return_apparel"
+        },
+        {
+          "chunk_id": "complaint_sla_f6fe97f8_03",
+          "doc_id": "complaint_sla"
+        }
+      ]
+    }
+  ]
+}

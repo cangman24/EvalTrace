@@ -1,0 +1,8 @@
+{
+  "reference_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+  "origin": "hashes of files extracted by git archive from the fixed ClauseGuard commit",
+  "inputs": {
+    "policy_sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+    "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+  }
+}

@@ -2,36 +2,43 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-EvalTrace helps developers see where a RAG evaluation regressed. It compares two retrieval traces and shows the evidence behind a stage-level diagnosis.
+Regression checks and evidence replay for RAG application developers. Compare retrieval traces or business answers across an application change, inspect the supporting evidence, and record controlled rerun results.
 
-## Run the r001 example
+## Quick start
 
-From the repository root, run this command with Python 3.11 or later. The comparison uses only the Python standard library.
-
-```powershell
-python -m evaltrace compare --baseline examples/r001/baseline.json --candidate examples/r001/candidate.json
-```
-
-The case asks whether a custom product is eligible for a seven-day no-reason return. Its expected document is `return_policy`.
-
-| Trace | Before reranking | After reranking |
-| --- | --- | --- |
-| Observed local baseline | Expected document at rank 2 | Expected document at rank 1 |
-| Fault-injected copy | Expected document absent | Expected document absent |
-
-The [saved report](examples/r001/report.json) shows `verdict: regression_observed`, `stage: retrieval` and the candidate lists. The evidence locates the loss before reranking. Identifying the root cause requires further investigation.
-
-For the control, pass `examples/r001/baseline.json` as both inputs. The verdict is `no_retrieval_loss_established`. The rule is in [compare()](evaltrace/__main__.py#L6).
-
-## Rebuild the sample traces
-
-The baseline uses the retrieval components and evaluation case from [Adaptive-RAG at 2a12a62](https://github.com/JEen-wang/Adaptive-rag/tree/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8), which is [MIT-licensed](https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/LICENSE). The exporter runs BM25, hash embeddings, RRF and lexical reranking locally, then generates the labeled fault-injected copy.
-
-Place a checkout or extracted source archive of that revision at the path below to rebuild the samples.
+Use Python 3.12 and run from the repository root. This demo uses only the standard library, archived API responses and labeled negative controls.
 
 ```powershell
-python -m pip install -r requirements-round1.txt
-python tools/export_adaptive_rag.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --output-dir examples/r001
+python -m evaltrace --version
+python tools/verify_business_gate.py --directory .local/business-gate-demo
 ```
 
-Development progress and acceptance criteria are tracked in [TASKS.md](TASKS.md).
+Expect 11 answer-and-citation cases, 12 gate outcome checks and two rejected scorer mutations. Use a fresh output directory for each run. Read `summary.json` for all checks, `contradictory_answer-result.json` for a rejected contradictory answer, and `unknown_source-result.json` for an incomplete result when caller references are missing.
+
+This command replays archived material. Rerunning the actual ClauseGuard endpoint requires the pinned source and application dependencies described in the [detailed commands](docs/usage.md).
+
+## Verified capabilities
+
+| Capability | Evidence |
+| --- | --- |
+| Check complete r023 offline answers, specific citations and run identity | [Negative controls](examples/r023/gate-acceptance.json) and [six actual API requests](examples/r023/gate-service-v2.json) |
+| Align retrieval runs, check comparability and ordered candidates, retain an unresolved stage | [Case report](examples/diagnosis15/report.md) and [evidence protocol](docs/m2.zh-CN.md) |
+| Recover durable investigations after lost receipts, interrupted computation and repeated result reads | [Fifteen trials](examples/m3/results/recovery15.json), with 15 jobs, 20 computation attempts and 15 successful results |
+| Turn an observed wrong answer into a repair and routine regression test | [r045 shipping-policy investigation](docs/r045.zh-CN.md) |
+
+The interface consists of command-line tools and JSON/Markdown reports. The [release scope](docs/releases/v0.1.0.md) describes which checks and executors are supported. The r023 automatic investigation was verified on an acceptance PR. See the [service evidence](docs/r023-service.zh-CN.md).
+
+## Interpreting results
+
+The r023 contract covers offline extracts from a fixed policy. Digests check content and evidence linkage, while the caller supplies trusted expected references. Recovery trials cover local read-only evaluation and shared persistent storage, where computation may be repeated.
+
+The historical 36-case controlled development experiment tested commit `87194eb`. Exact matches were 36/36 for rules, 32/36 for a single prompt and 28/36 for tool-assisted investigation. Independent model gains and human investigation savings for the current version remain unmeasured. [Experiment details and failures](docs/m3.zh-CN.md)
+
+## Further use
+
+- [Pinned version and release scope](docs/releases/v0.1.0.md)
+- [Batch comparison, targeted reruns and recovery commands](docs/usage.md)
+- [r023 business contract and endpoint checks](docs/r023-service.zh-CN.md)
+- [Development history](TASKS.md)
+
+Install `requirements-round4.txt` to run the complete unit suite. The [Offline acceptance workflow](.github/workflows/offline-acceptance.yml) also checks out pinned public source and verifies offline diagnosis and process recovery. Hosted results are available in [Actions](https://github.com/cangman24/EvalTrace/actions/workflows/offline-acceptance.yml).

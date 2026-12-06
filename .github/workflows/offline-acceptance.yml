@@ -1,0 +1,80 @@
+name: Offline acceptance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-evidence:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-round*.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-round4.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify r023 business scoring and gate exit codes
+        run: python tools/verify_business_gate.py --directory .local/ci/business-gate
+      - name: Diagnose development fixtures and run identical-input control
+        run: python tools/demo_diagnosis.py --directory .local/ci/diagnosis
+      - name: Recover a read-only diagnosis step
+        run: python tools/verify_recovery.py --directory .local/ci/read-recovery
+      - name: Recover a lost submission receipt
+        run: python tools/verify_submission_recovery.py --directory .local/ci/submission-recovery
+      - name: Check out pinned Adaptive-RAG source
+        uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
+        with:
+          repository: JEen-wang/Adaptive-rag
+          ref: 2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          path: .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8
+          persist-credentials: false
+      - name: Recover the unified investigation after a report-write fault
+        run: python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/investigation-recovery
+      - name: Recover interrupted evaluation and durable result consumption
+        run: python tools/verify_execution_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/execution-recovery
+      - name: Verify shared evidence protocol and independent adapters
+        run: python tools/m2_verify.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/m2
+      - name: Produce controlled failure input for durable evidence investigation
+        run: |
+          '{"reranker":"lexical-ascending"}' | Set-Content .local/ci/m2-fault.json -Encoding utf8
+          python tools/m1_pipeline.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --config .local/ci/m2-fault.json --directory .local/ci/m2-failure --event-id m2-durable-integration
+          if ($LASTEXITCODE -ne 2) { exit 1 }
+          exit 0
+      - name: Verify evidence tools inside the recovered durable workflow
+        run: python tools/m1_verify.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m2-durable
+      - name: Build frozen synthetic 36-case acceptance set
+        run: python tools/m3_build.py --directory .local/ci/m3-cases
+      - name: Verify scoring integration on all frozen cases
+        run: python tools/m3_benchmark.py --cases .local/ci/m3-cases --directory .local/ci/m3-offline
+      - name: Reject deliberately regressed diagnosis versions
+        run: python tools/m3_meta.py --cases .local/ci/m3-cases --directory .local/ci/m3-meta
+      - name: Verify five process interruptions in each recovery window
+        run: python tools/m3_recovery.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --bundle .local/ci/m2-failure --directory .local/ci/m3-recovery
+      - name: Verify r023 answer chunk and the original 65 queries
+        run: python tools/verify_r023.py --source .local/Adaptive-rag-2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8 --directory .local/ci/r023
+      - name: Preserve reports and recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-evidence-windows-py312
+          path: .local/ci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,289 @@
+{
+  "run_id": 46607845260,
+  "tested_commit": "146e5df45aec35cc494b21b73379daeec19e7d61",
+  "artifact_id": 15467670642,
+  "unit_tests": 32,
+  "verification": {
+    "adapters": [
+      "adaptive-rag",
+      "sqlite-fts5"
+    ],
+    "controlled_bundles": 5,
+    "strategy_runs": 15,
+    "purpose": "offline integration acceptance",
+    "model_quality_measured": false,
+    "api_requests": 0,
+    "results": [
+      {
+        "bundle": "sqlite-config",
+        "strategy": "rule",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "deterministic",
+          "model_requests": 0,
+          "api_requests": 0
+        }
+      },
+      {
+        "bundle": "sqlite-config",
+        "strategy": "single_prompt",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 1,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [],
+          "rejected_conclusions": [],
+          "elapsed_ms": 15,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-config",
+        "strategy": "multi_step",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 4,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [
+            "read_trace",
+            "read_changes",
+            "read_replay"
+          ],
+          "rejected_conclusions": [],
+          "elapsed_ms": 9,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-code",
+        "strategy": "rule",
+        "stage": "reranking",
+        "cause": "code_change",
+        "execution": {
+          "mode": "deterministic",
+          "model_requests": 0,
+          "api_requests": 0
+        }
+      },
+      {
+        "bundle": "sqlite-code",
+        "strategy": "single_prompt",
+        "stage": "reranking",
+        "cause": "code_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 1,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [],
+          "rejected_conclusions": [],
+          "elapsed_ms": 4,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-code",
+        "strategy": "multi_step",
+        "stage": "reranking",
+        "cause": "code_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 4,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [
+            "read_trace",
+            "read_changes",
+            "read_replay"
+          ],
+          "rejected_conclusions": [],
+          "elapsed_ms": 9,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-model",
+        "strategy": "rule",
+        "stage": "reranking",
+        "cause": "model_change",
+        "execution": {
+          "mode": "deterministic",
+          "model_requests": 0,
+          "api_requests": 0
+        }
+      },
+      {
+        "bundle": "sqlite-model",
+        "strategy": "single_prompt",
+        "stage": "reranking",
+        "cause": "model_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 1,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [],
+          "rejected_conclusions": [],
+          "elapsed_ms": 4,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-model",
+        "strategy": "multi_step",
+        "stage": "reranking",
+        "cause": "model_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 4,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [
+            "read_trace",
+            "read_changes",
+            "read_replay"
+          ],
+          "rejected_conclusions": [],
+          "elapsed_ms": 9,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-index",
+        "strategy": "rule",
+        "stage": "retrieval",
+        "cause": "index_change",
+        "execution": {
+          "mode": "deterministic",
+          "model_requests": 0,
+          "api_requests": 0
+        }
+      },
+      {
+        "bundle": "sqlite-index",
+        "strategy": "single_prompt",
+        "stage": "retrieval",
+        "cause": "index_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 1,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [],
+          "rejected_conclusions": [],
+          "elapsed_ms": 4,
+          "error": null
+        }
+      },
+      {
+        "bundle": "sqlite-index",
+        "strategy": "multi_step",
+        "stage": "retrieval",
+        "cause": "index_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 4,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [
+            "read_trace",
+            "read_changes",
+            "read_replay"
+          ],
+          "rejected_conclusions": [],
+          "elapsed_ms": 9,
+          "error": null
+        }
+      },
+      {
+        "bundle": "adaptive-config",
+        "strategy": "rule",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "deterministic",
+          "model_requests": 0,
+          "api_requests": 0
+        }
+      },
+      {
+        "bundle": "adaptive-config",
+        "strategy": "single_prompt",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 1,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [],
+          "rejected_conclusions": [],
+          "elapsed_ms": 4,
+          "error": null
+        }
+      },
+      {
+        "bundle": "adaptive-config",
+        "strategy": "multi_step",
+        "stage": "reranking",
+        "cause": "config_change",
+        "execution": {
+          "mode": "offline_integration",
+          "model_requests": 4,
+          "api_requests": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "tool_calls": [
+            "read_trace",
+            "read_changes",
+            "read_replay"
+          ],
+          "rejected_conclusions": [],
+          "elapsed_ms": 9,
+          "error": null
+        }
+      }
+    ]
+  },
+  "durable_recovery": {
+    "reports_read": 1,
+    "diagnoses": 1,
+    "accepted_jobs": 1,
+    "evaluation_attempts": 1,
+    "result_step_attempts": 2,
+    "result_checks": 1,
+    "different_event_rejected": true,
+    "api_requests": 0
+  },
+  "durable_protocol_execution": {
+    "mode": "offline_integration",
+    "model_requests": 4,
+    "api_requests": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": [
+      "read_trace",
+      "read_changes",
+      "read_replay"
+    ],
+    "rejected_conclusions": [],
+    "elapsed_ms": 20,
+    "error": null
+  }
+}

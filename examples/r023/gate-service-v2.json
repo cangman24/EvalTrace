@@ -1,0 +1,551 @@
+{
+  "origin": "observed offline API calls to frozen ClauseGuard commit",
+  "model_api_requests": 0,
+  "independent_trace_ids": 6,
+  "reports": {
+    "pass": {
+      "raw": {
+        "protocol": "clauseguard-r023-service-gate-v1",
+        "case": {
+          "id": "r023",
+          "query": "NEW10满多少能用",
+          "facts": [
+            {
+              "label": "NEW10 满 99 元减 10 元",
+              "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10(?!\\d|\\.\\d)",
+              "citations": [
+                {
+                  "title": "coupons",
+                  "section": "新客券 NEW10"
+                }
+              ]
+            }
+          ]
+        },
+        "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+        "endpoint": "POST /api/v1/chat",
+        "generation": "offline_extractive",
+        "model_api_requests": 0,
+        "origin": "observed_offline_api",
+        "verification": {
+          "scoring": {
+            "contract_sha256": "35a0005e99769664b53d0dc94d498512d9cf6e708ba427f4e39e87d4e7d22d60",
+            "scorer_sha256": "34adad53a880ae6c38d46c43d5acfdecfee8877062d0d6a8c5cf2d32f175ed25",
+            "runner_sha256": "389d8fc3cb216d0e3869bbc358ecc825b17995da37ad4d8bcac280f2643f1e5f"
+          },
+          "inputs": {
+            "policy_sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+            "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+          }
+        },
+        "setting": "THRESHOLD_ROUTE_ENABLED",
+        "verdict": "pass",
+        "stage": null,
+        "reason": "The candidate met the answer and citation requirements.",
+        "exit_code": 0,
+        "runs": {
+          "baseline": {
+            "setting": true,
+            "scenario": "known_good",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+              "citations": [
+                {
+                  "document_id": "coupons_2d68704d",
+                  "title": "coupons",
+                  "chunk_id": "coupons_2d68704d_00",
+                  "section": "新客券 NEW10"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": true,
+                  "cited": true
+                }
+              ],
+              "passed": true,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": true,
+                "citation_matches": true
+              },
+              "trace_id": "tr_9d31741374a94a98aedfeeecdef275d1"
+            }
+          },
+          "candidate": {
+            "setting": true,
+            "scenario": "known_good",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+              "citations": [
+                {
+                  "document_id": "coupons_2d68704d",
+                  "title": "coupons",
+                  "chunk_id": "coupons_2d68704d_00",
+                  "section": "新客券 NEW10"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": true,
+                  "cited": true
+                }
+              ],
+              "passed": true,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": true,
+                "citation_matches": true
+              },
+              "trace_id": "tr_a91866b6a822449888b387d45b7ad207"
+            }
+          },
+          "recovery": {
+            "setting": true,
+            "scenario": "known_good",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+              "citations": [
+                {
+                  "document_id": "coupons_2d68704d",
+                  "title": "coupons",
+                  "chunk_id": "coupons_2d68704d_00",
+                  "section": "新客券 NEW10"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": true,
+                  "cited": true
+                }
+              ],
+              "passed": true,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": true,
+                "citation_matches": true
+              },
+              "trace_id": "tr_57b544ce3ca64e579b52e0f5054a4cf4"
+            }
+          }
+        }
+      },
+      "artifact_sha256": "0386fcc2e2c1b025ff4c607a193408a5d3f79aeff65445ca6a62497870c65359",
+      "check": {
+        "verdict": "pass",
+        "exit_code": 0,
+        "source_verification": "matched_caller_references",
+        "responses": {
+          "baseline": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+            "citations": [
+              {
+                "document_id": "coupons_2d68704d",
+                "title": "coupons",
+                "chunk_id": "coupons_2d68704d_00",
+                "section": "新客券 NEW10"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": true,
+                "cited": true
+              }
+            ],
+            "passed": true,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": true,
+              "citation_matches": true
+            }
+          },
+          "candidate": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+            "citations": [
+              {
+                "document_id": "coupons_2d68704d",
+                "title": "coupons",
+                "chunk_id": "coupons_2d68704d_00",
+                "section": "新客券 NEW10"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": true,
+                "cited": true
+              }
+            ],
+            "passed": true,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": true,
+              "citation_matches": true
+            }
+          },
+          "recovery": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+            "citations": [
+              {
+                "document_id": "coupons_2d68704d",
+                "title": "coupons",
+                "chunk_id": "coupons_2d68704d_00",
+                "section": "新客券 NEW10"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": true,
+                "cited": true
+              }
+            ],
+            "passed": true,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": true,
+              "citation_matches": true
+            }
+          }
+        },
+        "artifact_sha256": "0386fcc2e2c1b025ff4c607a193408a5d3f79aeff65445ca6a62497870c65359",
+        "reason": "The candidate met the answer and citation requirements.",
+        "scoring": {
+          "contract_sha256": "35a0005e99769664b53d0dc94d498512d9cf6e708ba427f4e39e87d4e7d22d60",
+          "scorer_sha256": "34adad53a880ae6c38d46c43d5acfdecfee8877062d0d6a8c5cf2d32f175ed25",
+          "runner_sha256": "389d8fc3cb216d0e3869bbc358ecc825b17995da37ad4d8bcac280f2643f1e5f"
+        },
+        "inputs": {
+          "policy_sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+          "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+        },
+        "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+        "origin": "observed_offline_api"
+      }
+    },
+    "regression": {
+      "raw": {
+        "protocol": "clauseguard-r023-service-gate-v1",
+        "case": {
+          "id": "r023",
+          "query": "NEW10满多少能用",
+          "facts": [
+            {
+              "label": "NEW10 满 99 元减 10 元",
+              "answer_regex": "满\\s*99\\s*(?:元)?\\s*减\\s*10(?!\\d|\\.\\d)",
+              "citations": [
+                {
+                  "title": "coupons",
+                  "section": "新客券 NEW10"
+                }
+              ]
+            }
+          ]
+        },
+        "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+        "endpoint": "POST /api/v1/chat",
+        "generation": "offline_extractive",
+        "model_api_requests": 0,
+        "origin": "observed_offline_api",
+        "verification": {
+          "scoring": {
+            "contract_sha256": "35a0005e99769664b53d0dc94d498512d9cf6e708ba427f4e39e87d4e7d22d60",
+            "scorer_sha256": "34adad53a880ae6c38d46c43d5acfdecfee8877062d0d6a8c5cf2d32f175ed25",
+            "runner_sha256": "389d8fc3cb216d0e3869bbc358ecc825b17995da37ad4d8bcac280f2643f1e5f"
+          },
+          "inputs": {
+            "policy_sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+            "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+          }
+        },
+        "setting": "THRESHOLD_ROUTE_ENABLED",
+        "verdict": "regression",
+        "stage": null,
+        "reason": "The candidate failed and the known-good controls passed.",
+        "exit_code": 2,
+        "runs": {
+          "baseline": {
+            "setting": true,
+            "scenario": "known_good",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+              "citations": [
+                {
+                  "document_id": "coupons_2d68704d",
+                  "title": "coupons",
+                  "chunk_id": "coupons_2d68704d_00",
+                  "section": "新客券 NEW10"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": true,
+                  "cited": true
+                }
+              ],
+              "passed": true,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": true,
+                "citation_matches": true
+              },
+              "trace_id": "tr_8e853981f1934483b14dbf0fc5ef3950"
+            }
+          },
+          "candidate": {
+            "setting": false,
+            "scenario": "controlled_fault",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+              "citations": [
+                {
+                  "document_id": "promo_stacking_a3820716",
+                  "title": "promo_stacking",
+                  "chunk_id": "promo_stacking_a3820716_02",
+                  "section": "秒杀"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": false,
+                  "cited": false
+                }
+              ],
+              "passed": false,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": false,
+                "citation_matches": false
+              },
+              "trace_id": "tr_057e23fa37634c4cafc645b2f88508ae"
+            }
+          },
+          "recovery": {
+            "setting": true,
+            "scenario": "known_good",
+            "response": {
+              "status": 200,
+              "refused": false,
+              "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+              "citations": [
+                {
+                  "document_id": "coupons_2d68704d",
+                  "title": "coupons",
+                  "chunk_id": "coupons_2d68704d_00",
+                  "section": "新客券 NEW10"
+                }
+              ],
+              "strategy": "single",
+              "token_usage": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "facts": [
+                {
+                  "label": "NEW10 满 99 元减 10 元",
+                  "in_answer": true,
+                  "cited": true
+                }
+              ],
+              "passed": true,
+              "contract_check": {
+                "version": "r023-offline-excerpt-v2",
+                "answer_matches": true,
+                "citation_matches": true
+              },
+              "trace_id": "tr_d481d82a31ba431f97dbd96d2dc09f7c"
+            }
+          }
+        }
+      },
+      "artifact_sha256": "7b2ee57ebf842c2e5ab63a0f12cae2461a9d7a400a81830168b50a6cc585e51d",
+      "check": {
+        "verdict": "regression",
+        "exit_code": 2,
+        "source_verification": "matched_caller_references",
+        "responses": {
+          "baseline": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+            "citations": [
+              {
+                "document_id": "coupons_2d68704d",
+                "title": "coupons",
+                "chunk_id": "coupons_2d68704d_00",
+                "section": "新客券 NEW10"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": true,
+                "cited": true
+              }
+            ],
+            "passed": true,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": true,
+              "citation_matches": true
+            }
+          },
+          "candidate": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《promo_stacking》的资料节选，请核对原文：\n\n> 秒杀价商品不可用 NEW10、SHOP50。可使用包邮券 SHIP0(满 59)。",
+            "citations": [
+              {
+                "document_id": "promo_stacking_a3820716",
+                "title": "promo_stacking",
+                "chunk_id": "promo_stacking_a3820716_02",
+                "section": "秒杀"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": false,
+                "cited": false
+              }
+            ],
+            "passed": false,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": false,
+              "citation_matches": false
+            }
+          },
+          "recovery": {
+            "status": 200,
+            "refused": false,
+            "answer": "当前未配置生成模型，以下是《coupons》的资料节选，请核对原文：\n\n> 满 99 减 10,每账号限领 1 张,不与品类券叠加。不适用于定制商品。",
+            "citations": [
+              {
+                "document_id": "coupons_2d68704d",
+                "title": "coupons",
+                "chunk_id": "coupons_2d68704d_00",
+                "section": "新客券 NEW10"
+              }
+            ],
+            "strategy": "single",
+            "token_usage": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "facts": [
+              {
+                "label": "NEW10 满 99 元减 10 元",
+                "in_answer": true,
+                "cited": true
+              }
+            ],
+            "passed": true,
+            "contract_check": {
+              "version": "r023-offline-excerpt-v2",
+              "answer_matches": true,
+              "citation_matches": true
+            }
+          }
+        },
+        "artifact_sha256": "7b2ee57ebf842c2e5ab63a0f12cae2461a9d7a400a81830168b50a6cc585e51d",
+        "reason": "The candidate failed and the known-good controls passed.",
+        "scoring": {
+          "contract_sha256": "35a0005e99769664b53d0dc94d498512d9cf6e708ba427f4e39e87d4e7d22d60",
+          "scorer_sha256": "34adad53a880ae6c38d46c43d5acfdecfee8877062d0d6a8c5cf2d32f175ed25",
+          "runner_sha256": "389d8fc3cb216d0e3869bbc358ecc825b17995da37ad4d8bcac280f2643f1e5f"
+        },
+        "inputs": {
+          "policy_sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+          "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+        },
+        "clauseguard_commit": "2a82d1405745bd905a368d155f2918a26d8c7616",
+        "origin": "observed_offline_api"
+      }
+    }
+  }
+}

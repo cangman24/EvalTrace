@@ -1,0 +1,62 @@
+{
+  "baseline_run": 46604482309,
+  "failure_run": 46604725157,
+  "fixed_run": 46605169676,
+  "baseline_commit": "a7f8b09ac89993052de75c729aa29030cc2444fb",
+  "failure_commit": "ef2685412ee88f57043e8415c2a08309fecb9533",
+  "fixed_commit": "5050e09d5f0d7e59dbb4626021704936a8edfcad",
+  "failure": {
+    "run_id": 46604725157,
+    "tested_commit": "ef2685412ee88f57043e8415c2a08309fecb9533",
+    "investigation_id": "357bc0c1022c62e6d76eca6969e303442ee89500cd33fec166154f1c37dc061e",
+    "event": {
+      "event_id": "46604725157",
+      "case_id": "r002",
+      "comparison_mode": "lexical-ascending",
+      "repository": "cangman24/EvalTrace",
+      "run_id": "46604725157",
+      "commit": "ef2685412ee88f57043e8415c2a08309fecb9533",
+      "source_sha256": "bfe10c6e28314818760760db945089bea6c8b43c33176bd4aaaa44c3e2998873",
+      "config_sha256": "c383d994cdacb77163d6951c23dcd778b1b51db3068c32412452a2aed0d2eade",
+      "controlled_fault": true,
+      "baseline_sha256": "e376358ab10c444ffd57be90f8628722e2139a512e9cba0ba4a77f95364a7961",
+      "candidate_sha256": "84ee890a95e542727d014e02708e0a26c356609cd00b29bb200d2e545ac34158",
+      "hit_at_1": {
+        "baseline": true,
+        "candidate": false
+      },
+      "regression": true
+    },
+    "verdict": "reproduced_under_tested_change",
+    "verification": {
+      "reports_read": 1,
+      "diagnoses": 1,
+      "accepted_jobs": 1,
+      "evaluation_attempts": 1,
+      "result_step_attempts": 2,
+      "result_checks": 1,
+      "different_event_rejected": true,
+      "api_requests": 0
+    },
+    "artifact_id": 15465187913
+  },
+  "fixed": {
+    "event_id": "46605169676",
+    "case_id": "r002",
+    "comparison_mode": "lexical",
+    "repository": "cangman24/EvalTrace",
+    "run_id": "46605169676",
+    "commit": "5050e09d5f0d7e59dbb4626021704936a8edfcad",
+    "source_sha256": "bfe10c6e28314818760760db945089bea6c8b43c33176bd4aaaa44c3e2998873",
+    "config_sha256": "b908ee2c1dea250a198d221c955cdf79e9a00a8d941f405d0d5f22450fa56c77",
+    "controlled_fault": false,
+    "baseline_sha256": "03ed67e8537a9a706972e03bb44ce1c51f4f696cac1bd73d825822b58150893a",
+    "candidate_sha256": "3c7f179c0422791b20468d5455f56058353bfbca26f1ba45e7206fb072003b90",
+    "hit_at_1": {
+      "baseline": true,
+      "candidate": true
+    },
+    "regression": false
+  },
+  "model_api_requests": 0
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "offline_integration",
+  "dataset_type": "frozen synthetic controlled-change acceptance",
+  "top3": null,
+  "strategies": {
+    "rule": {
+      "correct": 36,
+      "denominator": 36,
+      "completed": 36,
+      "failed": 0,
+      "not_run": 0,
+      "preflight_cases": 0,
+      "model_cases": 0,
+      "p50_ms": 0.0,
+      "model_requests": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "accepted_causal_claims": 22,
+      "evidence_supported": 22
+    },
+    "single_prompt": {
+      "correct": 36,
+      "denominator": 36,
+      "completed": 36,
+      "failed": 0,
+      "not_run": 0,
+      "preflight_cases": 10,
+      "model_cases": 26,
+      "p50_ms": 5.0,
+      "model_requests": 26,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "accepted_causal_claims": 22,
+      "evidence_supported": 22
+    },
+    "multi_step": {
+      "correct": 36,
+      "denominator": 36,
+      "completed": 36,
+      "failed": 0,
+      "not_run": 0,
+      "preflight_cases": 10,
+      "model_cases": 26,
+      "p50_ms": 13.0,
+      "model_requests": 104,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "accepted_causal_claims": 22,
+      "evidence_supported": 22
+    }
+  },
+  "protocol_digest": "32879afbaef2a95dd595b986477042a19a74f2543d34a95ef6f9e4e2385f839d"
+}
