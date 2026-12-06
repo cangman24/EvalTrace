@@ -2,6 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
+from evaltrace import __version__
 from evaltrace.batch import compare_runs
 from evaltrace.report import render_markdown
 
@@ -50,6 +51,7 @@ def compare(baseline, candidate):
 
 def main():
     parser = argparse.ArgumentParser(description="Compare one retrieval trace pair.")
+    parser.add_argument("--version", action="version", version=f"EvalTrace {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     command = commands.add_parser("compare")
     command.add_argument("--baseline", type=Path, required=True)
