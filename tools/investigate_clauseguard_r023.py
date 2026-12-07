@@ -28,7 +28,7 @@ def read_gate(path, expected_sha256, revision):
         raise ValueError("Expected the controlled rollback of the threshold setting")
     baseline, candidate, recovery = (runs[name]["response"] for name in RUN_NAMES)
     for response in (baseline, candidate, recovery):
-        checked = score(SimpleNamespace(status_code=response["status"], json=lambda: response), CASE)
+        checked = score(SimpleNamespace(status_code=response["status"], json=lambda response=response: response), CASE)
         if checked["passed"] is not response["passed"]:
             raise ValueError("Saved score differs from the current answer contract")
     verdict, _, exit_code = gate_outcome(baseline, candidate, recovery)

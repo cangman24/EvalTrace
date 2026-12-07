@@ -422,3 +422,12 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] `python -m evaltrace --version` 输出 EvalTrace 0.1.0。版本说明固定各入口、依赖、退出状态与实验边界。
 - [x] 本地 51 项测试通过，5 份新增或调整文档的 75 个相对链接目标存在。
 发布顺序为 PR 接入 main、主分支验收、建立 v0.1.0 标签。对应提交与实际状态以 GitHub PR、Actions 和标签记录为准。
+## 当前差旅应用 PR 接入准备
+
+2026-12-07 核对 ClauseGuard 主分支为 77e4cf4，工作树干净。采用已有 t006 住宿额度案例。
+
+- [x] 真实认证本地接口得到可申请 1000 元、自付 200 元及 HOT-001、HOT-002 同版本引用。保留原始响应。
+- [x] 复用 PR 比较与独立复跑核心，导出当前差旅接口的独立评分器。增加候选工作树检查、执行异常报告及评分器身份绑定。
+- [x] EvalTrace 53 项单测通过；ClauseGuard 全仓 Ruff 格式与检查通过，相关差旅接口及独立评分器 18 项测试通过。
+
+远端接入、普通 PR 的三组对照与实际运行证据在完成后归档。
