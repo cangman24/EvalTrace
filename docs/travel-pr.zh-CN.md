@@ -16,4 +16,18 @@ python tools/export_clauseguard_pr_gate.py --case travel-hotel --output .local/e
 
 首次安装 PR 的基线还没有脚本，工作流会标记安装阶段并跳过比较。接线进入 main 后，用普通 main PR 验证正常、受控退化及修复三条路径，安装阶段不计入有效门禁验收。
 
-实际运行记录后续归档于 examples/travel-t006，并关联 GitHub 的具体 PR 和提交。已有本地观测来自 ClauseGuard 77e4cf4199b20ef8db3915922ab81ba27f420993。
+## 普通 PR 实际验收
+
+安装通过 [ClauseGuard PR #3](https://github.com/cangman24/ClauseGuard/pull/3) 合入 main，提交为 68e5277。普通 main 草稿 PR #4 在同一政策和依赖下完成三次对照。
+
+| 候选版本 | 门禁结果 | 独立调查 |
+| --- | --- | --- |
+| 6ee7144 正常文档变更 | 通过，退出 0 | 跳过 |
+| 14c6b2a 受控改为按实际支出全额计算 | 退化，退出 2 | 成功复现两端同样的答复差异 |
+| 8e59972 回退受控改动 | 通过，退出 0 | 跳过 |
+
+调查使用四个独立 trace ID，包括门禁两次调用和复跑两次调用。三组门禁及复跑共核对八个不同 trace ID，政策树、依赖锁和执行脚本摘要一致。修复版本的双 Python 与 PostgreSQL 常规 CI 全部通过。草稿 PR 在完成后关闭，受控错误未进入 main。
+
+该实验支持所测试代码改动下的业务结果退化与恢复，未从接口答复推断检索或生成根因，stage 保持 null。模型 API 请求为 0。 [运行、提交和摘要清单](../examples/travel-t006/verification.json) · [红灯原始响应](../examples/travel-t006/red-gate.json) · [独立复跑](../examples/travel-t006/red-investigation.json) · [修复响应](../examples/travel-t006/repair-gate.json)
+
+已有本地初始观测来自 ClauseGuard 77e4cf4199b20ef8db3915922ab81ba27f420993。重跑 hosted 产物的核对需使用同一基线提交中的格式化脚本，以匹配报告的执行脚本身份。

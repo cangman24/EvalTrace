@@ -1,0 +1,119 @@
+{
+  "case": {
+    "id": "t006",
+    "query": "去上海住了两晚，每晚600元，没有超标审批，可以报销多少？",
+    "policy_path": "data/policies/travel",
+    "threshold_route_enabled": false,
+    "policy_version": "2026-12-v1",
+    "answer": "按所给住宿金额测算：上海入住2晚，实际住宿总额1200元。标准为每人每晚500元，2晚合计上限1000元（HOT-001）。按已提供的超标审批情况，可申请1000元，自付200元（HOT-002）。这只是住宿额度计算，最终仍需核验有效票据和审核结果，不代表审批已通过或已支付。",
+    "citations": [
+      {
+        "document_id": "travel_accommodation_8bc7694e",
+        "title": "差旅住宿报销政策",
+        "chunk_id": "travel_accommodation_8bc7694e_HOT-001_2026-12-v1_00",
+        "section": "HOT-001 住宿标准",
+        "clause_id": "HOT-001",
+        "policy_version": "2026-12-v1"
+      },
+      {
+        "document_id": "travel_accommodation_8bc7694e",
+        "title": "差旅住宿报销政策",
+        "chunk_id": "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+        "section": "HOT-002 超标住宿",
+        "clause_id": "HOT-002",
+        "policy_version": "2026-12-v1"
+      }
+    ]
+  },
+  "revisions": {
+    "baseline": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+    "candidate": "14c6b2aaffad7461868efa91ac2a2a50588f7f1c"
+  },
+  "threshold_route_enabled": false,
+  "runner_sha256": "d8bbfd31506f8fa6f1694b6e341d9e9e87f4385a59045974afea843d05366e11",
+  "model_api_requests": 0,
+  "stage": null,
+  "verdict": "regression",
+  "exit_code": 2,
+  "input_blobs": {
+    "baseline": {
+      "knowledge_tree": "cd3048dab13ce4addde00146c011bb2ded5eaf73",
+      "dependency_lock": "049b22d65c032fc2ee235e3d69d583735faed607"
+    },
+    "candidate": {
+      "knowledge_tree": "cd3048dab13ce4addde00146c011bb2ded5eaf73",
+      "dependency_lock": "049b22d65c032fc2ee235e3d69d583735faed607"
+    }
+  },
+  "responses": {
+    "baseline": {
+      "status": 200,
+      "answer": "按所给住宿金额测算：上海入住2晚，实际住宿总额1200元。标准为每人每晚500元，2晚合计上限1000元（HOT-001）。按已提供的超标审批情况，可申请1000元，自付200元（HOT-002）。这只是住宿额度计算，最终仍需核验有效票据和审核结果，不代表审批已通过或已支付。",
+      "citations": [
+        {
+          "document_id": "travel_accommodation_8bc7694e",
+          "title": "差旅住宿报销政策",
+          "chunk_id": "travel_accommodation_8bc7694e_HOT-001_2026-12-v1_00",
+          "section": "HOT-001 住宿标准",
+          "clause_id": "HOT-001",
+          "policy_version": "2026-12-v1"
+        },
+        {
+          "document_id": "travel_accommodation_8bc7694e",
+          "title": "差旅住宿报销政策",
+          "chunk_id": "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "section": "HOT-002 超标住宿",
+          "clause_id": "HOT-002",
+          "policy_version": "2026-12-v1"
+        }
+      ],
+      "refused": false,
+      "strategy": "multi",
+      "facts": {
+        "complete_answer": true,
+        "exact_citations": true,
+        "no_proposal": true,
+        "no_error": true
+      },
+      "passed": true,
+      "trace_id": "tr_419675a91bc045dbaef9f8566f6de0eb"
+    },
+    "candidate": {
+      "status": 200,
+      "answer": "按所给住宿金额测算：上海入住2晚，实际住宿总额1200元。标准为每人每晚500元，2晚合计上限1000元（HOT-001）。按已提供的超标审批情况，可申请1200元，自付0元（HOT-002）。这只是住宿额度计算，最终仍需核验有效票据和审核结果，不代表审批已通过或已支付。",
+      "citations": [
+        {
+          "document_id": "travel_accommodation_8bc7694e",
+          "title": "差旅住宿报销政策",
+          "chunk_id": "travel_accommodation_8bc7694e_HOT-001_2026-12-v1_00",
+          "section": "HOT-001 住宿标准",
+          "clause_id": "HOT-001",
+          "policy_version": "2026-12-v1"
+        },
+        {
+          "document_id": "travel_accommodation_8bc7694e",
+          "title": "差旅住宿报销政策",
+          "chunk_id": "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "section": "HOT-002 超标住宿",
+          "clause_id": "HOT-002",
+          "policy_version": "2026-12-v1"
+        }
+      ],
+      "refused": false,
+      "strategy": "multi",
+      "facts": {
+        "complete_answer": false,
+        "exact_citations": true,
+        "no_proposal": true,
+        "no_error": true
+      },
+      "passed": false,
+      "trace_id": "tr_6c01adbf712c4fae9ad9b6fd5ceeddb5"
+    }
+  },
+  "reason": "The baseline passed and the candidate failed the answer contract.",
+  "pull_request": {
+    "repository": "cangman24/ClauseGuard",
+    "number": 4
+  }
+}
