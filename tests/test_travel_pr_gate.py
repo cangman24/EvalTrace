@@ -16,6 +16,13 @@ from travel_hotel_case import CASE, score
 
 
 class TravelGateTests(unittest.TestCase):
+    def test_archived_investigation_binds_the_original_gate_bytes(self):
+        evidence = ROOT / "examples/travel-t006"
+        raw = (evidence / "red-gate.json").read_bytes()
+        investigation = json.loads((evidence / "red-investigation.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), investigation["gate_report_sha256"])
+        self.assertEqual(json.loads(raw)["revisions"], investigation["replay"]["revisions"])
+
     def response(self):
         return {"answer": CASE["answer"], "citations": copy.deepcopy(CASE["citations"]),
                 "refused": False, "strategy": "multi", "pending_action": None, "error_code": None}

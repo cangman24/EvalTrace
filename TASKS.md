@@ -433,4 +433,5 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] EvalTrace 实现 49ce9c1 的托管离线 CI 通过。ClauseGuard 安装 PR #3 已合并到 main 的 68e5277，双 Python 与 PostgreSQL CI 通过。
 - [x] 普通 main 草稿 PR #4 完成正常、受控金额错误、恢复三组验收，门禁退出依次为 0、2、0。只有受控退化触发独立复跑，结果为 reproduced_under_tested_change。
 - [x] 下载三份门禁和一份调查的原始产物并核对 ZIP 摘要、报告关联、源码提交、政策/依赖/执行脚本身份及八个独立 trace ID。JSON 长期归档到 examples/travel-t006。
+- [x] 新归档 JSON 固定原始字节，避免 Windows Git 换行转换破坏调查中的报告摘要关联；新增归档摘要回归测试。最终 54 项本地单测全部通过。
 - [x] 修复版本的普通 CI 全部通过，草稿 PR 已关闭，主分支只包含接线。模型 API 请求为 0，stage 仍为 null。 [验收说明](docs/travel-pr.zh-CN.md)
