@@ -1,4 +1,4 @@
-"""Compare a ClauseGuard PR against the baseline with the same r023 contract."""
+"""Compare ClauseGuard revisions against a frozen offline business contract."""
 
 import argparse
 import hashlib
@@ -23,17 +23,19 @@ def git(source, *args):
 
 def probe(source, output):
     sys.path.insert(0, str(source))
-    result = evaluate(source, [CASE], True, include_trace=True)[CASE["id"]]
+    result = evaluate(source, [CASE], CASE.get("threshold_route_enabled", True), include_trace=True)[CASE["id"]]
     output.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def compare(baseline, candidate):
     roots = {"baseline": baseline, "candidate": candidate}
     revisions = {name: git(path, "rev-parse", "HEAD") for name, path in roots.items()}
-    report = {"case": CASE, "revisions": revisions, "threshold_route_enabled": True,
+    report = {"case": CASE, "revisions": revisions,
+              "threshold_route_enabled": CASE.get("threshold_route_enabled", True),
+              "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "model_api_requests": 0, "stage": None, "verdict": "incomplete", "exit_code": 1}
     inputs = {
-        name: git(path, "rev-parse", "HEAD:knowledge", "HEAD:uv.lock").splitlines()
+        name: git(path, "rev-parse", "HEAD:" + CASE.get("policy_path", "knowledge"), "HEAD:uv.lock").splitlines()
         for name, path in roots.items()
     }
     report["input_blobs"] = {
@@ -44,11 +46,11 @@ def compare(baseline, candidate):
         report["reason"] = "Knowledge or dependency lock changed between snapshots."
         return report
     for path in roots.values():
-        if subprocess.run(["git", "-C", str(path), "diff", "--quiet", "HEAD", "--"]).returncode:
-            raise ValueError(f"Tracked files differ from the selected commit: {path}")
+        if git(path, "status", "--porcelain", "--untracked-files=normal"):
+            raise ValueError(f"Files differ from the selected commit: {path}")
 
     responses = {}
-    with tempfile.TemporaryDirectory(prefix="evaltrace-r023-pr-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="evaltrace-pr-") as temporary:
         directory = Path(temporary)
         for name, path in roots.items():
             runtime = directory / name
@@ -65,10 +67,10 @@ def compare(baseline, candidate):
            for item in responses.values()):
         report["reason"] = "An endpoint response was incomplete."
     elif not responses["baseline"]["passed"]:
-        report["reason"] = "The baseline failed the r023 answer or citation contract."
+        report["reason"] = "The baseline failed the answer or citation contract."
     elif not responses["candidate"]["passed"]:
         report.update(verdict="regression", exit_code=2,
-                      reason="The baseline passed and the candidate failed the r023 contract.")
+                      reason="The baseline passed and the candidate failed the answer contract.")
     else:
         report.update(verdict="pass", exit_code=0,
                       reason="Both revisions satisfy the answer and citation contract.")
@@ -82,15 +84,18 @@ def read_regression(gate, digest, pull_request, revisions):
     report = json.loads(raw)
     if (report["pull_request"], report["revisions"], report["case"]) != (pull_request, revisions, CASE):
         raise ValueError("Gate report refers to a different pull request, commit, or case")
+    runner_digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if ("runner_sha256" in report or CASE.get("policy_path")) and report.get("runner_sha256") != runner_digest:
+        raise ValueError("Gate report belongs to a different runner")
 
     responses = report["responses"]
     from types import SimpleNamespace
     for response in responses.values():
-        checked = score(SimpleNamespace(status_code=response["status"], json=lambda: response), CASE)
+        checked = score(SimpleNamespace(status_code=response["status"], json=lambda response=response: response), CASE)
         if checked["passed"] is not response["passed"]:
             raise ValueError("Gate evidence does not show a confirmed business regression under the current contract")
     if (report["verdict"], report["exit_code"], report["threshold_route_enabled"]) != (
-        "regression", 2, True,
+        "regression", 2, CASE.get("threshold_route_enabled", True),
     ) or [responses[name]["passed"] for name in REVISIONS] != [True, False] or any(
         row["status"] != 200 or not row["trace_id"] or not isinstance(row["refused"], bool)
         for row in (responses[name] for name in REVISIONS)
@@ -165,17 +170,21 @@ def main():
         parser.error("Supply --repository and --pr-number together")
     baseline, candidate = args.baseline.resolve(), args.candidate.resolve()
     pull_request = {"repository": args.repository, "number": args.pr_number}
-    if args.command == "investigate":
-        report = investigate(args.gate, args.sha256, pull_request, baseline, candidate)
-    else:
-        report = compare(baseline, candidate)
-        if args.repository:
-            report["pull_request"] = pull_request
+    try:
+        if args.command == "investigate":
+            report = investigate(args.gate, args.sha256, pull_request, baseline, candidate)
+        else:
+            report = compare(baseline, candidate)
+            if args.repository:
+                report["pull_request"] = pull_request
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as error:
+        report = {"case": CASE, "pull_request": pull_request, "verdict": "incomplete",
+                  "reason": type(error).__name__ + ": " + str(error), "exit_code": 1, "stage": None}
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
-    print(f"r023: {report['verdict']}. {report['reason']}")
+    print(f"{CASE['id']}: {report['verdict']}. {report['reason']}")
     print(f"Report: {output}")
     raise SystemExit(report["exit_code"])
 

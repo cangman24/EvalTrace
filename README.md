@@ -21,6 +21,7 @@ This command replays archived material. Rerunning the actual ClauseGuard endpoin
 
 | Capability | Evidence |
 | --- | --- |
+| Check current ClauseGuard travel answers on ordinary PRs and independently replay failures | [t006 integration, regression and repair evidence](docs/travel-pr.zh-CN.md) |
 | Check complete r023 offline answers, specific citations and run identity | [Negative controls](examples/r023/gate-acceptance.json) and [six actual API requests](examples/r023/gate-service-v2.json) |
 | Align retrieval runs, check comparability and ordered candidates, retain an unresolved stage | [Case report](examples/diagnosis15/report.md) and [evidence protocol](docs/m2.zh-CN.md) |
 | Recover durable investigations after lost receipts, interrupted computation and repeated result reads | [Fifteen trials](examples/m3/results/recovery15.json), with 15 jobs, 20 computation attempts and 15 successful results |

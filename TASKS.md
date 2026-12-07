@@ -422,3 +422,16 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] `python -m evaltrace --version` 输出 EvalTrace 0.1.0。版本说明固定各入口、依赖、退出状态与实验边界。
 - [x] 本地 51 项测试通过，5 份新增或调整文档的 75 个相对链接目标存在。
 发布顺序为 PR 接入 main、主分支验收、建立 v0.1.0 标签。对应提交与实际状态以 GitHub PR、Actions 和标签记录为准。
+## 当前差旅应用 PR 接入准备
+
+2026-12-07 核对 ClauseGuard 主分支为 77e4cf4，工作树干净。采用已有 t006 住宿额度案例。
+
+- [x] 真实认证本地接口得到可申请 1000 元、自付 200 元及 HOT-001、HOT-002 同版本引用。保留原始响应。
+- [x] 复用 PR 比较与独立复跑核心，导出当前差旅接口的独立评分器。增加候选工作树检查、执行异常报告及评分器身份绑定。
+- [x] EvalTrace 53 项单测通过；ClauseGuard 全仓 Ruff 格式与检查通过，相关差旅接口及独立评分器 18 项测试通过。
+
+- [x] EvalTrace 实现 49ce9c1 的托管离线 CI 通过。ClauseGuard 安装 PR #3 已合并到 main 的 68e5277，双 Python 与 PostgreSQL CI 通过。
+- [x] 普通 main 草稿 PR #4 完成正常、受控金额错误、恢复三组验收，门禁退出依次为 0、2、0。只有受控退化触发独立复跑，结果为 reproduced_under_tested_change。
+- [x] 下载三份门禁和一份调查的原始产物并核对 ZIP 摘要、报告关联、源码提交、政策/依赖/执行脚本身份及八个独立 trace ID。JSON 长期归档到 examples/travel-t006。
+- [x] 新归档 JSON 固定原始字节，避免 Windows Git 换行转换破坏调查中的报告摘要关联；新增归档摘要回归测试。最终 54 项本地单测全部通过。
+- [x] 修复版本的普通 CI 全部通过，草稿 PR 已关闭，主分支只包含接线。模型 API 请求为 0，stage 仍为 null。 [验收说明](docs/travel-pr.zh-CN.md)

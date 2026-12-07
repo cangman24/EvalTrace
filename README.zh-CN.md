@@ -21,6 +21,7 @@ python tools/verify_business_gate.py --directory .local/business-gate-demo
 
 | 能力 | 证据 |
 | --- | --- |
+| 当前 ClauseGuard 普通 PR 的差旅回答检查与失败独立复跑 | [t006 接入、红灯与修复验收](docs/travel-pr.zh-CN.md) |
 | r023 离线业务门禁核对完整答复、具体引用和运行身份 | [评分反例](examples/r023/gate-acceptance.json)及[六次实际接口请求](examples/r023/gate-service-v2.json) |
 | 对齐两次检索运行，检查可比性和有序候选，保留阶段未定 | [逐案报告](examples/diagnosis15/report.md)及[证据协议](docs/m2.zh-CN.md) |
 | 持久调查处理丢失回执、计算中断和结果重复读取 | [15 次实验记录](examples/m3/results/recovery15.json)，15 个任务、20 次计算尝试、15 份成功结果 |

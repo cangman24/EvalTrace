@@ -1,0 +1,53 @@
+{
+  "case_id": "t006",
+  "dataset_role": "observed development regression",
+  "contract_source": "49ce9c1534464ce36b03c8449395e5161c217bbd",
+  "installed_clauseguard_commit": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+  "installation_pr": "https://github.com/cangman24/ClauseGuard/pull/3",
+  "verification_pr": "https://github.com/cangman24/ClauseGuard/pull/4",
+  "stage": null,
+  "scenarios": [
+    {
+      "name": "normal",
+      "revisions": {
+        "baseline": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+        "candidate": "6ee7144bae6b2311b8db9ca32b1ad22779d7b859"
+      },
+      "workflow_url": "https://github.com/cangman24/ClauseGuard/actions/runs/47729160971",
+      "verdict": "pass",
+      "exit_code": 0,
+      "investigation": "skipped",
+      "artifact_sha256": "dee37efd1aba3438ba971826f3c3a856535a11720b5fe37ab994c66de9bbfc35"
+    },
+    {
+      "name": "controlled_regression",
+      "revisions": {
+        "baseline": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+        "candidate": "14c6b2aaffad7461868efa91ac2a2a50588f7f1c"
+      },
+      "workflow_url": "https://github.com/cangman24/ClauseGuard/actions/runs/47729361634",
+      "verdict": "regression",
+      "exit_code": 2,
+      "investigation": "reproduced_under_tested_change",
+      "artifact_sha256": "70ed6b79e87d34b55b13367dcfbe0698848b4d82671d851b1baec18d51d5dcea"
+    },
+    {
+      "name": "repaired",
+      "revisions": {
+        "baseline": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+        "candidate": "8e5997276a324befe52cc65dcc957563183d52ae"
+      },
+      "workflow_url": "https://github.com/cangman24/ClauseGuard/actions/runs/47729515490",
+      "verdict": "pass",
+      "exit_code": 0,
+      "investigation": "skipped",
+      "artifact_sha256": "cdafd78e843f09f09068e8e42f888da7944bb3cf64127fb0e3e3edc860a32b57"
+    }
+  ],
+  "controlled_change": "payable=min(actual,effective_limit) replaced with payable=actual, then reverted",
+  "independent_trace_ids": 8,
+  "model_api_requests": 0,
+  "policy_and_dependencies_match": true,
+  "runner_sha256": "d8bbfd31506f8fa6f1694b6e341d9e9e87f4385a59045974afea843d05366e11",
+  "replay_responses_match_gate": true
+}
