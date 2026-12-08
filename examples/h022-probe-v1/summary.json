@@ -1,0 +1,81 @@
+{
+  "protocol": "h022-probe-v1",
+  "freeze_commit": "a470ad8e7a7743c99b3c018d41dd83ade10fa757",
+  "suite_sha256": "361777fd4f6f82371450c2a9e38c178188052dc49342382362e32ba614920e10",
+  "groups": {
+    "payment_trigger": {
+      "total": 4,
+      "baseline_passed": 2,
+      "candidate_passed": 4
+    },
+    "payment_vocabulary_gap": {
+      "total": 4,
+      "baseline_passed": 1,
+      "candidate_passed": 1
+    },
+    "neighbor_trigger": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 3
+    },
+    "neighbor_untouched": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    }
+  },
+  "gains": [
+    "p01",
+    "p02"
+  ],
+  "regressions": [
+    "n03"
+  ],
+  "remaining_failures": [
+    "p05",
+    "p06",
+    "p07",
+    "n03"
+  ],
+  "neighbor_search_text_changed": [
+    "n01",
+    "n02",
+    "n03",
+    "n04"
+  ],
+  "status": "completed",
+  "decision": "stop_and_review",
+  "verification": {
+    "case_attempts": 32,
+    "api_post_attempts": 32,
+    "completed_api_responses": 32,
+    "independent_trace_ids": 32,
+    "execution_errors": 0,
+    "retries": 0,
+    "model_api_requests": 0,
+    "human_efficiency_measured": false
+  },
+  "limitations": [
+    "Same coding assistant, after observing the h022 repair. Frozen before these queries were run; not external independent data.",
+    "Offline answer must contain the required policy excerpt and cite the exact indexed document, chunk, clause and version. This is not general semantic accuracy.",
+    "Identical offline settings; no general model or human efficiency claims."
+  ],
+  "novelty_reference": {
+    "files_scanned": 115,
+    "normalized_question_collisions": []
+  },
+  "artifacts": {
+    "baseline": {
+      "file": "baseline.json",
+      "sha256": "cfef39e5e44f1b2790472973776a7f300bb0b5c3224deb4e2351d88896900fdf",
+      "source_commit": "68e52777a90b71b901fa7ed70f9758b8331e5ae5"
+    },
+    "candidate": {
+      "file": "candidate.json",
+      "sha256": "b5cfe467baedf5a56222179aa8964b0c7ff3e569d9a376c1b2fb2272f1ac1e81",
+      "source_commit": "1d978a6ee9a557aad73360a53c42a0abf7b37be5"
+    }
+  },
+  "runner_sha256": "f308b12d90db3db1f3d8fc6b34aac97fea6e766fef01beca3e5f2955af36e046",
+  "observer_sha256": "8242b1d2c682e143ac2358fb238395d898648941e8777426e36a8326782c690d"
+}
