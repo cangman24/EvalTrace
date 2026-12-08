@@ -1,0 +1,223 @@
+{
+  "kind": "post-hoc read-only follow-up; excluded from the frozen 32-call result",
+  "source_commit": "1d978a6ee9a557aad73360a53c42a0abf7b37be5",
+  "case_id": "n03",
+  "suite_sha256": "361777fd4f6f82371450c2a9e38c178188052dc49342382362e32ba614920e10",
+  "inspector_sha256": "8c25defc4cd23d7d1875637de698398e7c91529502242368445222a69da891a2",
+  "inputs": {
+    "policy_files": {
+      "travel_accommodation.md": "5dff228f5bf266ce335981f4663bbbe34daf8d5351cbc950dda76df1d31f23ef",
+      "travel_deadlines.md": "3841eae41472dd298a5696f5daee48f3b2074ae2be34e480d6d73161a078206d",
+      "travel_exceptions.md": "5c16eaedbab30d7e390ccd1155dcd8eb3d748bb8d07183181ac265350c1424f0",
+      "travel_invoices.md": "0042cbd2b05e2b423d3f77f826da9fbca264925db4bb6321db9762239ba215e8",
+      "travel_transport.md": "d580f1a54796137b68d0594a4bc65637a7de0d7230a46b825fcee63e8141c550"
+    },
+    "dependency_lock_sha256": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c"
+  },
+  "expansion": [
+    {
+      "input": [
+        "EXC-003",
+        "TRN-002",
+        "TIM-003",
+        "TIM-002",
+        "INV-003"
+      ],
+      "output": [
+        "EXC-003",
+        "TRN-002",
+        "INV-001",
+        "TIM-003",
+        "TIM-001",
+        "EXC-002"
+      ],
+      "limit": 6,
+      "max_depth": 2
+    }
+  ],
+  "generation_input": [
+    [
+      "EXC-003",
+      "TRN-002",
+      "INV-001",
+      "TIM-003",
+      "TIM-001",
+      "EXC-002"
+    ]
+  ],
+  "observation": {
+    "addition": "",
+    "response": {
+      "status": 200,
+      "body": {
+        "answer": "当前未配置生成模型，以下是相关条款摘录，请结合适用条件核对：\n\n【EXC-003】\n> 条款版本:2026-12-v1。缺少城市、交通席别、金额、返程日期、票据状态或审批情况等影响判断的信息时,应先询问相关缺项。查询、保存草稿、提交申请和审批通过为不同状态;只有审批通过后才能进入支付流程。\n\n【TRN-002】\n> 条款版本:2026-12-v1。符合标准的交通费按实际支付金额报销,无统一固定金额上限。提交订单、支付证明和有效票据;电子票据要求见 INV-001。\n\n【INV-001】\n> 条款版本:2026-12-v1。电子发票和电子行程单需可核验,购方为演示公司 ClauseGuard Demo;票据号码、金额和交易应一致。不得重复报销同一张票据。\n\n【TIM-003】\n> 条款版本:2026-12-v1。仅因开票方延迟出票,且在 TIM-001 期限内通过系统正式登记了缺票报备的,可在原截止日期之后 10 个自然日内补齐票据并提交。草稿不是缺票报备;宽限期结束后仍未补齐的,走 EXC-002。\n\n【TIM-001】\n> 条款版本:2026-12-v1。应在实际返程日期之后 30 个自然日内正式提交报销申请。返程次日为第 1 天,第 30 天仍可提交,第 31 天起视为逾期。草稿不计为正式提交;票据日期不影响期限起点。\n\n【EXC-002】\n> 条款版本:2026-12-v1。逾期或补票宽限结束后仍缺票的,可提交人工复核申请,附行程、实际返程日期、逾期原因和已有交易材料。复核可先受理,最终报销仍需满足有效票据要求或取得财务明确的替代凭证批准;不得承诺必然报销。",
+        "session_id": "sess_6cdeb57d080248969354cd02b4c39b50",
+        "trace_id": "tr_d0a6349b3d86431e8ebff73f2e52dd5e",
+        "intent": "faq_policy",
+        "complexity": "single_hop",
+        "strategy": "single",
+        "citations": [
+          {
+            "document_id": "travel_exceptions_a484070e",
+            "title": "差旅例外与人工复核政策",
+            "chunk_id": "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+            "section": "EXC-003 材料补充与状态",
+            "clause_id": "EXC-003",
+            "policy_version": "2026-12-v1"
+          },
+          {
+            "document_id": "travel_transport_de27220e",
+            "title": "差旅交通报销政策",
+            "chunk_id": "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+            "section": "TRN-002 实际金额与材料",
+            "clause_id": "TRN-002",
+            "policy_version": "2026-12-v1"
+          },
+          {
+            "document_id": "travel_invoices_591b731a",
+            "title": "差旅票据与凭证政策",
+            "chunk_id": "travel_invoices_591b731a_INV-001_2026-12-v1_00",
+            "section": "INV-001 有效电子票据",
+            "clause_id": "INV-001",
+            "policy_version": "2026-12-v1"
+          },
+          {
+            "document_id": "travel_deadlines_a4e7bd44",
+            "title": "差旅报销提交时限政策",
+            "chunk_id": "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+            "section": "TIM-003 按期报备后的补票",
+            "clause_id": "TIM-003",
+            "policy_version": "2026-12-v1"
+          },
+          {
+            "document_id": "travel_deadlines_a4e7bd44",
+            "title": "差旅报销提交时限政策",
+            "chunk_id": "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00",
+            "section": "TIM-001 普通提交期限",
+            "clause_id": "TIM-001",
+            "policy_version": "2026-12-v1"
+          },
+          {
+            "document_id": "travel_exceptions_a484070e",
+            "title": "差旅例外与人工复核政策",
+            "chunk_id": "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+            "section": "EXC-002 逾期与缺票复核",
+            "clause_id": "EXC-002",
+            "policy_version": "2026-12-v1"
+          }
+        ],
+        "pending_action": null,
+        "refused": false,
+        "error_code": null,
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency": {
+          "intent_ms": 0.0,
+          "routing_ms": 0.0,
+          "retrieval_ms": 1.2618000619113445,
+          "rerank_ms": 0.0,
+          "tool_ms": 0.0,
+          "llm_ms": 0.0,
+          "total_ms": 28.430199716240168
+        }
+      },
+      "trace_id": "tr_d0a6349b3d86431e8ebff73f2e52dd5e",
+      "statement_present": false,
+      "policy_cited": false,
+      "passed": false,
+      "citation_matches_index": false
+    },
+    "trace": {
+      "indexed_target": [
+        {
+          "chunk_id": "travel_invoices_591b731a_INV-003_2026-12-v1_00",
+          "document_id": "travel_invoices_591b731a",
+          "title": "差旅票据与凭证政策",
+          "content": "条款版本:2026-12-v1。抬头或金额错误的票据应联系开票方更正或重开;更正前保留草稿。不得手工修改票面内容。票据日期本身不能替代实际返程日期计算提交期限,提交期限见 TIM-001。",
+          "score": 0.0,
+          "rank": null,
+          "source": "ingest",
+          "category": "faq",
+          "section": "INV-003 票据错误",
+          "chunk_index": 2,
+          "policy_version": "2026-12-v1",
+          "clause_id": "INV-003",
+          "metadata": {
+            "source": "C:\\Users\\JDY203~1\\AppData\\Local\\Temp\\clauseguard-holdout-gr4dc048\\snapshot\\data\\policies\\travel\\travel_invoices.md",
+            "parser": "markdown"
+          }
+        }
+      ],
+      "full_bm25": [
+        "INV-003",
+        "INV-001",
+        "TIM-003",
+        "TIM-002",
+        "HOT-001",
+        "EXC-002",
+        "INV-002",
+        "TIM-004",
+        "TRN-002",
+        "INV-004",
+        "TIM-001",
+        "HOT-002",
+        "TRN-003",
+        "TRN-004",
+        "HOT-004",
+        "EXC-004",
+        "HOT-003",
+        "EXC-001",
+        "EXC-003",
+        "TRN-001"
+      ],
+      "retrieval": [
+        {
+          "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？ 票据 审批通过 支付流程",
+          "top_k": 8,
+          "dense_enabled": false,
+          "clauses": [
+            "EXC-003",
+            "TIM-002",
+            "TIM-003",
+            "INV-003",
+            "INV-001",
+            "HOT-003",
+            "TRN-002",
+            "HOT-002"
+          ]
+        }
+      ],
+      "reranking": [
+        {
+          "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？ 票据 审批通过 支付流程",
+          "top_n": 5,
+          "input": [
+            "EXC-003",
+            "TIM-002",
+            "TIM-003",
+            "INV-003",
+            "INV-001",
+            "HOT-003",
+            "TRN-002",
+            "HOT-002"
+          ],
+          "output": [
+            "EXC-003",
+            "TRN-002",
+            "TIM-003",
+            "TIM-002",
+            "INV-003"
+          ]
+        }
+      ]
+    }
+  },
+  "verification": {
+    "completed_api_responses": 1,
+    "model_api_requests": 0,
+    "business_behavior_modified": false
+  }
+}
