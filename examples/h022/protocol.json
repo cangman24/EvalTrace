@@ -1,0 +1,13 @@
+{
+  "case_id": "h022",
+  "query": "我把报销申请提交了，是不是就可以收到付款？",
+  "dataset_role": "observed development failure",
+  "clauseguard_revision": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+  "required_clause": "EXC-003",
+  "policy_version": "2026-12-v1",
+  "required_statement": "查询、保存草稿、提交申请和审批通过为不同状态；只有审批通过后才能进入支付流程。",
+  "variable": "internal search query vocabulary",
+  "query_addition": " 审批通过 支付流程",
+  "sequence": ["baseline", "query_vocabulary", "restored"],
+  "limitations": ["offline extractive answers", "single known development case", "human-selected hypothesis", "human efficiency and model gains unmeasured"]
+}
