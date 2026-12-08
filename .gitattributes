@@ -1,2 +1,3 @@
 # Preserve byte identities referenced by hosted investigation reports.
 examples/travel-t006/*.json -text
+examples/h022/*.json -text
