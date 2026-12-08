@@ -444,6 +444,6 @@ python tools/verify_investigation.py --source .local/Adaptive-rag-2a12a62382a8c3
 - [x] 单独追加内部搜索用词，三次独立真实本地 API 请求依次失败、通过、恢复失败。保留精排输入输出和精确片段引用。假设由开发者提出。
 - [x] ClauseGuard `1d978a6` 最小补词修复完成，原题纳入日常接口测试，已通过的改写题保留为回归保护。本地 324 passed、4 skipped、覆盖率 80.43%，Ruff 和 Mypy 通过。修复后三次独立请求均通过。
 - [x] 归档前后六次响应，政策、数据集、依赖锁及实际环境身份一致。模型请求为 0；未测人工提效，未证明模型增益或历史模型故障根因。脚本针对已知案例，未接入 h022 的自动 PR 调查。
-- [ ] 核对两个项目 PR 与托管 CI，并同步本地主分支。当前状态以对应 PR 和 CI 记录为准。
+- [x] EvalTrace 56 项本地测试及实现提交 `c3ae113` 的托管 Offline acceptance 通过；PR #3 合并为 `47ec157`。ClauseGuard PR #5 合并为 `8115449`，合并前后双 Python 与 PostgreSQL CI 均通过。两个原始本地主分支已快进同步。后续仅补充本节验收记录，不改实验脚本或归档数据。
 
 复跑命令、实际结果、代码入口与边界见 [h022 记录](docs/h022.zh-CN.md)。ClauseGuard [修复 PR #5](https://github.com/cangman24/ClauseGuard/pull/5)。
