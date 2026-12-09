@@ -1,0 +1,60 @@
+{
+  "protocol": "h022-probe-v1",
+  "freeze_commit": "a470ad8e7a7743c99b3c018d41dd83ade10fa757",
+  "suite_sha256": "361777fd4f6f82371450c2a9e38c178188052dc49342382362e32ba614920e10",
+  "groups": {
+    "payment_trigger": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    },
+    "payment_vocabulary_gap": {
+      "total": 4,
+      "baseline_passed": 1,
+      "candidate_passed": 1
+    },
+    "neighbor_trigger": {
+      "total": 4,
+      "baseline_passed": 3,
+      "candidate_passed": 4
+    },
+    "neighbor_untouched": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    }
+  },
+  "gains": [
+    "n03"
+  ],
+  "regressions": [],
+  "remaining_failures": [
+    "p05",
+    "p06",
+    "p07"
+  ],
+  "neighbor_search_text_changed": [],
+  "status": "completed",
+  "decision": "report_bounded_results",
+  "verification": {
+    "case_attempts": 32,
+    "api_post_attempts": 32,
+    "completed_api_responses": 32,
+    "independent_trace_ids": 32,
+    "execution_errors": 0,
+    "retries": 0,
+    "model_api_requests": 0,
+    "human_efficiency_measured": false
+  },
+  "limitations": [
+    "Same coding assistant, after observing the h022 repair. Frozen before these queries were run; not external independent data.",
+    "Offline answer must contain the required policy excerpt and cite the exact indexed document, chunk, clause and version. This is not general semantic accuracy.",
+    "Identical offline settings; no general model or human efficiency claims."
+  ],
+  "role": "Repair replay on previously observed development cases; no novelty claim",
+  "baseline_commit": "1d978a6ee9a557aad73360a53c42a0abf7b37be5",
+  "candidate_commit": "38b8df14976c279443c1727d72726fe542ac4fe6",
+  "baseline_sha256": "b5cfe467baedf5a56222179aa8964b0c7ff3e569d9a376c1b2fb2272f1ac1e81",
+  "runner_sha256": "10558ef55f2bb297382ab9c2b112442581f858fb7ff822ce5a6e53fe5086c00a",
+  "candidate_sha256": "f5bd19ad7b0c2013c402048f9b653e77864c164948792d1ba7b1794f375eb860"
+}
