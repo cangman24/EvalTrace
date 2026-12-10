@@ -1,0 +1,83 @@
+{
+  "protocol": "h022-probe-v1",
+  "freeze_commit": "a470ad8e7a7743c99b3c018d41dd83ade10fa757",
+  "suite_sha256": "361777fd4f6f82371450c2a9e38c178188052dc49342382362e32ba614920e10",
+  "groups": {
+    "payment_trigger": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    },
+    "payment_vocabulary_gap": {
+      "total": 4,
+      "baseline_passed": 1,
+      "candidate_passed": 1
+    },
+    "neighbor_trigger": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    },
+    "neighbor_untouched": {
+      "total": 4,
+      "baseline_passed": 4,
+      "candidate_passed": 4
+    }
+  },
+  "gains": [],
+  "regressions": [],
+  "remaining_failures": [
+    "p05",
+    "p06",
+    "p07"
+  ],
+  "neighbor_search_text_changed": [],
+  "status": "completed",
+  "decision": "report_bounded_results",
+  "verification": {
+    "case_attempts": 32,
+    "api_post_attempts": 32,
+    "completed_api_responses": 32,
+    "independent_trace_ids": 32,
+    "execution_errors": 0,
+    "retries": 0,
+    "model_api_requests": 0,
+    "human_efficiency_measured": false
+  },
+  "limitations": [
+    "Same coding assistant, after observing the h022 repair. Frozen before these queries were run; not external independent data.",
+    "Offline answer must contain the required policy excerpt and cite the exact indexed document, chunk, clause and version. This is not general semantic accuracy.",
+    "Identical offline settings; no general model or human efficiency claims."
+  ],
+  "role": "Independent rerun of already integrated committed source; known development cases, not independent data",
+  "source_commit": "f99adefa86e40a6974dfabddb1f4a47319ba8862",
+  "baseline_commit": "c00c39d60fdd76e5414f95e0f072c3fbf936c987",
+  "artifacts": {
+    "baseline": {
+      "file": "../context-primary/v2/candidate.json",
+      "sha256": "235edd93caa9f8a8b9deca05d0032eec8945e1338d8fe9c348333a9503e03b03"
+    },
+    "candidate": {
+      "file": "candidate.json",
+      "sha256": "17ad9b9f9e3d056a001b83b4b954527e9fbc5dfce184ba9dfed6c87e8002e976"
+    },
+    "h022": {
+      "file": "h022.json",
+      "sha256": "e1fe4e44a30d4d3b86ff65247c34612158154b44b80f894e2d3eae997ab33706"
+    }
+  },
+  "current_round": {
+    "new_probe_api_responses": 16,
+    "new_h022_api_responses": 3,
+    "archived_probe_responses_reused": 16,
+    "model_requests": 0,
+    "human_efficiency_measured": false
+  },
+  "native_tests": {
+    "passed": 340,
+    "skipped": 4,
+    "known_xfailed": 3,
+    "coverage_percent": 80.45
+  },
+  "source_ci": "https://github.com/cangman24/ClauseGuard/actions/runs/48345070308"
+}
