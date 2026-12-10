@@ -39,7 +39,8 @@ class GenerationContextTests(unittest.TestCase):
             self.assertEqual(digest(packet["runtime"]), run["pipeline"]["config"]["runtime_sha256"])
             for field, filename in (("collector_sha256", "capture_generation_context.py"),
                                     ("observer_sha256", "investigate_h022.py")):
-                self.assertEqual(packet[field], hashlib.sha256((ROOT / "tools" / filename).read_text(encoding="utf-8").encode()).hexdigest())
+                source = self.folder / "collector-v1.txt" if field == "collector_sha256" else ROOT / "tools" / filename
+                self.assertEqual(packet[field], hashlib.sha256(source.read_text(encoding="utf-8").encode()).hexdigest())
         self.assertEqual(len(set(traces)), 3)
         self.assertEqual(self.document["baseline"], packets[0]["run"])
         self.assertEqual(self.document["candidate"], packets[1]["run"])

@@ -26,9 +26,9 @@ def ref(chunk):
             "content_sha256": hashlib.sha256(chunk.content.encode()).hexdigest()}
 
 
-def capture(source, revision, label):
+def capture(source, revision, label, *, case_id="n03"):
     suite = frozen_suite()
-    row = next(case for case in suite["cases"] if case["id"] == "n03")
+    row = next(case for case in suite["cases"] if case["id"] == case_id)
     protocol = {**row, "case_id": row["id"], "policy_version": suite["policy_version"]}
     indexed, ranked, contexts = [], [], []
     with snapshot_of(source, revision) as snapshot:

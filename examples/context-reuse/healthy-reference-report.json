@@ -1,0 +1,71 @@
+{
+  "protocol_version": "1.1",
+  "metric": "gold_chunk_coverage_at_generation_input",
+  "adapter": {
+    "name": "clauseguard-offline-generation",
+    "version": "1"
+  },
+  "comparable": true,
+  "differences": [
+    {
+      "field": "pipeline.code",
+      "baseline": "ae06edb4b393e128867bad1ee754b80803399c84",
+      "candidate": "2e97fee9a7e39e00a36dfdb5a28a6b836d2474dc",
+      "allowed": true
+    }
+  ],
+  "claims": [
+    {
+      "case_id": "p06",
+      "verdict": "regression",
+      "stage": null,
+      "baseline_context_coverage": true,
+      "candidate_context_coverage": false,
+      "gold_chunk_ids": [
+        "travel_exceptions_a484070e_EXC-003_2026-12-v1_00"
+      ],
+      "evidence": {
+        "baseline_reranked": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00"
+        ],
+        "candidate_reranked": [
+          "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-004_2026-12-v1_00"
+        ],
+        "baseline_context": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00"
+        ],
+        "candidate_context": [
+          "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-004_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00"
+        ]
+      },
+      "cause": null,
+      "evidence_ids": [
+        "033320ec85fd6f1acd55aea2e21e271dc2166833b5b2d3cf02281e06488d9a92"
+      ],
+      "confidence": {
+        "level": "outcome_supported",
+        "basis": "observed exact chunk coverage at offline generation input",
+        "probability": null
+      },
+      "claim_source": "deterministic_evidence_checks"
+    }
+  ]
+}
