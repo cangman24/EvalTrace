@@ -1,5 +1,7 @@
 # 协议 1.1：观测最终生成输入的片段覆盖
 
+后续 [第二案例 p06 复用验收](context-reuse.zh-CN.md) 已验证上游丢失不会被误判为上下文装配。旧采集器源码快照保留在归档目录，以下首次结果不改。
+
 2026-12-10。本轮将 n03 的最终上下文观测接入 `evaltrace.protocol.diagnose`，通过现有 `investigate` CLI 和 JSON/Markdown 报告使用。ClauseGuard 业务代码及原目录正在进行的 p05 修改均未改动。
 
 ## 已交付的变化
