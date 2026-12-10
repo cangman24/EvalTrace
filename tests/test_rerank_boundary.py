@@ -120,3 +120,18 @@ class RerankBoundaryTests(unittest.TestCase):
             claim = report["final_output"]["claims"][0]
             self.assertEqual(claim["stage"], "reranking")
             self.assertEqual(len(claim["evidence_ids"]), 2)
+
+    def test_model_can_report_observed_loss_without_inventing_a_stage(self):
+        from evaltrace.investigator import investigate
+        for profile in ("1.1", "1.2"):
+            document = copy.deepcopy(self.document)
+            document["protocol_version"] = profile
+            document["candidate"]["cases"][0].pop("rerank_observation")
+            self.relink(document)
+            for strategy in ("single_prompt", "multi_step"):
+                report = asyncio.run(investigate(document, strategy))
+                self.assertIsNone(report["execution"]["error"])
+                claim = report["final_output"]["claims"][0]
+                self.assertEqual(claim["verdict"], "regression")
+                self.assertIsNone(claim["stage"])
+                self.assertIsNone(claim["cause"])

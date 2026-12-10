@@ -95,6 +95,8 @@ def make_agent(multi):
             if claim["cause"] is None:
                 if claim["stage"] == "context_assembly" or (ctx.deps.document["protocol_version"] == "1.2" and claim["stage"]):
                     supported = supported and bool(claim["evidence_ids"]) and set(claim["evidence_ids"]) == set(reference["evidence_ids"])
+                elif ctx.deps.document["protocol_version"] in {"1.1", "1.2"}:
+                    supported = supported and (not claim["evidence_ids"] or set(claim["evidence_ids"]) == set(reference["evidence_ids"]))
                 else:
                     supported = supported and not claim["evidence_ids"]
             else:
