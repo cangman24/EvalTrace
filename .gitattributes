@@ -5,3 +5,4 @@ examples/h022-probe-v1/*.json -text
 examples/context-primary/**/*.json -text
 examples/context-primary/*.json -text
 examples/context-primary/runner-v1.txt -text
+examples/integrated-context/*.json -text
