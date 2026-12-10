@@ -1,0 +1,71 @@
+{
+  "protocol_version": "1.1",
+  "metric": "gold_chunk_coverage_at_generation_input",
+  "adapter": {
+    "name": "clauseguard-offline-generation",
+    "version": "1"
+  },
+  "comparable": true,
+  "differences": [
+    {
+      "field": "pipeline.code",
+      "baseline": "1d978a6ee9a557aad73360a53c42a0abf7b37be5",
+      "candidate": "f99adefa86e40a6974dfabddb1f4a47319ba8862",
+      "allowed": true
+    }
+  ],
+  "claims": [
+    {
+      "case_id": "n03",
+      "verdict": "improvement",
+      "stage": null,
+      "baseline_context_coverage": false,
+      "candidate_context_coverage": true,
+      "gold_chunk_ids": [
+        "travel_invoices_591b731a_INV-003_2026-12-v1_00"
+      ],
+      "evidence": {
+        "baseline_reranked": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-003_2026-12-v1_00"
+        ],
+        "candidate_reranked": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-003_2026-12-v1_00"
+        ],
+        "baseline_context": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-001_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00",
+          "travel_exceptions_a484070e_EXC-002_2026-12-v1_00"
+        ],
+        "candidate_context": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-003_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-001_2026-12-v1_00"
+        ]
+      },
+      "cause": null,
+      "evidence_ids": [
+        "45ca0aeaa2fe198aa44023ac6334b322057095a2999ec0b3b0d0154edff4b51e"
+      ],
+      "confidence": {
+        "level": "outcome_supported",
+        "basis": "observed exact chunk coverage at offline generation input",
+        "probability": null
+      },
+      "claim_source": "deterministic_evidence_checks"
+    }
+  ]
+}

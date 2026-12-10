@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from evaltrace.batch import compare_runs, compare_case, index_cases
+from evaltrace.context import METRIC, compare_context
 
 
 def digest(value):
@@ -29,8 +30,10 @@ def bundle(adapter, baseline, candidate, repaired, before, after, component, pro
 def validate(document):
     if not isinstance(document, dict):
         raise ValueError("Evidence bundle must be an object")
-    if document.get("protocol_version") != "1.0":
+    if document.get("protocol_version") not in {"1.0", "1.1"}:
         raise ValueError("Unsupported evidence protocol")
+    if document["protocol_version"] == "1.1" and document.get("metric") != METRIC:
+        raise ValueError("Protocol 1.1 requires an explicit context coverage metric")
     for field in ("adapter", "provenance"):
         if not isinstance(document.get(field), dict) or not document[field]:
             raise ValueError("Bundle requires adapter and producer provenance")
@@ -58,7 +61,7 @@ def diagnose(document):
     comparison = validate(document)
     output = []
     if not comparison["comparable"]:
-        return {"protocol_version": "1.0", "adapter": document["adapter"],
+        return {"protocol_version": document["protocol_version"], "metric": document.get("metric", "hit_at_1"), "adapter": document["adapter"],
                 "comparable": False, "differences": comparison["differences"], "claims": []}
     baseline, candidate = document["baseline"], document["candidate"]
     left, right = index_cases(baseline), index_cases(candidate)
@@ -67,16 +70,27 @@ def diagnose(document):
     if len(records) != len(document["evidence"]):
         raise ValueError("Ambiguous evidence kinds")
     for case_id in sorted(left.keys() | right.keys()):
-        finding = compare_case(case_id, left.get(case_id), right.get(case_id))
+        if document["protocol_version"] == "1.1":
+            finding = compare_context(case_id, baseline, candidate, left.get(case_id), right.get(case_id))
+            context_record = records.get("generation_context")
+            linked = context_record and context_record["payload"] == {
+                "baseline_digest": digest(baseline), "candidate_digest": digest(candidate)}
+            if not linked:
+                finding = {"case_id": case_id, "verdict": "insufficient_evidence", "stage": None,
+                           "reason": "generation_context_record_missing_or_unlinked"}
+        else:
+            finding = compare_case(case_id, left.get(case_id), right.get(case_id))
         claim = {**finding, "cause": None, "evidence_ids": [],
                  "confidence": {"level": "insufficient", "basis": "trace requirements not satisfied",
                                 "probability": None}, "claim_source": "deterministic_evidence_checks"}
         if finding["verdict"] != "insufficient_evidence":
             claim["confidence"] = {
                 "level": "stage_supported" if finding.get("stage") else "outcome_supported",
-                "basis": "document Hit@1 and ordered chunk constraints",
+                "basis": "observed exact chunk coverage at offline generation input" if document["protocol_version"] == "1.1" else "document Hit@1 and ordered chunk constraints",
                 "probability": None}
-        if finding["verdict"] == "regression" and {"change", "replay"}.issubset(records):
+            if document["protocol_version"] == "1.1":
+                claim["evidence_ids"] = [context_record["id"]]
+        if document["protocol_version"] == "1.0" and finding["verdict"] == "regression" and {"change", "replay"}.issubset(records):
             change, replay = records["change"]["payload"], records["replay"]["payload"]
             component = change.get("component")
             before, after = change.get("before", {}), change.get("after", {})
@@ -98,13 +112,14 @@ def diagnose(document):
                     "basis": "producer recorded one changed input and restoration reproduced the baseline",
                     "probability": None}
         output.append(claim)
-    return {"protocol_version": "1.0", "adapter": document["adapter"],
+    return {"protocol_version": document["protocol_version"], "metric": document.get("metric", "hit_at_1"), "adapter": document["adapter"],
             "comparable": True, "differences": comparison["differences"], "claims": output}
 
 
 def markdown(report):
     execution = report.get("execution", {})
     lines = ["# EvalTrace 跨管线调查", "", "管线 " + report["adapter"]["name"], "",
+             "指标 " + report.get("metric", "hit_at_1") + "。",
              "最终判断见 final_output，逐案来源见 prediction_sources。参考证据等级来自确定性校验。",
              "策略 " + report.get("strategy", "rule") + "，执行模式 " + execution.get("mode", "deterministic") + "。",
              "模型错误 " + str(execution.get("error")) + "。", "",
