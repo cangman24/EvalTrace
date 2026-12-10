@@ -65,3 +65,55 @@ def compare_context(case_id, baseline_run, candidate_run, baseline, candidate):
     if before and not after and set(gold).issubset(ranked):
         result["stage"] = "context_assembly"
     return result
+
+
+def inspect_rerank(run, case):
+    observation = case.get("rerank_observation")
+    if not isinstance(observation, dict):
+        raise ValueError("rerank_input_unobserved")
+    for key, expected in (("run_id", run["run_id"]), ("case_id", case["case_id"]),
+                          ("query", case.get("query")), ("trace_id", case.get("trace_id"))):
+        if not isinstance(expected, str) or not expected.strip() or observation.get(key) != expected:
+            raise ValueError("rerank_binding_mismatch")
+    if observation.get("boundary") != "reranker_call" or observation.get("call_id") != case["trace_id"] + ":rerank:0":
+        raise ValueError("unsupported_or_ambiguous_rerank_call")
+    if not isinstance(observation.get("ranking_query"), str) or not observation["ranking_query"].strip():
+        raise ValueError("ranking_query_unobserved")
+    budget = observation.get("top_n")
+    if type(budget) is not int or budget < 1:
+        raise ValueError("invalid_rerank_budget")
+    inputs, outputs = chunks(observation.get("input_chunks")), chunks(observation.get("output_chunks"))
+    indexed = chunks(case.get("indexed_chunks"))
+    if any(indexed.get(key) != item for collection in (inputs, outputs) for key, item in collection.items()):
+        raise ValueError("rerank_chunk_not_in_index")
+    if any(inputs.get(key) != item for key, item in outputs.items()):
+        raise ValueError("rerank_output_not_in_input")
+    if len(outputs) > budget or observation["output_chunks"] != case["reranked_chunks"]:
+        raise ValueError("rerank_output_mismatch")
+    return inputs
+
+
+def compare_rerank(case_id, baseline_run, candidate_run, baseline, candidate, linked):
+    result = compare_context(case_id, baseline_run, candidate_run, baseline, candidate)
+    if result["verdict"] == "insufficient_evidence":
+        return result
+    result["stage"] = None
+    try:
+        if not linked:
+            raise ValueError("rerank_record_missing_or_unlinked")
+        inspect_rerank(baseline_run, baseline)
+        inputs = inspect_rerank(candidate_run, candidate)
+    except ValueError as exc:
+        return {**result, "reason": str(exc)}
+    result["evidence"].update({
+        side + "_rerank_call": {key: trace["rerank_observation"][key]
+                                for key in ("call_id", "ranking_query", "top_n", "input_chunks", "output_chunks")}
+        for side, trace in (("baseline", baseline), ("candidate", candidate))})
+    if result["verdict"] == "regression":
+        gold = set(result["gold_chunk_ids"])
+        ranked = {chunk["chunk_id"] for chunk in candidate["reranked_chunks"]}
+        if gold.issubset(ranked):
+            result["stage"] = "context_assembly"
+        elif gold.issubset(inputs):
+            result["stage"] = "reranking"
+    return result

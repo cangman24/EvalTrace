@@ -26,11 +26,12 @@ def ref(chunk):
             "content_sha256": hashlib.sha256(chunk.content.encode()).hexdigest()}
 
 
-def capture(source, revision, label, *, case_id="n03"):
+def capture(source, revision, label, *, case_id="n03", include_rerank=False):
     suite = frozen_suite()
     row = next(case for case in suite["cases"] if case["id"] == case_id)
     protocol = {**row, "case_id": row["id"], "policy_version": suite["policy_version"]}
     indexed, ranked, contexts = [], [], []
+    rank_calls = []
     with snapshot_of(source, revision) as snapshot:
         inputs = validate_policy(snapshot, suite)
         from app.retrieval.bm25 import BM25Retriever
@@ -43,6 +44,8 @@ def capture(source, revision, label, *, case_id="n03"):
             indexed.extend(ref(c) for c in corpus)
 
         async def record_rank(self, query, chunks, *, top_n):
+            rank_calls.append({"ranking_query": query, "top_n": top_n,
+                               "input_chunks": [ref(c) for c in chunks]})
             result = await rerank(self, query, chunks, top_n=top_n)
             ranked.append([ref(c) for c in result])
             return result
@@ -78,6 +81,12 @@ def capture(source, revision, label, *, case_id="n03"):
         item = by_clause[clause]
         case["pre_rerank_chunks"].append({"chunk_id": item["chunk_id"], "doc_id": item["doc_id"]})
     case["pre_rerank"] = list(dict.fromkeys(c["doc_id"] for c in case["pre_rerank_chunks"]))
+    if include_rerank:
+        case["rerank_observation"] = {
+            "run_id": run_id, "case_id": row["id"], "query": row["query"],
+            "trace_id": response["trace_id"], "boundary": "reranker_call",
+            "call_id": response["trace_id"] + ":rerank:0",
+            **rank_calls[0], "output_chunks": ranked[0]}
     runtime = {"python": platform.python_version(), "packages": {name: version(name) for name in
                ("fastapi", "pydantic", "httpx", "langgraph", "jieba", "rank-bm25")}}
     run = {"run_id": run_id, "origin": "observed_offline_api",
@@ -93,14 +102,16 @@ def capture(source, revision, label, *, case_id="n03"):
             "observer_sha256": hashlib.sha256((ROOT / "tools/investigate_h022.py").read_text(encoding="utf-8").encode()).hexdigest()}
 
 
-def make_bundle(left, right):
-    return {"protocol_version": "1.1", "metric": METRIC,
+def make_bundle(left, right, *, protocol_version="1.1"):
+    records = [evidence("generation_context", {"baseline_digest": digest(left), "candidate_digest": digest(right)})]
+    if protocol_version == "1.2":
+        records.append(evidence("rerank_boundary", {"baseline_digest": digest(left), "candidate_digest": digest(right)}))
+    return {"protocol_version": protocol_version, "metric": METRIC,
             "adapter": {"name": "clauseguard-offline-generation", "version": "1"},
             "baseline": left, "candidate": right, "allowed_changes": ["code"],
             "provenance": {"producer": "read-only local API instrumentation",
                            "scope": "known n03 development case; no source authentication claim"},
-            "evidence": [evidence("generation_context", {"baseline_digest": digest(left),
-                                                           "candidate_digest": digest(right)})]}
+            "evidence": records}
 
 
 def save(path, value):

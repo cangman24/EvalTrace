@@ -9,3 +9,5 @@ examples/integrated-context/*.json -text
 examples/generation-context/*.json -text
 examples/generation-context/collector-v1.txt -text
 examples/context-reuse/*.json -text
+examples/context-reuse/collector-v2.txt -text
+examples/rerank-boundary/*.json -text

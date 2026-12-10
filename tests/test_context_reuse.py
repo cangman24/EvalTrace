@@ -34,7 +34,7 @@ class ContextReuseTests(unittest.TestCase):
 
     def test_reused_collector_and_protocol_bind_to_two_distinct_requests(self):
         failed, repaired = self.load("failed.json"), self.load("repaired.json")
-        digest = hashlib.sha256((ROOT / "tools/capture_generation_context.py").read_text(encoding="utf-8").encode()).hexdigest()
+        digest = hashlib.sha256((ROOT / "examples/context-reuse/collector-v2.txt").read_text(encoding="utf-8").encode()).hexdigest()
         for packet in (failed, repaired):
             self.assertEqual(packet["collector_sha256"], digest)
             self.assertEqual(packet["run"]["cases"][0]["case_id"], "p06")
