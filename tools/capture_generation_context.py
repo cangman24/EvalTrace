@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+from importlib.metadata import version
 from pathlib import Path
+import platform
 import subprocess
 import sys
 from unittest.mock import patch
@@ -76,14 +78,19 @@ def capture(source, revision, label):
         item = by_clause[clause]
         case["pre_rerank_chunks"].append({"chunk_id": item["chunk_id"], "doc_id": item["doc_id"]})
     case["pre_rerank"] = list(dict.fromkeys(c["doc_id"] for c in case["pre_rerank_chunks"]))
+    runtime = {"python": platform.python_version(), "packages": {name: version(name) for name in
+               ("fastapi", "pydantic", "httpx", "langgraph", "jieba", "rank-bm25")}}
     run = {"run_id": run_id, "origin": "observed_offline_api",
            "dataset_sha256": digest({"case_id": row["id"], "query": row["query"], "gold": gold}),
            "corpus_sha256": digest(inputs["policy_files"]),
            "pipeline": {"code": revision, "index": inputs["policy_files"], "model": "offline_extract",
                         "config": {"threshold_route": False, "lock": inputs["dependency_lock_sha256"],
+                                   "runtime_sha256": digest(runtime),
                                    "executor_sha256": hashlib.sha256((ROOT / "tools/travel_hotel_case.py").read_text(encoding="utf-8").encode()).hexdigest()}},
            "cases": [case]}
-    return {"run": run, "raw_observation": raw, "source_commit": revision}
+    return {"run": run, "raw_observation": raw, "source_commit": revision, "runtime": runtime,
+            "collector_sha256": hashlib.sha256(Path(__file__).read_text(encoding="utf-8").encode()).hexdigest(),
+            "observer_sha256": hashlib.sha256((ROOT / "tools/investigate_h022.py").read_text(encoding="utf-8").encode()).hexdigest()}
 
 
 def make_bundle(left, right):

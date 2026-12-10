@@ -6,7 +6,7 @@
     "version": "1"
   },
   "baseline": {
-    "run_id": "baseline-tr_ad63f2cd08bf40adbc95f51add7926b5",
+    "run_id": "baseline-tr_628764ca839040dfbd80fee4c9c4be15",
     "origin": "observed_offline_api",
     "dataset_sha256": "d5930976582bccbe73c1ff81fee29abb157b9ccdf495a8f946e408102540f9a8",
     "corpus_sha256": "017eaa66f640325d398101a1fc4fe53bf702dd422f1ab616c4705ccffcdfbceb",
@@ -23,6 +23,7 @@
       "config": {
         "threshold_route": false,
         "lock": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c",
+        "runtime_sha256": "118d8ec152fce78f28cf5384f856800f9a72c50bd54f2879fc1fd4fe866f01ee",
         "executor_sha256": "b53c89e15c3fbc8cf511cfc1215eae06f6cb559a37354ebb18f37041f5796333"
       }
     },
@@ -30,7 +31,7 @@
       {
         "case_id": "n03",
         "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-        "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+        "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
         "gold_chunks": [
           {
             "chunk_id": "travel_invoices_591b731a_INV-003_2026-12-v1_00",
@@ -220,10 +221,10 @@
           }
         ],
         "generation_context": {
-          "run_id": "baseline-tr_ad63f2cd08bf40adbc95f51add7926b5",
+          "run_id": "baseline-tr_628764ca839040dfbd80fee4c9c4be15",
           "case_id": "n03",
           "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-          "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+          "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
           "boundary": "offline_answer_input",
           "chunks": [
             {
@@ -322,7 +323,7 @@
     ]
   },
   "candidate": {
-    "run_id": "regressed-tr_a9ebb15ea1ec41bd9447feef8769bb70",
+    "run_id": "regressed-tr_05cc6b524b01462c89857de49c2115d7",
     "origin": "observed_offline_api",
     "dataset_sha256": "d5930976582bccbe73c1ff81fee29abb157b9ccdf495a8f946e408102540f9a8",
     "corpus_sha256": "017eaa66f640325d398101a1fc4fe53bf702dd422f1ab616c4705ccffcdfbceb",
@@ -339,6 +340,7 @@
       "config": {
         "threshold_route": false,
         "lock": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c",
+        "runtime_sha256": "118d8ec152fce78f28cf5384f856800f9a72c50bd54f2879fc1fd4fe866f01ee",
         "executor_sha256": "b53c89e15c3fbc8cf511cfc1215eae06f6cb559a37354ebb18f37041f5796333"
       }
     },
@@ -346,7 +348,7 @@
       {
         "case_id": "n03",
         "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-        "trace_id": "tr_a9ebb15ea1ec41bd9447feef8769bb70",
+        "trace_id": "tr_05cc6b524b01462c89857de49c2115d7",
         "gold_chunks": [
           {
             "chunk_id": "travel_invoices_591b731a_INV-003_2026-12-v1_00",
@@ -536,10 +538,10 @@
           }
         ],
         "generation_context": {
-          "run_id": "regressed-tr_a9ebb15ea1ec41bd9447feef8769bb70",
+          "run_id": "regressed-tr_05cc6b524b01462c89857de49c2115d7",
           "case_id": "n03",
           "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-          "trace_id": "tr_a9ebb15ea1ec41bd9447feef8769bb70",
+          "trace_id": "tr_05cc6b524b01462c89857de49c2115d7",
           "boundary": "offline_answer_input",
           "chunks": [
             {
@@ -648,11 +650,11 @@
   },
   "evidence": [
     {
-      "id": "056f69fe617b1bacf833c21e7d1568e9abd81190d548cfa1597dfe0afda9f93f",
+      "id": "7a90b443a1244311b2d78763d8834c73a485ea12ca13ed73bd80215e1ebbb14a",
       "kind": "generation_context",
       "payload": {
-        "baseline_digest": "e0bae03db35cbbeb2399e0cc44dd6fbc2f26bb53b8281beb0b48d6d775bb9201",
-        "candidate_digest": "cdc871eb454c26134551de31d6ed0fc2fb5f233892f79286728185f7426d9bdc"
+        "baseline_digest": "c6fb9e6054a6ec28fa69996cd54afef47be4e767e12370d3ea1722349b18545d",
+        "candidate_digest": "6c95f1bafe853b1c3e519edc07cf7a2f009b9ec49f01c87b69ee9664efeb0a80"
       }
     }
   ]

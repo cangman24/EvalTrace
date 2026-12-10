@@ -49,7 +49,7 @@ def make_agent(multi):
             "Return claims only for the case_ids assigned in the request. "
             "Use the declared metric: protocol 1.0 is document Hit@1; protocol 1.1 is exact chunk coverage at offline generation input. Use only the exact enum values declared by the output schema. "
             "Read ordered chunk inputs to support a retrieval or reranking stage. "
-            "A context_assembly stage requires a linked generation_context record and gold chunks present after reranking but absent at the observed generation input. It does not establish an original root cause. "
+            "A context_assembly stage requires a linked generation_context record, its evidence ID, and gold chunks present after reranking but absent at the observed generation input. It does not establish an original root cause. "
             "A cause named for the actual component (config_change, code_change, model_change or index_change) requires linked baseline/candidate replay digests, a single "
             "changed pipeline component, matching before/after pipeline settings and a restored "
             "run matching baseline. Cite both change and replay evidence IDs for such a cause. "
@@ -92,8 +92,10 @@ def make_agent(multi):
             supported = supported and claim["verdict"] == reference["verdict"]
             supported = supported and claim["stage"] in (None, reference["stage"])
             if claim["cause"] is None:
-                supported = supported and (not claim["evidence_ids"] or (
-                    claim["stage"] == "context_assembly" and set(claim["evidence_ids"]) == set(reference["evidence_ids"])))
+                if claim["stage"] == "context_assembly":
+                    supported = supported and bool(claim["evidence_ids"]) and set(claim["evidence_ids"]) == set(reference["evidence_ids"])
+                else:
+                    supported = supported and not claim["evidence_ids"]
             else:
                 supported = supported and claim["cause"] == reference["cause"]
                 supported = supported and set(claim["evidence_ids"]) == set(reference["evidence_ids"])

@@ -1,5 +1,6 @@
 import asyncio
 import copy
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -21,6 +22,27 @@ class GenerationContextTests(unittest.TestCase):
 
     def claim(self, document):
         return diagnose(document)["claims"][0]
+
+    def test_archive_links_to_three_actual_distinct_observations(self):
+        packets = [json.loads((self.folder / (label + ".json")).read_text(encoding="utf-8"))
+                   for label in ("baseline", "regressed", "repaired")]
+        traces = []
+        for packet in packets:
+            run = packet["run"]
+            case = run["cases"][0]
+            raw = packet["raw_observation"]
+            traces.append(raw["response"]["trace_id"])
+            self.assertEqual(case["trace_id"], traces[-1])
+            self.assertEqual([c["chunk_id"] for c in case["generation_context"]["chunks"]],
+                             [c["chunk_id"] for c in raw["response"]["body"]["citations"]])
+            self.assertEqual(raw["response"]["body"]["token_usage"]["total_tokens"], 0)
+            self.assertEqual(digest(packet["runtime"]), run["pipeline"]["config"]["runtime_sha256"])
+            for field, filename in (("collector_sha256", "capture_generation_context.py"),
+                                    ("observer_sha256", "investigate_h022.py")):
+                self.assertEqual(packet[field], hashlib.sha256((ROOT / "tools" / filename).read_text(encoding="utf-8").encode()).hexdigest())
+        self.assertEqual(len(set(traces)), 3)
+        self.assertEqual(self.document["baseline"], packets[0]["run"])
+        self.assertEqual(self.document["candidate"], packets[1]["run"])
 
     def test_observed_regression_and_repair_do_not_claim_original_cause(self):
         finding = self.claim(self.document)

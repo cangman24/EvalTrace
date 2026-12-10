@@ -1,6 +1,6 @@
 {
   "run": {
-    "run_id": "baseline-tr_ad63f2cd08bf40adbc95f51add7926b5",
+    "run_id": "baseline-tr_628764ca839040dfbd80fee4c9c4be15",
     "origin": "observed_offline_api",
     "dataset_sha256": "d5930976582bccbe73c1ff81fee29abb157b9ccdf495a8f946e408102540f9a8",
     "corpus_sha256": "017eaa66f640325d398101a1fc4fe53bf702dd422f1ab616c4705ccffcdfbceb",
@@ -17,6 +17,7 @@
       "config": {
         "threshold_route": false,
         "lock": "63582d6e23c5339fb2f732931f9c9afeb6ccf771a1948bb2dd0250540ba4087c",
+        "runtime_sha256": "118d8ec152fce78f28cf5384f856800f9a72c50bd54f2879fc1fd4fe866f01ee",
         "executor_sha256": "b53c89e15c3fbc8cf511cfc1215eae06f6cb559a37354ebb18f37041f5796333"
       }
     },
@@ -24,7 +25,7 @@
       {
         "case_id": "n03",
         "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-        "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+        "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
         "gold_chunks": [
           {
             "chunk_id": "travel_invoices_591b731a_INV-003_2026-12-v1_00",
@@ -214,10 +215,10 @@
           }
         ],
         "generation_context": {
-          "run_id": "baseline-tr_ad63f2cd08bf40adbc95f51add7926b5",
+          "run_id": "baseline-tr_628764ca839040dfbd80fee4c9c4be15",
           "case_id": "n03",
           "query": "准备提交报销，付款凭证的发票抬头错了该怎么处理？",
-          "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+          "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
           "boundary": "offline_answer_input",
           "chunks": [
             {
@@ -321,8 +322,8 @@
       "status": 200,
       "body": {
         "answer": "当前未配置生成模型，以下是相关条款摘录，请结合适用条件核对：\n\n【EXC-002】\n> 条款版本:2026-12-v1。逾期或补票宽限结束后仍缺票的,可提交人工复核申请,附行程、实际返程日期、逾期原因和已有交易材料。复核可先受理,最终报销仍需满足有效票据要求或取得财务明确的替代凭证批准;不得承诺必然报销。\n\n【INV-003】\n> 条款版本:2026-12-v1。抬头或金额错误的票据应联系开票方更正或重开;更正前保留草稿。不得手工修改票面内容。票据日期本身不能替代实际返程日期计算提交期限,提交期限见 TIM-001。\n\n【TIM-001】\n> 条款版本:2026-12-v1。应在实际返程日期之后 30 个自然日内正式提交报销申请。返程次日为第 1 天,第 30 天仍可提交,第 31 天起视为逾期。草稿不计为正式提交;票据日期不影响期限起点。\n\n【TIM-003】\n> 条款版本:2026-12-v1。仅因开票方延迟出票,且在 TIM-001 期限内通过系统正式登记了缺票报备的,可在原截止日期之后 10 个自然日内补齐票据并提交。草稿不是缺票报备;宽限期结束后仍未补齐的,走 EXC-002。\n\n【INV-002】\n> 条款版本:2026-12-v1。缺少有效电子票据时,订单截图和支付记录可用于保留申请材料,但不能替代票据完成报销。可以暂存草稿并补票。提交期限和补票宽限见 TIM-003,逾期申请见 EXC-002。\n\n【INV-001】\n> 条款版本:2026-12-v1。电子发票和电子行程单需可核验,购方为演示公司 ClauseGuard Demo;票据号码、金额和交易应一致。不得重复报销同一张票据。",
-        "session_id": "sess_494b4cd8b796498187aaabef61293f19",
-        "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+        "session_id": "sess_ce89512de8e04480b5daddf2564037df",
+        "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
         "intent": "faq_policy",
         "complexity": "single_hop",
         "strategy": "single",
@@ -387,14 +388,14 @@
         "latency": {
           "intent_ms": 0.0,
           "routing_ms": 0.0,
-          "retrieval_ms": 1.1960999108850956,
+          "retrieval_ms": 1.1582998558878899,
           "rerank_ms": 0.0,
           "tool_ms": 0.0,
           "llm_ms": 0.0,
-          "total_ms": 31.83720028027892
+          "total_ms": 30.544999986886978
         }
       },
-      "trace_id": "tr_ad63f2cd08bf40adbc95f51add7926b5",
+      "trace_id": "tr_628764ca839040dfbd80fee4c9c4be15",
       "statement_present": true,
       "policy_cited": true,
       "passed": true,
@@ -416,7 +417,7 @@
           "policy_version": "2026-12-v1",
           "clause_id": "INV-003",
           "metadata": {
-            "source": "C:\\Users\\JDY203~1\\AppData\\Local\\Temp\\clauseguard-holdout-yljacpab\\snapshot\\data\\policies\\travel\\travel_invoices.md",
+            "source": "C:\\Users\\JDY203~1\\AppData\\Local\\Temp\\clauseguard-holdout-yehtvp8_\\snapshot\\data\\policies\\travel\\travel_invoices.md",
             "parser": "markdown"
           }
         }
@@ -485,5 +486,18 @@
       ]
     }
   },
-  "source_commit": "68e52777a90b71b901fa7ed70f9758b8331e5ae5"
+  "source_commit": "68e52777a90b71b901fa7ed70f9758b8331e5ae5",
+  "runtime": {
+    "python": "3.12.16",
+    "packages": {
+      "fastapi": "0.115.14",
+      "pydantic": "2.14.0",
+      "httpx": "0.28.1",
+      "langgraph": "0.2.76",
+      "jieba": "0.42.1",
+      "rank-bm25": "0.2.2"
+    }
+  },
+  "collector_sha256": "b62ff00d4bf681ebb8cc86131e1babb405e175a82ba0a1ae0154356353fe170b",
+  "observer_sha256": "8242b1d2c682e143ac2358fb238395d898648941e8777426e36a8326782c690d"
 }

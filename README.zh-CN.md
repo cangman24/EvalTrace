@@ -21,6 +21,7 @@ python tools/verify_business_gate.py --directory .local/business-gate-demo
 
 | 能力 | 证据 |
 | --- | --- |
+| 检查精排片段是否进入离线生成输入，证据缺失时保留未定 | [协议 1.1 与 n03 验收](docs/generation-context.zh-CN.md) |
 | 将当前差旅已观察错答定位到候选遗漏，复验后修复并纳入常规测试 | [h022 取证与修复](docs/h022.zh-CN.md)；[新问法验证发现副作用](docs/h022-probe.zh-CN.md) |
 | 当前 ClauseGuard 普通 PR 的差旅回答检查与失败独立复跑 | [t006 接入、红灯与修复验收](docs/travel-pr.zh-CN.md) |
 | r023 离线业务门禁核对完整答复、具体引用和运行身份 | [评分反例](examples/r023/gate-acceptance.json)及[六次实际接口请求](examples/r023/gate-service-v2.json) |
