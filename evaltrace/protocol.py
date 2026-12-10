@@ -3,7 +3,7 @@ import hashlib
 import json
 
 from evaltrace.batch import compare_runs, compare_case, index_cases
-from evaltrace.context import METRIC, compare_context
+from evaltrace.context import METRIC, compare_context, compare_rerank
 
 
 def digest(value):
@@ -30,10 +30,10 @@ def bundle(adapter, baseline, candidate, repaired, before, after, component, pro
 def validate(document):
     if not isinstance(document, dict):
         raise ValueError("Evidence bundle must be an object")
-    if document.get("protocol_version") not in {"1.0", "1.1"}:
+    if document.get("protocol_version") not in {"1.0", "1.1", "1.2"}:
         raise ValueError("Unsupported evidence protocol")
-    if document["protocol_version"] == "1.1" and document.get("metric") != METRIC:
-        raise ValueError("Protocol 1.1 requires an explicit context coverage metric")
+    if document["protocol_version"] in {"1.1", "1.2"} and document.get("metric") != METRIC:
+        raise ValueError("Context protocols require an explicit context coverage metric")
     for field in ("adapter", "provenance"):
         if not isinstance(document.get(field), dict) or not document[field]:
             raise ValueError("Bundle requires adapter and producer provenance")
@@ -70,8 +70,13 @@ def diagnose(document):
     if len(records) != len(document["evidence"]):
         raise ValueError("Ambiguous evidence kinds")
     for case_id in sorted(left.keys() | right.keys()):
-        if document["protocol_version"] == "1.1":
+        if document["protocol_version"] in {"1.1", "1.2"}:
             finding = compare_context(case_id, baseline, candidate, left.get(case_id), right.get(case_id))
+            if document["protocol_version"] == "1.2":
+                rank_record = records.get("rerank_boundary")
+                rank_linked = rank_record and rank_record["payload"] == {
+                    "baseline_digest": digest(baseline), "candidate_digest": digest(candidate)}
+                finding = compare_rerank(case_id, baseline, candidate, left.get(case_id), right.get(case_id), rank_linked)
             context_record = records.get("generation_context")
             linked = context_record and context_record["payload"] == {
                 "baseline_digest": digest(baseline), "candidate_digest": digest(candidate)}
@@ -86,10 +91,12 @@ def diagnose(document):
         if finding["verdict"] != "insufficient_evidence":
             claim["confidence"] = {
                 "level": "stage_supported" if finding.get("stage") else "outcome_supported",
-                "basis": "observed exact chunk coverage at offline generation input" if document["protocol_version"] == "1.1" else "document Hit@1 and ordered chunk constraints",
+                "basis": "observed exact chunk coverage at offline generation input" if document["protocol_version"] != "1.0" else "document Hit@1 and ordered chunk constraints",
                 "probability": None}
-            if document["protocol_version"] == "1.1":
+            if document["protocol_version"] in {"1.1", "1.2"}:
                 claim["evidence_ids"] = [context_record["id"]]
+                if document["protocol_version"] == "1.2" and finding.get("stage"):
+                    claim["evidence_ids"].append(rank_record["id"])
         if document["protocol_version"] == "1.0" and finding["verdict"] == "regression" and {"change", "replay"}.issubset(records):
             change, replay = records["change"]["payload"], records["replay"]["payload"]
             component = change.get("component")

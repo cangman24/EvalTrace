@@ -21,7 +21,7 @@ This command replays archived material. Rerunning the actual ClauseGuard endpoin
 
 | Capability | Evidence |
 | --- | --- |
-| Check whether reranked chunks reach offline generation input, abstaining when observations are absent | [Protocol 1.1 and n03 evidence](docs/generation-context.zh-CN.md) |
+| Check chunk boundaries across reranking and offline generation, abstaining when observations are absent | [Protocol 1.1 context](docs/generation-context.zh-CN.md) and [1.2 reranker calls](docs/rerank-boundary.zh-CN.md) |
 | Locate a current travel-answer omission in retrieval candidates, replay a hypothesis and preserve a routine repair test | [h022 evidence and repair](docs/h022.zh-CN.md); [new probes expose a neighboring-policy regression](docs/h022-probe.zh-CN.md) |
 | Check current ClauseGuard travel answers on ordinary PRs and independently replay failures | [t006 integration, regression and repair evidence](docs/travel-pr.zh-CN.md) |
 | Check complete r023 offline answers, specific citations and run identity | [Negative controls](examples/r023/gate-acceptance.json) and [six actual API requests](examples/r023/gate-service-v2.json) |

@@ -50,6 +50,7 @@ def make_agent(multi):
             "Use the declared metric: protocol 1.0 is document Hit@1; protocol 1.1 is exact chunk coverage at offline generation input. Use only the exact enum values declared by the output schema. "
             "Read ordered chunk inputs to support a retrieval or reranking stage. "
             "A context_assembly stage requires a linked generation_context record, its evidence ID, and gold chunks present after reranking but absent at the observed generation input. It does not establish an original root cause. "
+            "Protocol 1.2 additionally needs linked rerank_boundary evidence for any stage; reranking means observed input-to-output loss, not an algorithm defect. Cite both context and rerank records. "
             "A cause named for the actual component (config_change, code_change, model_change or index_change) requires linked baseline/candidate replay digests, a single "
             "changed pipeline component, matching before/after pipeline settings and a restored "
             "run matching baseline. Cite both change and replay evidence IDs for such a cause. "
@@ -63,7 +64,7 @@ def make_agent(multi):
             """Read the two observed traces and protocol metadata."""
             ctx.deps.calls.append("read_trace")
             return {key: value for key, value in ctx.deps.document.items() if key != "evidence"} | {
-                "context_records": [item for item in ctx.deps.document["evidence"] if item["kind"] == "generation_context"]}
+                "context_records": [item for item in ctx.deps.document["evidence"] if item["kind"] in {"generation_context", "rerank_boundary"}]}
 
         @target.tool
         def read_changes(ctx: RunContext[Investigation]) -> list[dict]:
@@ -92,8 +93,10 @@ def make_agent(multi):
             supported = supported and claim["verdict"] == reference["verdict"]
             supported = supported and claim["stage"] in (None, reference["stage"])
             if claim["cause"] is None:
-                if claim["stage"] == "context_assembly":
+                if claim["stage"] == "context_assembly" or (ctx.deps.document["protocol_version"] == "1.2" and claim["stage"]):
                     supported = supported and bool(claim["evidence_ids"]) and set(claim["evidence_ids"]) == set(reference["evidence_ids"])
+                elif ctx.deps.document["protocol_version"] in {"1.1", "1.2"}:
+                    supported = supported and (not claim["evidence_ids"] or set(claim["evidence_ids"]) == set(reference["evidence_ids"]))
                 else:
                     supported = supported and not claim["evidence_ids"]
             else:

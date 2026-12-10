@@ -1,0 +1,271 @@
+{
+  "protocol_version": "1.2",
+  "metric": "gold_chunk_coverage_at_generation_input",
+  "adapter": {
+    "name": "clauseguard-offline-generation",
+    "version": "1"
+  },
+  "comparable": true,
+  "differences": [
+    {
+      "field": "pipeline.code",
+      "baseline": "2e97fee9a7e39e00a36dfdb5a28a6b836d2474dc",
+      "candidate": "ae06edb4b393e128867bad1ee754b80803399c84",
+      "allowed": true
+    }
+  ],
+  "claims": [
+    {
+      "case_id": "p06",
+      "verdict": "improvement",
+      "stage": null,
+      "baseline_context_coverage": false,
+      "candidate_context_coverage": true,
+      "gold_chunk_ids": [
+        "travel_exceptions_a484070e_EXC-003_2026-12-v1_00"
+      ],
+      "evidence": {
+        "baseline_reranked": [
+          "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-004_2026-12-v1_00"
+        ],
+        "candidate_reranked": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00"
+        ],
+        "baseline_context": [
+          "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_invoices_591b731a_INV-004_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00"
+        ],
+        "candidate_context": [
+          "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+          "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+          "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+          "travel_deadlines_a4e7bd44_TIM-001_2026-12-v1_00"
+        ],
+        "baseline_rerank_call": {
+          "call_id": "tr_860148cd0858415ba0ce1b8141e0c0b0:rerank:0",
+          "ranking_query": "报销材料上交了，是不是立刻打款？",
+          "top_n": 5,
+          "input_chunks": [
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "09fb612d30ff3164d9bfc2958d5169e7ec572fcd6dcdfe761643407cf06b11f4"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "99fe08d85c1d80bb837d507e2fa7ffbe785923204218f1bd5acaa80d3225f5b3"
+            },
+            {
+              "chunk_id": "travel_accommodation_8bc7694e_HOT-003_2026-12-v1_00",
+              "doc_id": "travel_accommodation_8bc7694e",
+              "clause_id": "HOT-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "7c5b06b48cd62734922870421b48110643010210cbd5cfcdc04e875bdde38414"
+            },
+            {
+              "chunk_id": "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+              "doc_id": "travel_exceptions_a484070e",
+              "clause_id": "EXC-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "3ad333fdb37a2220661c566926c8b3d353e181946f4f2903c50274e8f9fa92c8"
+            },
+            {
+              "chunk_id": "travel_invoices_591b731a_INV-004_2026-12-v1_00",
+              "doc_id": "travel_invoices_591b731a",
+              "clause_id": "INV-004",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "9a2b1d334ab12b93d5fd197480aa16bbe71b4fee8d3e70c1688f7546fc004fdd"
+            },
+            {
+              "chunk_id": "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+              "doc_id": "travel_exceptions_a484070e",
+              "clause_id": "EXC-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "fba606cc1c7ef34aed6b1c28dfdadf063f971897799d692b3a9284bb2c813c65"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-004",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "1789d1d8712ec4f54a9db3996d1a050558a955f90e1fd1504bd9c162a7c1bfc6"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-003_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "c6509dbd0490f5ffde891013cca77e7788303076d836029478a98f4412ee0fc6"
+            }
+          ],
+          "output_chunks": [
+            {
+              "chunk_id": "travel_exceptions_a484070e_EXC-002_2026-12-v1_00",
+              "doc_id": "travel_exceptions_a484070e",
+              "clause_id": "EXC-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "3ad333fdb37a2220661c566926c8b3d353e181946f4f2903c50274e8f9fa92c8"
+            },
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "09fb612d30ff3164d9bfc2958d5169e7ec572fcd6dcdfe761643407cf06b11f4"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-004_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-004",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "1789d1d8712ec4f54a9db3996d1a050558a955f90e1fd1504bd9c162a7c1bfc6"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "99fe08d85c1d80bb837d507e2fa7ffbe785923204218f1bd5acaa80d3225f5b3"
+            },
+            {
+              "chunk_id": "travel_invoices_591b731a_INV-004_2026-12-v1_00",
+              "doc_id": "travel_invoices_591b731a",
+              "clause_id": "INV-004",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "9a2b1d334ab12b93d5fd197480aa16bbe71b4fee8d3e70c1688f7546fc004fdd"
+            }
+          ]
+        },
+        "candidate_rerank_call": {
+          "call_id": "tr_a0fc6b6d83f54dc7904fd3402ca0d869:rerank:0",
+          "ranking_query": "报销材料上交了，是不是立刻打款？ 审批通过 支付流程",
+          "top_n": 5,
+          "input_chunks": [
+            {
+              "chunk_id": "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+              "doc_id": "travel_exceptions_a484070e",
+              "clause_id": "EXC-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "fba606cc1c7ef34aed6b1c28dfdadf063f971897799d692b3a9284bb2c813c65"
+            },
+            {
+              "chunk_id": "travel_accommodation_8bc7694e_HOT-003_2026-12-v1_00",
+              "doc_id": "travel_accommodation_8bc7694e",
+              "clause_id": "HOT-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "7c5b06b48cd62734922870421b48110643010210cbd5cfcdc04e875bdde38414"
+            },
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "09fb612d30ff3164d9bfc2958d5169e7ec572fcd6dcdfe761643407cf06b11f4"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "99fe08d85c1d80bb837d507e2fa7ffbe785923204218f1bd5acaa80d3225f5b3"
+            },
+            {
+              "chunk_id": "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+              "doc_id": "travel_accommodation_8bc7694e",
+              "clause_id": "HOT-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "39478fb13dc2b210f96eee122d268038a915c34dabbbd32b2f88f8a5d10ed021"
+            },
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "1e2cbc7bb16f507e7c72e1862d937ae8c31d6c3d7a4bc29fc0382b3bf13607e4"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-001_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-001",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "185101b7dfa0e0b9fa67279dc6eab3814be9a6a5222b9c5d38492896787ee68b"
+            },
+            {
+              "chunk_id": "travel_invoices_591b731a_INV-004_2026-12-v1_00",
+              "doc_id": "travel_invoices_591b731a",
+              "clause_id": "INV-004",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "9a2b1d334ab12b93d5fd197480aa16bbe71b4fee8d3e70c1688f7546fc004fdd"
+            }
+          ],
+          "output_chunks": [
+            {
+              "chunk_id": "travel_exceptions_a484070e_EXC-003_2026-12-v1_00",
+              "doc_id": "travel_exceptions_a484070e",
+              "clause_id": "EXC-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "fba606cc1c7ef34aed6b1c28dfdadf063f971897799d692b3a9284bb2c813c65"
+            },
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-003_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-003",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "09fb612d30ff3164d9bfc2958d5169e7ec572fcd6dcdfe761643407cf06b11f4"
+            },
+            {
+              "chunk_id": "travel_transport_de27220e_TRN-002_2026-12-v1_00",
+              "doc_id": "travel_transport_de27220e",
+              "clause_id": "TRN-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "99fe08d85c1d80bb837d507e2fa7ffbe785923204218f1bd5acaa80d3225f5b3"
+            },
+            {
+              "chunk_id": "travel_accommodation_8bc7694e_HOT-002_2026-12-v1_00",
+              "doc_id": "travel_accommodation_8bc7694e",
+              "clause_id": "HOT-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "39478fb13dc2b210f96eee122d268038a915c34dabbbd32b2f88f8a5d10ed021"
+            },
+            {
+              "chunk_id": "travel_deadlines_a4e7bd44_TIM-002_2026-12-v1_00",
+              "doc_id": "travel_deadlines_a4e7bd44",
+              "clause_id": "TIM-002",
+              "policy_version": "2026-12-v1",
+              "content_sha256": "1e2cbc7bb16f507e7c72e1862d937ae8c31d6c3d7a4bc29fc0382b3bf13607e4"
+            }
+          ]
+        }
+      },
+      "cause": null,
+      "evidence_ids": [
+        "aa527e01027dd4158a59920b2023601cfc1911e117dd8b133345065d64b26de1"
+      ],
+      "confidence": {
+        "level": "outcome_supported",
+        "basis": "observed exact chunk coverage at offline generation input",
+        "probability": null
+      },
+      "claim_source": "deterministic_evidence_checks"
+    }
+  ]
+}
