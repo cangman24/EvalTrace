@@ -6,3 +6,4 @@ examples/context-primary/**/*.json -text
 examples/context-primary/*.json -text
 examples/context-primary/runner-v1.txt -text
 examples/integrated-context/*.json -text
+examples/generation-context/*.json -text

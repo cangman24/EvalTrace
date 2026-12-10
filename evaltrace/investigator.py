@@ -17,7 +17,7 @@ class Claim(BaseModel):
     model_config = ConfigDict(extra="forbid")
     case_id: str
     verdict: Literal["regression", "improvement", "unchanged", "insufficient_evidence"]
-    stage: Literal["retrieval", "reranking"] | None
+    stage: Literal["retrieval", "reranking", "context_assembly"] | None
     cause: Literal["config_change", "code_change", "model_change", "index_change"] | None
     evidence_ids: list[str]
 
@@ -47,8 +47,9 @@ def make_agent(multi):
         deps_type=Investigation, output_type=Answer, retries=1,
         instructions=(
             "Return claims only for the case_ids assigned in the request. "
-            "Investigate document Hit@1 changes using supplied trace and content-addressed evidence. Use only the exact enum values declared by the output schema. "
+            "Use the declared metric: protocol 1.0 is document Hit@1; protocol 1.1 is exact chunk coverage at offline generation input. Use only the exact enum values declared by the output schema. "
             "Read ordered chunk inputs to support a retrieval or reranking stage. "
+            "A context_assembly stage requires a linked generation_context record and gold chunks present after reranking but absent at the observed generation input. It does not establish an original root cause. "
             "A cause named for the actual component (config_change, code_change, model_change or index_change) requires linked baseline/candidate replay digests, a single "
             "changed pipeline component, matching before/after pipeline settings and a restored "
             "run matching baseline. Cite both change and replay evidence IDs for such a cause. "
@@ -61,7 +62,8 @@ def make_agent(multi):
         def read_trace(ctx: RunContext[Investigation]) -> dict:
             """Read the two observed traces and protocol metadata."""
             ctx.deps.calls.append("read_trace")
-            return {key: value for key, value in ctx.deps.document.items() if key != "evidence"}
+            return {key: value for key, value in ctx.deps.document.items() if key != "evidence"} | {
+                "context_records": [item for item in ctx.deps.document["evidence"] if item["kind"] == "generation_context"]}
 
         @target.tool
         def read_changes(ctx: RunContext[Investigation]) -> list[dict]:
@@ -90,7 +92,8 @@ def make_agent(multi):
             supported = supported and claim["verdict"] == reference["verdict"]
             supported = supported and claim["stage"] in (None, reference["stage"])
             if claim["cause"] is None:
-                supported = supported and not claim["evidence_ids"]
+                supported = supported and (not claim["evidence_ids"] or (
+                    claim["stage"] == "context_assembly" and set(claim["evidence_ids"]) == set(reference["evidence_ids"])))
             else:
                 supported = supported and claim["cause"] == reference["cause"]
                 supported = supported and set(claim["evidence_ids"]) == set(reference["evidence_ids"])
@@ -111,7 +114,9 @@ def offline_driver(messages, info):
         for name in ("read_trace", "read_changes", "read_replay"):
             if name not in returns:
                 return ModelResponse(parts=[ToolCallPart(name, {})])
-        document = {**returns["read_trace"], "evidence": returns["read_changes"] + returns["read_replay"]}
+        trace = dict(returns["read_trace"])
+        context_records = trace.pop("context_records", [])
+        document = {**trace, "evidence": returns["read_changes"] + returns["read_replay"] + context_records}
     else:
         document = request["document"]
     return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name,
